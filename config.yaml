@@ -1,1 +1,2 @@
 system_prompt_path: prompts/system_prompt.md
+prompt_template_path: prompts/classification_template.md

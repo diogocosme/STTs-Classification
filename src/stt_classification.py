@@ -15,16 +15,13 @@ class STTClassification:
         
     def classify(self, description: str) -> str:
         
-        # 1. Create a new conversation with the LM
-        self.model.new_conversation()
+        # 1. Send the system prompt to the LM
+        self.model.set_system_prompt(open(f"{self.config_data['system_prompt_path']}", "r").read())
         
-        # 2. Send the system prompt to the LM
-        self.model.system_prompt(open(f"{self.config_data['system_prompt_path']}", "r").read())
-        
-        # 3. Classify the description using the model and return the classification
+        # 2. Classify the description using the model and return the classification
         response = self.model.send_prompt(description)
         
-        # 4. Retrieve and return the classification result
+        # 3. Retrieve and return the classification result
         return self._extract_output(response)
     
     
