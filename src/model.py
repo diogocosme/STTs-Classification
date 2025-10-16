@@ -23,42 +23,8 @@ class Model(abc.ABC):
         self.model_name = model_name
         self.temperature = temperature
         
-        self._load_config()
-        
         self.system_prompt = None
         
-    def _load_config(self):
-        config_path = Path("config.yaml")
-        try:
-            if not config_path.exists():
-                raise FileNotFoundError(f"Configuration file '{config_path}' not found.")
-            
-            with config_path.open("r", encoding="utf-8") as f:
-                self.config_data = yaml.safe_load(f)
-                logger.info("Configuration loaded successfully.")
-                
-        except yaml.YAMLError as e:
-            raise ValueError(f"Error parsing 'config.yaml': {e}")
-        
-        # Validate configuration structure
-        if not isinstance(self.config_data, dict):
-            raise ValueError("Configuration file must contain a valid YAML dictionary")
-        
-        # Robust check for mandatory key
-        template_path = self.config_data.get('prompt_template_path')
-        if not template_path:
-            raise KeyError("'prompt_template_path' is missing in config.yaml.")
-        
-        template_path = Path(template_path)
-        
-        try:
-            with template_path.open("r", encoding="utf-8") as f:
-                self.template = f.read()
-                
-        except FileNotFoundError:
-            self.template = None
-            logger.warning(f"Prompt template file not found at: {template_path}")
-    
     @abc.abstractmethod
     def set_system_prompt(self, prompt: str) -> None:
         # Send the system prompt to the model
@@ -72,10 +38,10 @@ class Model(abc.ABC):
 
 class OpenRouterModel(Model):
     
-    def __init__(self, model_name: str):
+    def __init__(self, model_name: str, temperature: float = 0.0):
         load_dotenv()
         
-        super().__init__(model_name)
+        super().__init__(model_name, temperature)
         
         if os.getenv("OPENROUTER_API_KEY") is None:
             raise ValueError("OPENROUTER_API_KEY environment variable not set.")
@@ -110,10 +76,6 @@ class OpenRouterModel(Model):
             raise ValueError("System prompt not set. Please set it using set_system_prompt().")
         
         prompt = prompt.strip()
-        
-        if self.template:
-            prompt = self.template.replace("{{user_prompt}}", prompt)
-            logger.info("Prompt template applied successfully.")
         
         try: 
             conversation = ChatPromptTemplate.from_messages(
