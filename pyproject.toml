@@ -9,6 +9,7 @@ dependencies = [
     "ipykernel>=6.30.1",
     "langchain>=0.3.27",
     "markdownify>=1.2.0",
+    "pandas>=2.3.3",
     "pip>=25.2",
     "pyyaml>=6.0.3",
 ]
