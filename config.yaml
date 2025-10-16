@@ -1,2 +1,9 @@
-system_prompt_path: prompts/system_prompt.md
-prompt_template_path: prompts/classification_template.md
+# Model configuration
+model:
+  temperature: 0.0
+  base_url: "https://openrouter.ai/api/v1"
+
+# Classification configuration
+classification:
+  system_prompt_path: prompts/system_prompt.md
+  prompt_template_path: prompts/classification_template.md
