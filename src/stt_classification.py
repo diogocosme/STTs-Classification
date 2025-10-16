@@ -2,7 +2,7 @@ import yaml
 import json
 import logging
 from pathlib import Path
-from model import Model
+from .model import Model
 import re
 
 
@@ -17,7 +17,9 @@ class STTClassification:
         
     def _load_config(self):
         """Load configuration from config.yaml"""
-        config_path = Path("config.yaml")
+        project_root = Path(__file__).parent.parent
+        config_path = project_root / "config.yaml"
+        
         try:
             if not config_path.exists():
                 raise FileNotFoundError(f"Configuration file '{config_path}' not found.")
@@ -39,13 +41,15 @@ class STTClassification:
     def _load_prompts(self):
         """Load system prompt and template from files"""
         classification_config = self.config_data['classification']
+        project_root = Path(__file__).parent.parent 
         
         # Load system prompt
         system_prompt_path = classification_config.get('system_prompt_path')
         if not system_prompt_path:
             raise KeyError("'system_prompt_path' is missing in classification config.")
         
-        system_prompt_path = Path(system_prompt_path)
+        system_prompt_path = project_root / system_prompt_path
+        
         try:
             with system_prompt_path.open("r", encoding="utf-8") as f:
                 self.system_prompt = f.read()
@@ -54,7 +58,8 @@ class STTClassification:
             raise FileNotFoundError(f"System prompt file not found at: {system_prompt_path}")
         
         # Load prompt template
-        template_path = classification_config.get('prompt_template_path')
+        template_path = project_root / classification_config.get('prompt_template_path')
+        
         if not template_path:
             raise KeyError("'prompt_template_path' is missing in classification config.")
         

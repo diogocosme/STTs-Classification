@@ -7,7 +7,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 import yaml
 import logging
-from pathlib import Path
+
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -78,25 +78,17 @@ class OpenRouterModel(Model):
         prompt = prompt.strip()
         
         try: 
-            conversation = ChatPromptTemplate.from_messages(
-                [
-                    (
-                        "system", 
-                        self.system_prompt
-                    ),
-                    (
-                        "human", 
-                        prompt
-                    ),
-                ]
-            )
-            
+            conversation = ChatPromptTemplate.from_messages([
+                ("system", self.system_prompt),
+                ("human", prompt)
+            ])
+
             """
             Since the model returns a AIMessage object, we add a StrOutputParser() to extract just the text content (.content) and return a clean string, matching the behavior of llm_chain.run().
             """
             chain = conversation | self.client | StrOutputParser()
             # By sending only the system and user prompts, we ensure a fresh context, i.e., a new conversation.
-            response = chain.invoke()
+            response = chain.invoke({})
             return response
         except Exception as e:
             logger.error(f"Error sending prompt to model: {e}")
