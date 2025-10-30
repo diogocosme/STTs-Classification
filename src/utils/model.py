@@ -8,7 +8,6 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 import yaml
 import logging
 import mlflow
-from typing import Optional, Dict, Any
 
 
 logging.basicConfig(level=logging.INFO)
@@ -24,8 +23,11 @@ class Model(abc.ABC):
         
         self.model_name = model_name
         self.temperature = temperature
-        
         self.system_prompt = None
+        
+        # Track last interaction for tracing
+        self.last_prompt = None
+        self.last_response = None
         
     @abc.abstractmethod
     def set_system_prompt(self, prompt: str) -> None:
@@ -60,24 +62,29 @@ class OpenRouterModel(Model):
         except Exception as e:
             raise ValueError(f"Failed to initialize OpenAI client: {e}")
         
-        self.system_prompt = None
         logger.info(f"OpenRouterModel initialized with model: {self.model_name}")
+        
+        mlflow.openai.autolog()
     
     def set_system_prompt(self, prompt: str) -> None:
-        if not prompt or not prompt.strip():
+        if not prompt:
             raise ValueError("System prompt cannot be empty")
         
-        self.system_prompt = prompt.strip()
+        self.system_prompt = prompt
         logger.info("System prompt set successfully.")
-    
+        
+        
     def send_prompt(self, prompt: str) -> str:
-        if not prompt or not prompt.strip():
+        if not prompt:
             raise ValueError("Prompt cannot be empty")
         
         if self.system_prompt is None:
             raise ValueError("System prompt not set. Please set it using set_system_prompt().")
         
-        prompt = prompt.strip()
+        prompt = prompt
+        
+        # Store for tracing
+        self.last_prompt = prompt
         
         try: 
             conversation = ChatPromptTemplate.from_messages([
@@ -91,6 +98,10 @@ class OpenRouterModel(Model):
             chain = conversation | self.client | StrOutputParser()
             # By sending only the system and user prompts, we ensure a fresh context, i.e., a new conversation.
             response = chain.invoke({})
+            
+            # Store response for tracing
+            self.last_response = response
+            
             return response
         except Exception as e:
             logger.error(f"Error sending prompt to model: {e}")

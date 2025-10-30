@@ -1,4 +1,4 @@
 # Classification configuration
 classification:
-  system_prompt_path: prompts/system_prompt.md
-  prompt_template_path: prompts/classification_template.md
+  system_prompt_path: src/prompts/system_prompt.md
+  prompt_template_path: src/prompts/classification_template.md

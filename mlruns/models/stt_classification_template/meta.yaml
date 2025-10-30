@@ -1,0 +1,8 @@
+aliases:
+  development: '1'
+creation_timestamp: 1761842686325
+deployment_job_id: null
+deployment_job_state: null
+description: Classification template - 2025-10-30 16:44:46
+last_updated_timestamp: 1761842686593
+name: stt_classification_template
