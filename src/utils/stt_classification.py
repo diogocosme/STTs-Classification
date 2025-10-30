@@ -3,6 +3,7 @@ import json
 import logging
 from pathlib import Path
 from .model import Model
+from .mlflow_tracker import MLflowTracker
 import re
 
 
@@ -10,10 +11,20 @@ logger = logging.getLogger(__name__)
 
 class STTClassification:
     
-    def __init__(self, model: Model):
+    def __init__(self, model: Model, mlflow_tracker: MLflowTracker = None):
         self.model = model
+        self.mlflow_tracker = mlflow_tracker
         self._load_config()
         self._load_prompts()
+        
+        # Log prompts to MLflow if tracker is available
+        if self.mlflow_tracker:
+            self.mlflow_tracker.log_model_config(
+                model.model_name, 
+                model.temperature, 
+                self.system_prompt
+            )
+            self.mlflow_tracker.log_prompt_template(self.prompt_template) # TODO: This needs to be checked
         
     def _load_config(self):
         """Load configuration from config.yaml"""
@@ -106,6 +117,17 @@ class STTClassification:
             
             # 4. Extract and return the classification result
             result = self._extract_output(response)
+            
+            # 5. Log interaction to MLflow
+            if self.mlflow_tracker:
+                self.mlflow_tracker.log_classification_interaction(
+                    solution_name, 
+                    solution_description, 
+                    classification_prompt, 
+                    response, 
+                    result
+                )
+                
             logger.info(f"Classification completed for: {solution_name}")
             
             return result
