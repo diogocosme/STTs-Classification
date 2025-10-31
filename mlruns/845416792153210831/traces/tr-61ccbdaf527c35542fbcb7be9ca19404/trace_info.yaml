@@ -1,0 +1,52 @@
+execution_duration_ms: 7483
+request_preview: '# Smart Tourism Tool Classification
+
+
+  ## Name
+
+  ```markdown
+
+  DESTINATION MANAGEMENT TOOLS
+
+  ============================
+
+  ```
+
+
+  ## Description
+
+  ```markdown
+
+  GVAM is an expert partner in the implementation of bespoke technological solutions
+  for tourist destinations and a leading company in the production of destination
+  applications, with more than 100 apps/PWA produced, thousands of heritage resources
+  digitalised and more than two million unique users a year.
+
+
+  GVAM solutions provide destinations with reliable tools for addressing the reinvention
+  of the tourist model and the challenges that this presents, making the most of the
+  opportunities available:
+
+
+  * Prioritise the protection of cultural heritage and natural resources.
+
+  * Make energy efficiency and green transportation more widespread.
+
+  * Standardise the digital transition by providing data, customisation, digital marketing
+  and AI tools.
+
+  * Make the destination more competitive, digital and accessible, and boost short
+  consumption cycles.
+
+
+  The...'
+request_time: '2025-10-31T14:59:49.033Z'
+response_preview: "```json\n[\n    \"Deployment\",\n    \"Design\",\n    \"Operation\",\n
+  \   \"Maintenance/Evolution\",\n    \"Pre Consumption\",\n    \"Consumption\",\n
+  \   \"Partial Digital Experience\"\n]\n```"
+state: OK
+trace_id: tr-61ccbdaf527c35542fbcb7be9ca19404
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT

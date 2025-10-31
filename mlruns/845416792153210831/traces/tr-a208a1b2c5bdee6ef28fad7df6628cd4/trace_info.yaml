@@ -1,0 +1,54 @@
+execution_duration_ms: 2845
+request_preview: '# Smart Tourism Tool Classification
+
+
+  ## Name
+
+  ```markdown
+
+  DEVELOPMENT OF VIRTUAL IMMERSIVE CONTENT
+
+  ========================================
+
+  ```
+
+
+  ## Description
+
+  ```markdown
+
+  Anova IT Consulting works on the **conceptualisation, creation and development of
+  360º videos for virtual glasses and mobile phones**, adapting the content to the
+  needs of each customer and each objective. Likewise, it uses video gaming technology
+  to generate the spaces where the immersive content is projected.
+
+
+  360º videos, also known as immersive videos or spherical videos, are video recordings
+  where a view in every direction is recorded at the same time, shot using an omnidirectional
+  camera or a collection of cameras. During playback on normal flat display the viewer
+  has control of the viewing direction like a panorama.
+
+
+  VR videos and immersive virtual reality achieve a **greater impact** on your customers,
+  as this experience allows you to virtually reproduce real-world conditions in different
+  business processes...'
+request_time: '2025-10-31T15:45:32.582Z'
+response_preview: "## Classification Reasoning\n\nThis is a technological solution
+  that provides virtual immersive content for tourism experiences. It involves the
+  creation of 360º videos and the use of video gaming technology to generate immersive
+  spaces.\n\n**Context 1: Design, Management & Operations of Tourism Products**\n-
+  Deployment: Is the STT a tool that helps tourism providers deploy their offerings?\n
+  \ - Answer: No\n- Design: Is the STT a tool used to help Tourism Providers design
+  and build their tourism offering?\n  - Answer: Yes\n- Operation: Can the STT be
+  used to assist in the daily management and operation of a tourism service?\n  -
+  Answer: No\n- Maintenance/Evolution: Is the STT used to help Tourism Providers analyze
+  their performance and tourist data patterns to make better-informed future decisions?\n
+  \ - Answer: No\n\n**Context 2: Marketing**\n- Pre Consumption: Is the STT a tool
+  used to help tourists find or promote services before they arrive at the destination?\n
+  \ - Answer: No\n- Consumption: Does..."
+state: OK
+trace_id: tr-a208a1b2c5bdee6ef28fad7df6628cd4
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT

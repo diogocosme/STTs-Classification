@@ -1,0 +1,23 @@
+execution_duration_ms: 2190
+request_preview: "# Smart Tourism Tool Classification\n\n## Name\n```markdown\nIMMERSIVE
+  3D VIDEOS IN 180° FOR VR GLASSES\n==========================================\n```\n\n##
+  Description\n```markdown\nThey produce videos in virtual reality, and offer a totally
+  immersive experience that **transports viewers to different moments and places,
+  feeling sensations almost as real** as if they were there.\n\nVideos recorded in
+  3D and 180º (8K) can be watched on a computer, mobile phone or TV. But for a more
+  complete experience, users should watch them with VR glasses.\n\nThe company also
+  produces tourist videos in 360º and 8K, for a truly immersive viewing experience.\n\nVideos
+  are experiences for modern and unusual promotion of destinations, activities, etc..\n\nThey
+  have the latest technology.\n```\n\n## Classification Reasoning\n\n**Context 1:
+  Design, Management & Operations of Tourism Products**\n- Deployment: Is the STT
+  a tool that helps tourism providers deploy their offerings?\n  - Answer: \n- Design:
+  Is the STT a tool used t..."
+request_time: '2025-10-31T14:59:37.421Z'
+response_preview: "```json\n[\n    \"Deployment\",\n    \"Pre Consumption\",\n    \"Fully
+  Digital Experience\"\n]\n```"
+state: OK
+trace_id: tr-52319094b2d0fe012cdb8aa51d2b28f8
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT

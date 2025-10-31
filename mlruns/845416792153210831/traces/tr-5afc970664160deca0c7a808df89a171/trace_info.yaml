@@ -1,0 +1,43 @@
+execution_duration_ms: 2158
+request_preview: '# Smart Tourism Tool Classification
+
+
+  ## Name
+
+  ```markdown
+
+  TOWN APP
+
+  ========
+
+  ```
+
+
+  ## Description
+
+  ```markdown
+
+  Application so that citizens can communicate with the council, learn about all the
+  services and procedures, submit requests and access all municipal information.
+
+
+  Residents can find out the news or events; have the entire catalogue of services
+  offered by the council with one click; or subscribe to notifications. You will be
+  able to answer questions such as, What is the nearest open pharmacy? or Where can
+  I find a bin for used oil?
+
+
+  This solution establishes a two-way communication channel between residents and
+  the council. Citizens can communicate digitally and remotely and avoid unnecessary
+  trips and calls. They receive guided assistance for requests and procedures that
+  must be carried out. It is a very simple process that residents can carry out in
+  a few simple clicks. Also, they can access all the requests they have made and find
+  their status, and receive push notifications....'
+request_time: '2025-10-31T15:00:14.874Z'
+response_preview: "```json\n[\n    \"Not applicable\"\n]\n```"
+state: OK
+trace_id: tr-5afc970664160deca0c7a808df89a171
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT

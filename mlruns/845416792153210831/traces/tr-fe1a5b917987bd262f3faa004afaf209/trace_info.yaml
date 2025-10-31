@@ -1,0 +1,95 @@
+execution_duration_ms: 3675
+request_preview: '# Smart Tourism Tool Classification
+
+
+  ## Name
+
+  ```markdown
+
+  TOURISM CONSULTANCY
+
+  ===================
+
+  ```
+
+
+  ## Description
+
+  ```markdown
+
+  Its mission is to help and assist tourist destinations in their competitive transformation
+  process. To this end, they actively work in the following functional areas:
+
+
+  **STRATEGIC DEFINITION**
+
+
+  * Tourism Strategy Plans.
+
+  * Master Plans for alignment with Smart Destination strategies.
+
+  * Tourist Sustainability Plans in Destinations (PSTD).
+
+  * Tourism Circular Economy Plans.
+
+
+  **TOURISM PRODUCT MANAGEMENT**
+
+
+  * Conceptualisation, design and development of tourist experiences.
+
+  * Creation and definition of product plans and clubs.
+
+  * Development of circular and sustainable products and initiatives.
+
+
+  **MARKET INTELLIGENCE**
+
+
+  * Market research.
+
+  * Design and implementation of tourist observatories.
+
+  * Identification of habits, behaviours and trends of travellers.
+
+  * Segmentation of tourist profiles.
+
+
+  **DESTINATION MANAGEMENT**
+
+
+  * Creation and management of the technical ...'
+request_time: '2025-10-31T14:49:39.348Z'
+response_preview: 'To classify the Smart Tourism Tool (STT) based on the provided
+  information, let''s analyze each context:
+
+
+  ## Context 1: Design, Management & Operations of Tourism Products
+
+
+  - Deployment: The STT is involved in helping tourism providers deploy their offerings
+  through strategic definition, product management, and market intelligence, so **Yes**.
+
+  - Design: The STT is used to help design and build tourism offerings through conceptualization,
+  design, and development of tourist experiences, so **Yes**.
+
+  - Operation: The STT can assist in the daily management and operation of tourism
+  services through market intelligence and destination management, so **Yes**.
+
+  - Maintenance/Evolution: The STT is used to analyze performance and tourist data
+  patterns to make informed future decisions, so **Yes**.
+
+
+  ## Context 2: Marketing
+
+
+  - Pre Consumption: The STT is used to help tourists find or promote services before
+  arrival through market research and design of tourist observatories, so **Yes**.
+
+  - Consumpt...'
+state: OK
+trace_id: tr-fe1a5b917987bd262f3faa004afaf209
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT

@@ -1,8 +1,8 @@
 aliases:
   development: '3'
-creation_timestamp: 1761842628452
+creation_timestamp: 1761923165880
 deployment_job_id: null
 deployment_job_state: null
-description: System prompt for STT classification - 2025-10-30 16:43:48
-last_updated_timestamp: 1761843207704
+description: System prompt for STT classification - 2025-10-31 15:06:05
+last_updated_timestamp: 1761925571524
 name: stt_classification_system_prompt

@@ -1,0 +1,76 @@
+execution_duration_ms: 3172
+request_preview: '# Smart Tourism Tool Classification
+
+
+  ## Name
+
+  ```markdown
+
+  MONITOR OF TOURISM SUSTAINABILITY IN DESTINATIONS
+
+  =================================================
+
+  ```
+
+
+  ## Description
+
+  ```markdown
+
+  **Goals and benefits**:
+
+
+  * To help destination managers work together with the private sector to offer a
+  sustainable tourism experience.
+
+  * Identify areas for improvement in the perception of tourists, who are increasingly
+  responsible and sustainable, during the decision-making, visit and prescription
+  phases.
+
+  * Improve the image and reputation of the different tourism services, and in turn
+  the destination as a whole.
+
+  * Incorporate the perspective of local population in the sustainability strategy
+  of the tourist activity of their destinations.
+
+
+  **Content**:
+
+
+  * **OFERTA module:** characterisation of the tourist offerings in terms of sustainability
+  (certifications available, communication in online channels, etc.)
+
+  * **DEMANDA module:** indicators of visitor perception and indicators of concentration
+  o...'
+request_time: '2025-10-31T14:49:53.018Z'
+response_preview: 'To classify the Smart Tourism Tool (STT) described, let''s analyze
+  the information provided step by step.
+
+
+  ## Step 1: Determine the Nature of the STT
+
+  The STT is described as a tool aimed at helping destination managers and the private
+  sector offer a sustainable tourism experience. It involves characterizing tourist
+  offerings, understanding visitor perception, and incorporating local population
+  opinions. This indicates it''s a technological solution.
+
+
+  ## Step 2: Analyze Context 1 - Design, Management & Operations of Tourism Products
+
+  - Deployment: The STT helps in deploying sustainable tourism offerings, so it''s
+  related to deployment.
+
+  - Design: It aids in designing and building sustainable tourism products, so it''s
+  related to design.
+
+  - Operation: The tool can assist in the daily management and operation of tourism
+  services by providing data and insights, so it''s related to operation.
+
+  - Maintenance/Evolution: It helps analyze performance and tourist data patterns
+  for better-informed futu...'
+state: OK
+trace_id: tr-2dd0efb3bb25380dd2e20751e6b6ded4
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT

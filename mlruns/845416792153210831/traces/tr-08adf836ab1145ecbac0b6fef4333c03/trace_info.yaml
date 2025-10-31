@@ -1,0 +1,72 @@
+execution_duration_ms: 2865
+request_preview: '# Smart Tourism Tool Classification
+
+
+  ## Name
+
+  ```markdown
+
+  DEVELOPMENT OF VIRTUAL IMMERSIVE CONTENT
+
+  ========================================
+
+  ```
+
+
+  ## Description
+
+  ```markdown
+
+  Anova IT Consulting works on the **conceptualisation, creation and development of
+  360º videos for virtual glasses and mobile phones**, adapting the content to the
+  needs of each customer and each objective. Likewise, it uses video gaming technology
+  to generate the spaces where the immersive content is projected.
+
+
+  360º videos, also known as immersive videos or spherical videos, are video recordings
+  where a view in every direction is recorded at the same time, shot using an omnidirectional
+  camera or a collection of cameras. During playback on normal flat display the viewer
+  has control of the viewing direction like a panorama.
+
+
+  VR videos and immersive virtual reality achieve a **greater impact** on your customers,
+  as this experience allows you to virtually reproduce real-world conditions in different
+  business processes...'
+request_time: '2025-10-31T14:49:14.145Z'
+response_preview: 'To classify the given Smart Tourism Tool (STT) based on the provided
+  information, let''s analyze each context:
+
+
+  ## Context 1: Design, Management & Operations of Tourism Products
+
+
+  - Deployment: No, the tool is not mentioned as directly helping tourism providers
+  deploy their offerings.
+
+  - Design: Yes, the tool can be used to help design and build immersive experiences
+  for tourism.
+
+  - Operation: No, there''s no indication it assists in the daily management and operation
+  of a tourism service.
+
+  - Maintenance/Evolution: No, while it can help in creating content, there''s no
+  direct mention of analyzing performance or tourist data patterns.
+
+
+  ## Context 2: Marketing
+
+
+  - Pre Consumption: Yes, the tool can be used to promote services before tourists
+  arrive at the destination.
+
+  - Consumption: Yes, it can help promote additional offers or book services while
+  tourists are at the destination.
+
+  - Post Consumption: No, there''s no mention of helping tourists share experiences,
+  provide feedback, or act as infl...'
+state: OK
+trace_id: tr-08adf836ab1145ecbac0b6fef4333c03
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT

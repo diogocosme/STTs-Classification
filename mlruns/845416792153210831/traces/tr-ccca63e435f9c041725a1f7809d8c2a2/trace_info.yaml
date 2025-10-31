@@ -1,0 +1,69 @@
+execution_duration_ms: 2051
+request_preview: '# Smart Tourism Tool Classification
+
+
+  ## Name
+
+  ```markdown
+
+  TOURISM CONSULTANCY
+
+  ===================
+
+  ```
+
+
+  ## Description
+
+  ```markdown
+
+  Its mission is to help and assist tourist destinations in their competitive transformation
+  process. To this end, they actively work in the following functional areas:
+
+
+  **STRATEGIC DEFINITION**
+
+
+  * Tourism Strategy Plans.
+
+  * Master Plans for alignment with Smart Destination strategies.
+
+  * Tourist Sustainability Plans in Destinations (PSTD).
+
+  * Tourism Circular Economy Plans.
+
+
+  **TOURISM PRODUCT MANAGEMENT**
+
+
+  * Conceptualisation, design and development of tourist experiences.
+
+  * Creation and definition of product plans and clubs.
+
+  * Development of circular and sustainable products and initiatives.
+
+
+  **MARKET INTELLIGENCE**
+
+
+  * Market research.
+
+  * Design and implementation of tourist observatories.
+
+  * Identification of habits, behaviours and trends of travellers.
+
+  * Segmentation of tourist profiles.
+
+
+  **DESTINATION MANAGEMENT**
+
+
+  * Creation and management of the technical ...'
+request_time: '2025-10-31T15:00:12.758Z'
+response_preview: "```json\n[\n    \"Consultant Service\"\n]\n```"
+state: OK
+trace_id: tr-ccca63e435f9c041725a1f7809d8c2a2
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT

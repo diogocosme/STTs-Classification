@@ -1,8 +1,8 @@
-creation_timestamp: 1761843107438
+creation_timestamp: 1761925525054
 current_stage: None
 deployment_job_state: null
-description: System prompt for STT classification - 2025-10-30 16:51:47
-last_updated_timestamp: 1761843107438
+description: System prompt for STT classification - 2025-10-31 15:45:24
+last_updated_timestamp: 1761925525054
 model_id: ''
 name: stt_classification_system_prompt
 run_id: ''
