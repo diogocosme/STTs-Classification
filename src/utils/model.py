@@ -81,8 +81,6 @@ class OpenRouterModel(Model):
         if self.system_prompt is None:
             raise ValueError("System prompt not set. Please set it using set_system_prompt().")
         
-        prompt = prompt
-        
         # Store for tracing
         self.last_prompt = prompt
         

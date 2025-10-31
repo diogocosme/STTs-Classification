@@ -191,38 +191,33 @@ class MLflowTracker:
         
         # Log macro averages
         if "macro avg" in report:
-            mlflow.log_metric("macro_avg_precision", report["macro avg"]["precision"])
-            mlflow.log_metric("macro_avg_recall", report["macro avg"]["recall"])
-            mlflow.log_metric("macro_avg_f1", report["macro avg"]["f1-score"])
+            mlflow.log_metric("macro_avg/precision", report["macro avg"]["precision"])
+            mlflow.log_metric("macro_avg/recall", report["macro avg"]["recall"])
+            mlflow.log_metric("macro_avg/f1", report["macro avg"]["f1-score"])
 
         # Log micro averages
         if "micro avg" in report:
-            mlflow.log_metric("micro_avg_precision", report["micro avg"]["precision"])
-            mlflow.log_metric("micro_avg_recall", report["micro avg"]["recall"])
-            mlflow.log_metric("micro_avg_f1", report["micro avg"]["f1-score"])
-        
+            mlflow.log_metric("micro_avg/precision", report["micro avg"]["precision"])
+            mlflow.log_metric("micro_avg/recall", report["micro avg"]["recall"])
+            mlflow.log_metric("micro_avg/f1", report["micro avg"]["f1-score"])
+
         # Log weighted averages
         if "weighted avg" in report:
-            mlflow.log_metric("weighted_avg_precision", report["weighted avg"]["precision"])
-            mlflow.log_metric("weighted_avg_recall", report["weighted avg"]["recall"])
-            mlflow.log_metric("weighted_avg_f1", report["weighted avg"]["f1-score"])
+            mlflow.log_metric("weighted_avg/precision", report["weighted avg"]["precision"])
+            mlflow.log_metric("weighted_avg/recall", report["weighted avg"]["recall"])
+            mlflow.log_metric("weighted_avg/f1", report["weighted avg"]["f1-score"])
 
         # Log per-category metrics
         if "categories" in evaluation_results:
             for category in evaluation_results["categories"]:
                 if category in report:
-                    mlflow.log_metric(f"{category}_precision", report[category]["precision"])
-                    mlflow.log_metric(f"{category}_recall", report[category]["recall"])
-                    mlflow.log_metric(f"{category}_f1", report[category]["f1-score"])
-                    mlflow.log_metric(f"{category}_support", report[category]["support"])
+                    mlflow.log_metric(f"{category}/precision", report[category]["precision"])
+                    mlflow.log_metric(f"{category}/recall", report[category]["recall"])
+                    mlflow.log_metric(f"{category}/f1", report[category]["f1-score"])
+                    mlflow.log_metric(f"{category}/support", report[category]["support"])
         else:
             logger.warning("No per-category metrics found in evaluation results.")
             
-        # Log number of products evaluated
-        mlflow.log_metric("num_products", evaluation_results["num_products"])
-        
-        # Save full evaluation results as artifact using mlflow.log_dict
-        # mlflow.log_dict(evaluation_results, "evaluation/evaluation_results.json")
     
     # def log_dataset_info(self, ground_truth_path: str, num_samples: int, dvc_data_url: str, dvc_data_version: str):
     #     """
@@ -241,7 +236,7 @@ class MLflowTracker:
         """End the current MLflow run"""
         if self.current_run_id:
             # Log final summary
-            mlflow.log_metric("total_traces", len(self.traces))
+            # mlflow.log_metric("total_traces", len(self.traces))
             mlflow.end_run()
             logger.info(f"Ended MLflow run: {self.current_run_id} with {len(self.traces)} traces")
             self.current_run_id = None
