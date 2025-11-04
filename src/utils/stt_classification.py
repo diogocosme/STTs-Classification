@@ -38,7 +38,7 @@ class STTClassification:
             logger.error(f"Failed to parse JSON from response: {e}")
             return {"categories": [], "raw_response": response, "error": str(e)}
         
-    def classify(self, solution_name: str, solution_description: str) -> str:
+    def classify(self, solution_name: str, solution_description: str, id: int) -> str:
         """Classify a Smart Tourism Tool"""
         try:
             # 1. Set the system prompt
@@ -48,7 +48,7 @@ class STTClassification:
             classification_prompt = self._build_classification_prompt(solution_name, solution_description)
             
             # 3. Send the prompt and get response
-            response = self.model.send_prompt(classification_prompt)
+            response = self.model.send_prompt(classification_prompt, str(id))
             
             # 4. Extract and return the classification result
             result = self._extract_output(response)

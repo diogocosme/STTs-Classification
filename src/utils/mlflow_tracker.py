@@ -68,31 +68,35 @@ class MLflowTracker:
         """Register system prompt in MLflow Prompt Registry"""
         if commit_message is None:
             commit_message = f"System prompt for STT classification - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
-            
+        
         try:
-            prompt_version = mlflow.genai.register_prompt(
-                name=prompt_name,
-                template=system_prompt,
-                commit_message=commit_message,
-                tags={
-                    "prompt_type": "system",
-                    "use_case": "stt_classification",
-                    "created_at": datetime.now().isoformat()
-                }
-            )
-            
-            # Log the prompt version used in this run
-            mlflow.log_param("system_prompt_name", prompt_name)
-            mlflow.log_param("system_prompt_version", prompt_version.version)
-            
-            alias = "development"
-            mlflow.genai.set_prompt_alias(name=prompt_name, version=prompt_version.version, alias=alias)
-            
-            logger.info(f"Registered system prompt '{prompt_name}' version {prompt_version.version}")
-            return f"{prompt_name}:{prompt_version.version} ({alias})"
+            _ = mlflow.genai.load_prompt(name_or_uri=f"prompts:/{prompt_name}@development")
+            logger.info(f"Prompt \"{prompt_name}\" is already registered.")
+        except mlflow.exceptions.MlflowException:
+            try:
+                prompt_version = mlflow.genai.register_prompt(
+                    name=prompt_name,
+                    template=system_prompt,
+                    commit_message=commit_message,
+                    tags={
+                        "prompt_type": "system",
+                        "use_case": "stt_classification",
+                        "created_at": datetime.now().isoformat()
+                    }
+                )
+                
+                # Log the prompt version used in this run
+                mlflow.log_param("system_prompt_name", prompt_name)
+                mlflow.log_param("system_prompt_version", prompt_version.version)
+                
+                alias = "development"
+                mlflow.genai.set_prompt_alias(name=prompt_name, version=prompt_version.version, alias=alias)
+                
+                logger.info(f"Registered system prompt '{prompt_name}' version {prompt_version.version}")
+                return f"{prompt_name}:{prompt_version.version} ({alias})"
 
-        except Exception as e:
-            raise RuntimeError(f"Failed to register system prompt: {e}.")
+            except Exception as e:
+                raise RuntimeError(f"Failed to register system prompt: {e}.")
        
             
     def register_prompt_template(self, template: str, template_name: str = "stt_classification_template",
@@ -102,29 +106,33 @@ class MLflowTracker:
             commit_message = f"Classification template - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
         
         try:
-            prompt_version = mlflow.genai.register_prompt(
-                name=template_name,
-                template=template,
-                commit_message=commit_message,
-                tags={
-                    "prompt_type": "template",
-                    "use_case": "stt_classification",
-                    "created_at": datetime.now().isoformat()
-                }
-            )
-            
-            # Log the template version used in this run
-            mlflow.log_param("template_name", template_name)
-            mlflow.log_param("template_version", prompt_version.version)
-            
-            alias = "development"
-            mlflow.genai.set_prompt_alias(name=template_name, version=prompt_version.version, alias=alias)
-            
-            logger.info(f"Registered template '{template_name}' version {prompt_version.version}")
-            return f"{template_name}:{prompt_version.version} ({alias})"
-            
-        except Exception as e:
-            raise RuntimeError(f"Failed to register template prompt: {e}.")
+            _ = mlflow.genai.load_prompt(name_or_uri=f"prompts:/{template_name}@development")
+            logger.info(f"Prompt \"{template_name}\" is already registered.")
+        except mlflow.exceptions.MlflowException:
+            try:
+                prompt_version = mlflow.genai.register_prompt(
+                    name=template_name,
+                    template=template,
+                    commit_message=commit_message,
+                    tags={
+                        "prompt_type": "template",
+                        "use_case": "stt_classification",
+                        "created_at": datetime.now().isoformat()
+                    }
+                )
+                
+                # Log the template version used in this run
+                mlflow.log_param("template_name", template_name)
+                mlflow.log_param("template_version", prompt_version.version)
+                
+                alias = "development"
+                mlflow.genai.set_prompt_alias(name=template_name, version=prompt_version.version, alias=alias)
+                
+                logger.info(f"Registered template '{template_name}' version {prompt_version.version}")
+                return f"{template_name}:{prompt_version.version} ({alias})"
+                
+            except Exception as e:
+                raise RuntimeError(f"Failed to register template prompt: {e}.")
         
     
     def log_model_config(self, model_name: str, temperature: float, system_prompt: str, model_size: str):
