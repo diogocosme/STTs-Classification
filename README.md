@@ -94,6 +94,20 @@ The evaluation script provides a comprehensive report on the model's performance
 
 ## MLflow Tracking
 
+Here I explain how the MLflow tracking structure is organized for the STT classification experiments.
+
+1. Firstly, for each dataset version we create a new MLflow Experiment. For example, if we have a dataset version `v1`, we create an experiment named `STT_Classification_v1`. This experiment will contain all the runs related to that specific dataset version.
+    > **An MLflow *experiment* for each dataset version.**
+2. Within each experiment, we create multiple Runs. Each Run corresponds to a specific configuration of the language model used for classification. The configuration includes parameters such as:
+   - Model name (e.g., `llama-3.3-8b`, `gpt-4o-mini`, `claude-3-sonnet`)
+   - Prompt version used (e.g., `v1`, `v2`)
+
+   > **A *Run* for each model configuration.**
+3. Each Run contains multiple Traces, where each Trace represents the classification results for a single entry from the dataset. This allows us to track the performance of the model on individual STTs and analyze the results in detail.
+
+   > **A *Trace* for each dataset entry classified.**
+
+The overall structure looks like this:
 ```
 Experiment: STT_Classification_v1
 ├── Run 1: llama-3.3-8b_temp0.7_prompt_v1
@@ -109,5 +123,8 @@ Experiment: STT_Classification_v1
     └── ... (same pattern)
 ```
 
+### When to use MLflow Parameters vs Tags
 
-For your classification use case:Model Configuration: Use Parameters for fixed configuration elements of your run:mlflow.log_param("model_name", "llama-3.3-8b")mlflow.log_param("temperature", 0.7)mlflow.log_param("prompt_version_resolved", "v1") $\rightarrow$ Critical for reproducibility!Contextual Information: Use Tags for environmental or organizational data:mlflow.set_tag("user", "data_scientist_A")mlflow.set_tag("git_commit", "a1b2c3d4")mlflow.set_tag("system_os", "Linux")This separation ensures that your primary configuration settings are immutable and easily comparable, while contextual information remains flexible.
+**Model Configuration:** Use **`Parameters`** for fixed configuration elements of your run: `mlflow.log_param("model_name", "llama-3.3-8b")`, `mlflow.log_param("prompt_version_resolved", "v1")` $\rightarrow$ Critical for reproducibility!
+
+**Contextual Information:** Use **`Tags`** for environmental or organizational data: `mlflow.set_tag("user", "data_scientist_A")`, `mlflow.set_tag("git_commit", "a1b2c3d4")`. This separation ensures that your primary configuration settings are immutable and easily comparable, while contextual information remains flexible.
