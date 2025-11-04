@@ -1,0 +1,21 @@
+execution_duration_ms: 9118
+request_preview: '{"prompt": "# Smart Tourism Tool Classification\n\n## Name\n```markdown\nTOURISMATIC\n===========\n```\n\n##
+  Description\n```markdown\nA technological solution that provides tourist offices
+  with the ability to **display destinations'' full tourist product offers through
+  their websites**. It is an independent, modern and open marketplace (it can be shared
+  with any tourism product provider), customisable, multi-language and multi-source
+  as it works as a meta search engine. Through a simple banner they link directly
+  to the provider''s sales platform, email or phone. Offers can be uploaded via APIs
+  or Intranets.\n```\n\n## Classification Reasoning\n\n**Context 1: Design, Management
+  & Operations of Tourism Products**\n- Deployment: Is the STT a tool that helps tourism
+  providers deploy their offerings?\n  - Answer: \n- Design: Is the STT a tool used
+  to help Tourism Providers design and build their tourism offering?\n  - Answer:
+  \n- Operation: Can the STT be used to assist in the daily manag...'
+request_time: '2025-11-04T14:05:07.276Z'
+response_preview: '"```json\n[\n  \"Deployment\",\n  \"Pre Consumption\"\n]\n```"'
+state: OK
+trace_id: tr-147f05c58d03130777789dbde8e54b2a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT

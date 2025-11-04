@@ -1,0 +1,21 @@
+execution_duration_ms: 5962
+request_preview: '{"prompt": "# Smart Tourism Tool Classification\n\n## Name\n```markdown\nMEASURING
+  CO\n============\n```\n\n## Description\n```markdown\nMolukas'' wireless CO₂ monitoring
+  solution consists of wireless sensors that monitor carbon dioxide levels. You can
+  see the data and receive alerts from the Molukas cloud platform.\n\nThanks to the
+  use of wireless communication, installation is very simple and durable.\n\nThe air
+  quality monitoring solution automatically measures indoor carbon dioxide concentration,
+  temperature and humidity in real time, and triggers automatic mitigation measures
+  based on occupancy and foot traffic. The solution helps to reduce the spread of
+  COVID-19 by providing alerts when clean air needs to be provided and potentially
+  contaminated air needs to be removed.\n\nThe wireless CO₂ sensor measures CO₂ emissions
+  into the atmosphere and is equipped with an NDIR CO₂ sensor and a long-lasting battery.
+  It is dust resistant and best suited for use cases that require reliable ...'
+request_time: '2025-11-04T14:04:47.938Z'
+response_preview: '"```json\n[\n  \"Operation\"\n]\n```"'
+state: OK
+trace_id: tr-48cc17ea7a634d5d98e60829a314abc2
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT

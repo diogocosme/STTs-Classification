@@ -94,7 +94,7 @@ The evaluation script provides a comprehensive report on the model's performance
 
 # MLflow Tracking Structure for STT Classification Experiments
 
-<img src="https://mlflow.org/docs/latest/api_reference/_static/MLflow-logo-final-black.png" alt="MLflow Logo" width="300" height="100">
+<a href="https://mlflow.org/" target="_blank"><img src="https://mlflow.org/docs/latest/api_reference/_static/MLflow-logo-final-black.png" alt="MLflow Logo" width="300" height="100"></a>
 
 
 Here I explain how the MLflow tracking structure is organized for the STT classification experiments.
@@ -131,3 +131,18 @@ Experiment: STT_Classification_v1
 **Model Configuration:** Use **`Parameters`** for fixed configuration elements of your run: `mlflow.log_param("model_name", "llama-3.3-8b")`, `mlflow.log_param("prompt_version_resolved", "v1")` $\rightarrow$ Critical for reproducibility!
 
 **Contextual Information:** Use **`Tags`** for environmental or organizational data: `mlflow.set_tag("user", "data_scientist_A")`, `mlflow.set_tag("git_commit", "a1b2c3d4")`. This separation ensures that your primary configuration settings are immutable and easily comparable, while contextual information remains flexible.
+
+--- 
+
+# Data Versioning with Data Version Control (DVC)
+
+<a href="https://dvc.org/" target="_blank"><img src="https://dvc.org/img/logos/dvc.svg" alt="DVC Logo" width="200" height="100"></a>
+
+Data Version Control (DVC) is used in this project to manage and version the datasets used for STT classification. DVC allows us to track changes to data files, share datasets across team members, and reproduce experiments with specific versions of the data.
+
+How DVC is used in this project:
+- The folder `tmp/dvc-storage` **is representing the DVC remote storage** where the actual data files are stored. Instead of a local folder, this can be a remote storage location (e.g., AWS S3, Google Drive, etc.).
+- The **datasets are tracked using DVC commands** (similar to Git commands), allowing us to create different versions of the datasets as needed. **In the GitHub project, we only push the DVC metafiles** (e.g., `.dvc` files) and not the actual data files, keeping the repository lightweight.
+  > In reality, we are also pushing the actual data files to the GitHub repository for simplicity, but in a real-world scenario, these files should be stored in the DVC remote storage outside the root project.
+- When a **change is made to a dataset**, we create a new `git tag` representing the **new version** of the dataset (e.g., `v1`, `manual_v1`). This is useful for retrieving the specific version of the dataset used instead the specific commit hash.
+- **Each MLflow experiment is linked to a specific dataset version**, allowing us to track which dataset version was used for each classification run. Check each experiment tags in MLflow for DVC dataset version information.

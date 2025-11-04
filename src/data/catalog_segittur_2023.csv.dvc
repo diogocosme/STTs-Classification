@@ -1,0 +1,5 @@
+outs:
+- md5: 5185d105cdc9eee32d66e5c578418731
+  size: 552709
+  hash: md5
+  path: catalog_segittur_2023.csv

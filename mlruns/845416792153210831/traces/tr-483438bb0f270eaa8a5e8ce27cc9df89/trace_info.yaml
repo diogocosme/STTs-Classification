@@ -1,0 +1,32 @@
+execution_duration_ms: 3022
+request_preview: '{"prompt": "# Smart Tourism Tool Classification\n\n## Name\n```markdown\nMONITOR
+  OF TOURISM SUSTAINABILITY IN DESTINATIONS\n=================================================\n```\n\n##
+  Description\n```markdown\n**Goals and benefits**:\n\n* To help destination managers
+  work together with the private sector to offer a sustainable tourism experience.\n*
+  Identify areas for improvement in the perception of tourists, who are increasingly
+  responsible and sustainable, during the decision-making, visit and prescription
+  phases.\n* Improve the image and reputation of the different tourism services, and
+  in turn the destination as a whole.\n* Incorporate the perspective of local population
+  in the sustainability strategy of the tourist activity of their destinations.\n\n**Content**:\n\n*
+  **OFERTA module:** characterisation of the tourist offerings in terms of sustainability
+  (certifications available, communication in online channels, etc.)\n* **DEMANDA
+  module:** indicators of visitor perception a...'
+request_time: '2025-11-04T14:03:52.332Z'
+response_preview: '"## Classification Reasoning\n\nThis tool is a technological solution
+  aimed at helping destination managers and the private sector offer a sustainable
+  tourism experience. It involves the use of data and indicators to assess and improve
+  the sustainability of tourist offerings, resident opinions, and visitor perception.\n\n**Context
+  1: Design, Management & Operations of Tourism Products**\n- Deployment: Is the STT
+  a tool that helps tourism providers deploy their offerings?\n  - Answer: No.\n-
+  Design: Is the STT a tool used to help Tourism Providers design and build their
+  tourism offering?\n  - Answer: No.\n- Operation: Can the STT be used to assist in
+  the daily management and operation of a tourism service?\n  - Answer: Yes.\n- Maintenance/Evolution:
+  Is the STT used to help Tourism Providers analyze their performance and tourist
+  data patterns to make better-informed future decisions?\n  - Answer: Yes.\n\n**Context
+  2: Marketing**\n- Pre Consumption: Is the STT a tool used to help touri...'
+state: OK
+trace_id: tr-483438bb0f270eaa8a5e8ce27cc9df89
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT
