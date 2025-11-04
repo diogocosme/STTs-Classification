@@ -1,8 +1,9 @@
 artifact_uri: mlflow-artifacts:/845416792153210831/887d781652364f49a67aaf6ac283995c/artifacts
+deleted_time: 1762264386132
 end_time: 1762257171928
 entry_point_name: ''
 experiment_id: '845416792153210831'
-lifecycle_stage: active
+lifecycle_stage: deleted
 run_id: 887d781652364f49a67aaf6ac283995c
 run_name: meta-llama/llama-3.3-8b-instruct:free_20251104_115240
 source_name: ''
