@@ -1,0 +1,21 @@
+execution_duration_ms: 2568
+request_preview: '{"prompt": "# Smart Tourism Tool Classification\n\n## Name\n```markdown\nTECHNICAL
+  ASSISTANCE FOR DEVELOPING A TOURIST DESTINATION SUSTAINABILITY PLAN\n=============================================================================\n```\n\n##
+  Description\n```markdown\nThe strategic purpose of the call for proposals is to
+  enable and promote the recovery, modernisation, reactivation and revitalisation
+  of the tourist destination, with a view to creating a more responsible and sustainable
+  model that facilitates development and focusing efforts on achieving a smart, sustainable
+  and safe tourist destination.\n\nInteligencia Turística provides technical assistance
+  for the participation in Tourist Destination Sustainability Plans being called by
+  the Ministry of Industry, Trade and Tourism throughout the bidding process.\n```\n\n##
+  Classification Reasoning\n\n**Context 1: Design, Management & Operations of Tourism
+  Products**\n- Deployment: Is the STT a tool that helps tourism providers deploy
+  ...'
+request_time: '2025-11-04T14:04:45.297Z'
+response_preview: '"```json\n[\n  \"Consultant Service\"\n]\n```"'
+state: OK
+trace_id: tr-d16fcf89ae3a733363b8d80729bf40f4
+trace_location:
+  mlflow_experiment:
+    experiment_id: '845416792153210831'
+  type: MLFLOW_EXPERIMENT
