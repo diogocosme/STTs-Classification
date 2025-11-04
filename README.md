@@ -90,9 +90,12 @@ The evaluation script provides a comprehensive report on the model's performance
 
 
 
+---
 
+# MLflow Tracking Structure for STT Classification Experiments
 
-## MLflow Tracking
+<img src="https://mlflow.org/docs/latest/api_reference/_static/MLflow-logo-final-black.png" alt="MLflow Logo" width="300" height="100">
+
 
 Here I explain how the MLflow tracking structure is organized for the STT classification experiments.
 
