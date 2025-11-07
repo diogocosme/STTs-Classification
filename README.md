@@ -80,6 +80,7 @@ The evaluation script provides a comprehensive report on the model's performance
   - In MLflow trace, it should be visible the two different modules used (identification and classification).
 - Experiment with different language models by implementing new subclasses of the `Model` class.
 - The idea is to have different configurations files, load them, and then just run the entire DVC pipeline. I could save in a folder all the test configurations I want to try.
+- Then create a report explaining the project structure, how to add new models, how to run experiments with different configurations, and how to interpret the results.
   
 ```txt
 configs/
