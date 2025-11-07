@@ -74,8 +74,28 @@ The evaluation script provides a comprehensive report on the model's performance
 ## Next Steps ⌛
 
 - Gather more manual classification examples to improve the training dataset (with STT classified examples and non-STT).
-- Integrate the MLFlow tracking system to log experiments, prompt and model versions, and results.
+- Aspects to taken into account in structuring this project:
+  - Two modules (identification and classification).
+  - in each run, I need to log the model used (OpenRouter model or Other, prompts version, the code used to check the metrics implementation, tokens consumed, time taken, etc).
+  - In MLflow trace, it should be visible the two different modules used (identification and classification).
 - Experiment with different language models by implementing new subclasses of the `Model` class.
+- The idea is to have different configurations files, load them, and then just run the entire DVC pipeline. I could save in a folder all the test configurations I want to try.
+  
+```txt
+configs/
+├── experiments/
+│   ├── baseline_experiment.yaml
+│   ├── gpt4_vs_llama.yaml
+│   ├── prompt_engineering_v1.yaml
+│   └── temperature_sweep.yaml
+├── models/
+│   ├── gpt4o_mini.yaml
+│   ├── llama_3_8b.yaml
+│   └── claude_sonnet.yaml
+└── datasets/
+    ├── v1_full.yaml
+    └── v1_sample_100.yaml
+```
 
 ## Experiments that may be worth trying
 
@@ -101,6 +121,8 @@ Here I explain how the MLflow tracking structure is organized for the STT classi
 
 1. Firstly, for each dataset version we create a new MLflow Experiment. For example, if we have a dataset version `v1`, we create an experiment named `STT_Classification_v1`. This experiment will contain all the runs related to that specific dataset version.
     > **An MLflow *experiment* for each dataset version.**
+
+    We can save the metadata of an experiment to a JSON file by doing `experiment.__dict__`. `experiment` is the object returned by `mlflow.set_experiment(...)`.
 2. Within each experiment, we create multiple Runs. Each Run corresponds to a specific configuration of the language model used for classification. The configuration includes parameters such as:
    - Model name (e.g., `llama-3.3-8b`, `gpt-4o-mini`, `claude-3-sonnet`)
    - Prompt version used (e.g., `v1`, `v2`)
