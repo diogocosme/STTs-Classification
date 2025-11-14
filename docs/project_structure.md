@@ -32,17 +32,19 @@ A standardized directory structure will be adopted to support this configuration
 .
 ├── configs/
 │   ├── datasets/
+│   │   ├── baseline.yaml
 │   │   ├── catalog_v1.yaml
 │   │   └── catalog_v2_augmented.yaml
+│   ├── experiments/
+│   │   ├── baseline.yaml
+│   │   └── exp_on_dataset_v1.yaml
 │   ├── models/
+│   │   ├── baseline.yaml
 │   │   ├── gpt-4o-mini.yaml
 │   │   └── llama-3-8b.yaml
-├── experiments/
-│   │   └── exp_on_dataset_v1.yaml
 │   └── runs/
-│       └── dataset_v1/
-│           ├── baseline.yaml
-│           └── model_comparison.yaml
+│       └── dataset_baseline/
+│           └── baseline.yaml
 ├── notebooks/
 │   └── classification.ipynb
 ├── src/
