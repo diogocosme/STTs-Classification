@@ -1,0 +1,13 @@
+# dvc.yaml
+stages:
+  run_configurations:
+    # Use a glob pattern to automatically find all .yaml files in the directory
+    foreach: glob("configs/experiments/*.yaml")
+    do:
+      cmd: >
+        python src/run_configuration.py
+        --config ${item}
+      deps:
+        - src/run_configuration.py
+        - src/utils/
+        - configs/
