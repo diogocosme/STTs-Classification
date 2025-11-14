@@ -1,0 +1,5 @@
+# The script reads these files directly. DVC ensures they are the correct version.
+catalog_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
+ground_truth_path: "<FILE_PATH_FROM_PROJECT_ROOT>" # These are the results of the manual classification
+# This tag is logged to MLflow to link the run to the Git/DVC version.
+dvc_tag: "dataset-v1.0" # Change this with a specific name for the dataset

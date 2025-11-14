@@ -1,0 +1,14 @@
+description: "<BRIEF_DESCRIPTION_OF_THE_RUN>" # e.g., "Baseline run using LLaMA 3 8B model"
+
+# References to component configurations
+model: "<YAML_FILE_WITH_MODEL_CONFIG>" # e.g., "configs/models/baseline.yaml"
+
+# MLflow Run-specific parameters
+prompts:
+  identifier_prompt_path: "<PATH_TO_IDENTIFIER_PROMPT>" # e.g., "src/prompts/stt_identifier.md"
+  classifier_prompt_path: "<PATH_TO_CLASSIFIER_PROMPT>" # e.g., "src/prompts/stt_classifier.md"
+  # Here, we will retrieve the prompt version using the aliases. Therefore, there is no need to pass the version on, either.
+
+tags:
+  author: "<AUTHOR_NAME>" # e.g., "Diogo Cosme"
+  # More tags as needed can be added here.
