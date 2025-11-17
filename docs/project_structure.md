@@ -100,7 +100,9 @@ model: "models/llama-3-8b.yaml"
 # MLflow Run-specific parameters
 prompts:
   identifier_prompt_path: "src/prompts/stt_identifier.md"
+  identifier_prompt_version: "1"
   classifier_prompt_path: "src/prompts/stt_classifier.md"
+  classifier_prompt_version: "1"
 
 tags:
   author: "diogo.cosme"
