@@ -1,0 +1,5 @@
+name: "test-model" # e.g., "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo"
+provider: "Example" # e.g., "huggingface", "openrouter". This is important to know which Model sub class to instantiate.
+parameters:
+  temperature: 0.1 # This shouldn't be updated. Higher temperature means more randomness.
+  # For open-source models, more parameters can be added here.

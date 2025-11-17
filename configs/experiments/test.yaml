@@ -1,0 +1,10 @@
+# filepath: configs/experiments/exp_on_dataset_v1.yaml
+
+# Defines the name of the MLflow Experiment
+experiment_name: "testing-setup"
+
+# Defines the dataset for all runs in this experiment
+dataset_config: "configs/datasets/test.yaml" # e.g., "configs/datasets/baseline.yaml"
+
+# Points to a directory containing all run configurations for this experiment
+runs_directory: "configs/runs/manual_v1/" # e.g., "configs/runs/dataset_v1/"
