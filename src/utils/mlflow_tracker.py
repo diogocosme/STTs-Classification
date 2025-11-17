@@ -41,7 +41,8 @@ class MLflowTracker:
             
 
         # self.client = MlflowClient(tracking_uri=self.tracking_uri)
-        mlflow.set_experiment(experiment_name)
+        self.experiment_name = experiment_name
+        mlflow.set_experiment(self.experiment_name)
         
         if tags:
             for key, value in tags.items():
@@ -255,3 +256,23 @@ class MLflowTracker:
         if self.current_run_id:
             return f"{mlflow.get_tracking_uri()}/#/experiments/{mlflow.active_run().info.experiment_id}/runs/{self.current_run_id}"
         return None
+    
+    def search_runs_by_tag(self, tag_key: str, tag_value: str) -> List[Dict[str, Any]]:
+        """
+        Search MLflow runs by tag
+        
+        Args:
+            tag_key: The tag key to filter by
+            tag_value: The tag value to match
+            
+        Returns:
+            List of runs matching the tag filter
+        """
+        runs = mlflow.search_runs(
+            experiment_names=[self.experiment_name],
+            filter_string=f"""
+            tags."{tag_key}" = "{tag_value}"
+            """
+        )
+        
+        return runs.to_dict(orient="records") # Converts the returned DataFrame to list of dicts

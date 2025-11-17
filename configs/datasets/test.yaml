@@ -1,0 +1,5 @@
+# The script reads these files directly. DVC ensures they are the correct version.
+catalog_path: "src/data/catalog_segittur_2023.csv"
+ground_truth_path: "src/data/manual_classification.csv" # These are the results of the manual classification
+# This tag is logged to MLflow to link the run to the Git/DVC version.
+dvc_tag: "manual_v1" # Change this with a specific name for the dataset
