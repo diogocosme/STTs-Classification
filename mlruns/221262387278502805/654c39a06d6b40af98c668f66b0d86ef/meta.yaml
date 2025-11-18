@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/221262387278502805/654c39a06d6b40af98c668f66b0d86ef/artifacts
+deleted_time: 1763478532761
+end_time: 1763478380396
+entry_point_name: ''
+experiment_id: '221262387278502805'
+lifecycle_stage: deleted
+run_id: 654c39a06d6b40af98c668f66b0d86ef
+run_name: A Run example to test the setup_20251118_150618
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763478379962
+status: 3
+tags: []
+user_id: Diogo Cosme

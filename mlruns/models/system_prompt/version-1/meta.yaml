@@ -1,0 +1,15 @@
+creation_timestamp: 1763478323948
+current_stage: None
+deployment_job_state: null
+description: Initial commit of system prompt
+last_updated_timestamp: 1763478323948
+model_id: ''
+name: system_prompt
+run_id: ''
+run_link: ''
+source: dummy-source
+status: READY
+status_message: null
+storage_location: dummy-source
+user_id: null
+version: 1

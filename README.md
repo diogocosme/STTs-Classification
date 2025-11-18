@@ -2,6 +2,66 @@
 
 This repository contains a Python-based project for classifying Smart Tourism Tools (STTs) using Language Models (LMs). The system takes a dataset of tourism solutions, uses a LM to classify them according to a predefined taxonomy, and evaluates the performance of the classification against a manually labeled ground truth dataset.
 
+## Before running the code
+1. Version your dataset with Data Version Control (DVC).
+2. Register the prompts to be used in the MLflow Prompt Registry
+3. Set up the required API keys in the `.env` file.
+4. Install the required Python packages from `requirements.txt`.
+5. Check if your model as an associated Python Class that implements the abstract `Model` class.
+
+## MLflow Experiment Creation Guidelines
+
+### When to Create a New Experiment
+
+Following MLflow best practices, experiments should group **related runs that you want to compare**. Create a new experiment when you have:
+
+| Change Type | New Experiment? | Reason |
+|-------------|----------------|---------|
+| **New dataset version** | ✅ YES | Different data = different evaluation context |
+| **Major prompt overhaul** | ✅ YES | Fundamentally different classification approach |
+| **Major code refactor** | ✅ YES | Changed classification logic (e.g., new evaluation metrics, pipeline restructure) |
+| **New model** | ❌ NO | Track as a Run parameter for comparison |
+| **Minor prompt adjustments** | ❌ NO | Track via git tags and run parameters |
+| **Hyperparameter changes** | ❌ NO | Track as Run parameters |
+| **Bug fixes** | ❌ NO | Tag with git commit hash |
+
+### Experiment Naming Convention
+
+Use a hierarchical naming structure that reflects major version boundaries:
+
+```
+STT_Classification_{dataset_version}_{prompt_major_version}
+```
+
+**Examples:**
+- `STT_Classification_v1_prompt_v1`
+- `STT_Classification_v1_prompt_v2` (major prompt redesign)
+- `STT_Classification_v2_prompt_v1` (new dataset)
+
+### Prompt Versioning with MLflow Prompt Registry
+
+All prompts are versioned using MLflow Prompt Registry to leverage MLflow's prompt optimization tools and maintain centralized experiment tracking.
+
+#### Versioning Strategy
+
+**Format**: Use semantic versioning in descriptions/tags: `vMAJOR.MINOR.PATCH`
+- **Major** (v1.0.0 → v2.0.0): Complete prompt restructure, different classification strategy
+- **Minor** (v1.0.0 → v1.1.0): Refined wording, added examples, format adjustments
+- **Patch** (v1.1.0 → v1.1.1): Typo fixes, clarifications (rare in prompts)
+
+#### Using Aliases for Major Version Tracking
+
+To avoid clutter and enable easy navigation, use **MLflow Model Aliases**:
+
+| Alias | Purpose | Example |
+|-------|---------|---------|
+| `v1`, `v2`, `v3` | Points to first version of major release | `v1` → version 1 (v1.0.0) |
+| `v1-latest`, `v2-latest` | Points to most recent minor within major | `v1-latest` → version 3 (v1.2.0) |
+| `production` | Currently deployed version | `production` → version 5 (v2.1.0) |
+| `staging` | Version being tested | `staging` → version 6 (v3.0.0) |
+| `champion` | Best performing version | `champion` → version 4 (v2.0.0) |
+
+
 ## Python Classes Created
 
 - `Model` (in `src/model.py`): An abstract base class defining the interface for language models used in the classification process. The goal is to **abstract away the specifics of different LMs**, allowing for easy integration of various models in diverse testing environments (i.e., the classification pipeline must be agnostic to the underlying model).
@@ -39,29 +99,6 @@ To use the OpenRouter model for classification, you need to set up an API key. F
 ├── README.md                         # This file.
 └── requirements.txt                  # Python dependencies.
 ```
-
-## Configuration
-
-The main behavior of the application is controlled by the [`config.yaml`](config.yaml) file.
-
-```yaml
-# Classification configuration
-classification:
-  system_prompt_path: prompts/system_prompt.md
-  prompt_template_path: prompts/classification_template.md
-```
-
-- **`classification.system_prompt_path`**: Path to the system prompt file.
-- **`classification.prompt_template_path`**: Path to the classification template file.
-
-## Usage
-
-The primary way to run the classification and evaluation is through the Jupyter Notebook.
-
-1. **Open the notebook:**
-   Navigate to [`notebooks/stt-classification.ipynb`](notebooks/stt-classification.ipynb).
-
-2. **Run the cells**
 
 ## Evaluation
 

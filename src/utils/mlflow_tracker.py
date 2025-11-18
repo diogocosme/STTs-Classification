@@ -136,7 +136,15 @@ class MLflowTracker:
                 raise RuntimeError(f"Failed to register template prompt: {e}.")
         
     
-    def log_model_config(self, model_name: str, temperature: float, system_prompt: str, model_size: str):
+    def log_model_config(
+        self, 
+        model_name: str, 
+        identifier_prompt_uri: str,
+        classifier_prompt_uri: str,
+        temperature: float=0.1,
+        system_prompt: str=None, 
+        model_size: str='small'
+    ):
         """
         Log model configuration with enhanced tagging
         
@@ -146,6 +154,8 @@ class MLflowTracker:
         mlflow.log_param("model_name", model_name)
         mlflow.log_param("temperature", temperature)
         mlflow.log_param("model_size", model_size)
+        mlflow.log_param("identifier_prompt_uri", identifier_prompt_uri)
+        mlflow.log_param("classifier_prompt_uri", classifier_prompt_uri)
         
         # Extract model provider and family
         model_family, model_provider = "unknown", "unknown"
@@ -276,3 +286,117 @@ class MLflowTracker:
         )
         
         return runs.to_dict(orient="records") # Converts the returned DataFrame to list of dicts
+    
+    def load_prompt(self, prompt_name: str, version: str = "1", alias: str = "development", version_or_alias: bool = True) -> Optional[str]:
+        """
+        Load a prompt from MLflow Prompt Registry
+        
+        Args:
+            prompt_name: Name of the prompt to load
+            version: Version of the prompt (default: "1")
+            alias: Alias of the prompt version (default: "development")
+            version_or_alias: If True, use version to load prompt; if False, use alias
+            
+        Returns:
+            The prompt template as string, or None if not found
+            The URI used to load the prompt
+        """
+        if '.md' in prompt_name:
+            prompt_name = prompt_name.replace('.md', '')
+        elif 'txt' in prompt_name:
+            prompt_name = prompt_name.replace('.txt', '')
+        
+        uri = ''
+        try:
+            if version_or_alias:
+                uri = f"prompts:/{prompt_name}/{version}"
+                prompt = mlflow.genai.load_prompt(name_or_uri=uri)
+                logger.info(f"Loaded prompt '{prompt_name}' with version '{version}'")
+            else:
+                uri = f"prompts:/{prompt_name}@{alias}"
+                prompt = mlflow.genai.load_prompt(name_or_uri=uri)
+                logger.info(f"Loaded prompt '{prompt_name}' with alias '{alias}'")
+            return prompt, uri
+        
+        except mlflow.exceptions.MlflowException:
+            if version_or_alias:
+                logger.warning(f"Prompt '{prompt_name}' with version '{version}' not found in registry")
+            else:
+                logger.warning(f"Prompt '{prompt_name}' with alias '{alias}' not found in registry")
+            return None, uri
+        
+    def check_if_prompt_exists(self, prompt_name: str, version: str = "1", alias: str = "development", version_or_alias: bool = True) -> bool:
+        """
+        Check if a prompt exists in MLflow Prompt Registry
+        
+        Args:
+            prompt_name: Name of the prompt to check
+            version: Version of the prompt (default: "1")
+            alias: Alias of the prompt version (default: "development")
+            version_or_alias: If True, use version to check; if False, use alias
+            
+        Returns:
+            True if the prompt exists, False otherwise
+        """
+        
+        prompt, uri = self.load_prompt(
+            prompt_name=prompt_name,
+            version=version,
+            alias=alias,
+            version_or_alias=version_or_alias
+        )
+        
+        return prompt.template, uri
+    
+    
+    def log_artifact(self, prompt_content: str, artifact_path: str = None, artifact_name: str = None):
+        """
+        Log prompt content as an artifact in MLflow
+        
+        Args:
+            prompt_content: The prompt template content (string)
+            artifact_path: Path where to store the artifact in MLflow (e.g., "prompts/identifier")
+            artifact_name: Name of the artifact file (e.g., "identifier_prompt.txt"). If None, uses random name.
+        """
+        try:
+            if prompt_content is None:
+                logger.warning("Prompt content is None, skipping artifact logging")
+                return
+            
+            # Create temporary file to store the prompt content
+            import tempfile
+            import os
+            
+            # Determine prefix and suffix from artifact_name
+            if artifact_name:
+                if '.txt' in artifact_name:
+                    prefix = artifact_name.replace('.txt', '') + "_"
+                    suffix = '.txt'
+                elif '.md' in artifact_name:
+                    prefix = artifact_name.replace('.md', '') + "_"
+                    suffix = '.md'
+                else:
+                    prefix = artifact_name
+                    suffix = '.txt'
+            else:
+                prefix = 'prompt_'
+                suffix = '.md'
+            
+            with tempfile.NamedTemporaryFile(mode='w', suffix=suffix, prefix=prefix, delete=False) as tmp_file:
+                # Write the prompt content directly
+                content = prompt_content.template if hasattr(prompt_content, 'template') else str(prompt_content)
+                tmp_file.write(content)
+                tmp_file_path = tmp_file.name
+            
+            # Log the temporary file as an artifact
+            mlflow.log_artifact(tmp_file_path, artifact_path=artifact_path)
+            
+            # Clean up temporary file
+            os.remove(tmp_file_path)
+            
+            logger.info(f"Logged prompt artifact to '{artifact_path}'")
+            
+        except Exception as e:
+            logger.error(f"Failed to log artifact to '{artifact_path}': {e}")
+            raise
+        
