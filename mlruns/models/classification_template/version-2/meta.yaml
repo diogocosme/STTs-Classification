@@ -1,8 +1,8 @@
-creation_timestamp: 1763478324232
-current_stage: Deleted_Internal
+creation_timestamp: 1763572249671
+current_stage: None
 deployment_job_state: null
 description: Initial commit of identifier prompt
-last_updated_timestamp: 1763478345178
+last_updated_timestamp: 1763572249671
 model_id: ''
 name: classification_template
 run_id: ''

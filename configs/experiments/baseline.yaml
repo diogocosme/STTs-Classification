@@ -1,10 +1,11 @@
-# filepath: configs/experiments/exp_on_dataset_v1.yaml
-
+# The Experiment name will follow the template `STT_Classification_{dataset_version}_{prompt_major_version}`
 # Defines the name of the MLflow Experiment
-experiment_name: "<YOUR_EXPERIMENT_NAME>"
+prompt_major_version: "1.x.x"
 
 # Defines the dataset for all runs in this experiment
 dataset_config: "<YAML_FILE_WITH_DATASET_CONFIG>" # e.g., "configs/datasets/baseline.yaml"
 
 # Points to a directory containing all run configurations for this experiment
 runs_directory: "<DIRECTORY_WITH_RUN_CONFIGS>" # e.g., "configs/runs/dataset_v1/"
+
+description: "<DESCRIPTION_OF_EXPERIMENT>" # e.g., "Experiment to evaluate models on dataset version 1 with prompt version 2"
