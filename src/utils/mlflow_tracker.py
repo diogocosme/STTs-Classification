@@ -61,7 +61,7 @@ class MLflowTracker:
         self.current_run_id = run.info.run_id
         self.traces = [] # Reset traces for new run
         
-        logger.info(f"Started MLflow run: {run_name} (ID: {self.current_run_id})")
+        # logger.info(f"Started MLflow run: {run_name} (ID: {self.current_run_id})")
         return self.current_run_id
     
     def register_system_prompt(self, system_prompt: str, prompt_name: str = "stt_classification_system_prompt", 
@@ -141,6 +141,8 @@ class MLflowTracker:
         model_name: str, 
         identifier_prompt_uri: str,
         classifier_prompt_uri: str,
+        identifier_prompt_version: str,
+        classifier_prompt_version: str,
         temperature: float=0.1,
         system_prompt: str=None, 
         model_size: str='small'
@@ -156,6 +158,8 @@ class MLflowTracker:
         mlflow.log_param("model_size", model_size)
         mlflow.log_param("identifier_prompt_uri", identifier_prompt_uri)
         mlflow.log_param("classifier_prompt_uri", classifier_prompt_uri)
+        mlflow.log_param("identifier_prompt_version", identifier_prompt_version)
+        mlflow.log_param("classifier_prompt_version", classifier_prompt_version)
         
         # Extract model provider and family
         model_family, model_provider = "unknown", "unknown"
@@ -305,7 +309,7 @@ class MLflowTracker:
             prompt_name = prompt_name.replace('.md', '')
         elif 'txt' in prompt_name:
             prompt_name = prompt_name.replace('.txt', '')
-        
+            
         uri = ''
         try:
             if version_or_alias:
@@ -325,7 +329,7 @@ class MLflowTracker:
                 logger.warning(f"Prompt '{prompt_name}' with alias '{alias}' not found in registry")
             return None, uri
         
-    def check_if_prompt_exists(self, prompt_name: str, version: str = "1", alias: str = "development", version_or_alias: bool = True) -> bool:
+    def check_if_prompt_exists(self, prompt_name: str, version: str = "1.0.0", alias: str = "development", version_or_alias: bool = True) -> bool:
         """
         Check if a prompt exists in MLflow Prompt Registry
         
@@ -338,13 +342,36 @@ class MLflowTracker:
         Returns:
             True if the prompt exists, False otherwise
         """
+        prompt_name = prompt_name.replace('.md', '').replace('.txt', '')
         
-        prompt, uri = self.load_prompt(
-            prompt_name=prompt_name,
-            version=version,
-            alias=alias,
-            version_or_alias=version_or_alias
-        )
+        prompt, uri = None, ""
+        
+        if not version_or_alias: # Search for alias
+            prompt, uri = self.load_prompt(
+                prompt_name=prompt_name,
+                version=version,
+                alias=alias,
+                version_or_alias=version_or_alias
+            )
+        else:
+            latest_prompt = mlflow.genai.load_prompt(name_or_uri=f"prompts:/{prompt_name}@latest")
+            is_version_unique = False
+            
+            """
+            Searching for "@latest" retrieves the most recent version. Then, we iterate over all the MLflow prompt versions (e.g. 1, 2, 3, 4, etc.) to check which one has version x.x.x.
+            """
+            for i in range(1, int(latest_prompt._version) + 1):
+                i_prompt, i_uri = self.load_prompt(
+                    prompt_name=prompt_name,
+                    version=str(i),
+                    version_or_alias=True
+                )
+                
+                if i_prompt.tags['version'] == version and is_version_unique:
+                    # It means that there are at least two prompts with the same version
+                    raise ValueError(f"⚠️ Multiple prompts found with the same version: {prompt_name} (version: {version})")
+                elif i_prompt.tags['version'] == version:
+                    prompt, uri, is_version_unique = i_prompt, i_uri, True
         
         return prompt.template, uri
     

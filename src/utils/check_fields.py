@@ -1,9 +1,10 @@
 import yaml
 import os
 from dotenv import load_dotenv
+from utils.mlflow_tracker import MLflowTracker
 
 def check_field_exists(config, field_name, config_type):
-    if field_name not in config and config[field_name] is not None:
+    if field_name not in config or config[field_name] is None:
         raise ValueError(f"{config_type} configuration missing '{field_name}' field: ", yaml.dump(config))
 
 
@@ -27,9 +28,10 @@ def check_dataset_config_fields(dataset_config):
     check_field_exists(dataset_config, 'dvc_tag', 'Dataset')
     
 def check_experiment_config_fields(experiment_config):
-    check_field_exists(experiment_config, 'experiment_name', 'Experiment')
+    check_field_exists(experiment_config, 'prompt_major_version', 'Experiment')
     check_field_exists(experiment_config, 'dataset_config', 'Experiment')
     check_field_exists(experiment_config, 'runs_directory', 'Experiment')
+    check_field_exists(experiment_config, 'description', 'Experiment')
     
 def check_mlflow_tracking_uri() -> str:
     load_dotenv()
@@ -41,7 +43,7 @@ def check_mlflow_tracking_uri() -> str:
         
     return tracking_uri
 
-def check_if_prompts_exist(mlflow_tracker, run_config):
+def check_if_prompts_exist(mlflow_tracker: MLflowTracker, run_config):
     identifier_prompt, identifier_prompt_uri = mlflow_tracker.check_if_prompt_exists(
         prompt_name= run_config['prompts']['identifier_prompt_path'].split('/')[-1], 
         version= run_config['prompts']['identifier_prompt_version']
