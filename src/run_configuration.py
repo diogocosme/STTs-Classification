@@ -122,12 +122,18 @@ def setup_experiment(config_path: str) -> MLflowTracker:
 def get_git_commit_hash():
     """Get the current git commit hash"""
     try:
-        commit_hash = subprocess.check_output(
+        result = subprocess.run(
             ['git', 'rev-parse', 'HEAD'],
             cwd=project_root,
-            stderr=subprocess.PIPE
-        ).decode('utf-8').strip()
-        return commit_hash
+            capture_output=True,
+            text=True,
+            check=False
+        )
+        if result.returncode == 0:
+            return result.stdout.strip()
+        else:
+            print(f"⚠️ Could not get git commit hash: {result.stderr.strip()}")
+            return "unknown"
     except Exception as e:
         print(f"⚠️ Could not get git commit hash: {e}")
         return "unknown"

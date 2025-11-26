@@ -1,10 +1,6 @@
 import mlflow
-import mlflow.sklearn
-from mlflow.tracking import MlflowClient
-import json
-import hashlib
 from pathlib import Path
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional, List, Tuple
 import logging
 from datetime import datetime
 
@@ -242,19 +238,6 @@ class MLflowTracker:
             logger.warning("No per-category metrics found in evaluation results.")
             
     
-    # def log_dataset_info(self, ground_truth_path: str, num_samples: int, dvc_data_url: str, dvc_data_version: str):
-    #     """
-    #         Log dataset information
-    #         Args:   
-    #         - dvc_data_url: URL to the Data Version Control (DVC) remote storage
-    #         - dvc_data_version: Version of the data in DVC
-    #     """
-    #     mlflow.log_param("ground_truth_path", ground_truth_path)
-    #     mlflow.log_param("num_samples", num_samples)
-    #     mlflow.log_param("dvc_data_url", dvc_data_url)
-    #     mlflow.log_param("dvc_data_version", dvc_data_version)
-        
-    
     def end_run(self):
         """End the current MLflow run"""
         if self.current_run_id:
@@ -291,7 +274,7 @@ class MLflowTracker:
         
         return runs.to_dict(orient="records") # Converts the returned DataFrame to list of dicts
     
-    def load_prompt(self, prompt_name: str, version: str = "1", alias: str = "development", version_or_alias: bool = True) -> Optional[str]:
+    def load_prompt(self, prompt_name: str, version: str = "1", alias: str = "development", version_or_alias: bool = True) -> Tuple[Optional[Any], str]:
         """
         Load a prompt from MLflow Prompt Registry
         
@@ -302,8 +285,9 @@ class MLflowTracker:
             version_or_alias: If True, use version to load prompt; if False, use alias
             
         Returns:
-            The prompt template as string, or None if not found
-            The URI used to load the prompt
+            Tuple containing:
+                - prompt: The prompt object, or None if not found
+                - uri: The URI used to load the prompt
         """
         if '.md' in prompt_name:
             prompt_name = prompt_name.replace('.md', '')
@@ -329,18 +313,20 @@ class MLflowTracker:
                 logger.warning(f"Prompt '{prompt_name}' with alias '{alias}' not found in registry")
             return None, uri
         
-    def check_if_prompt_exists(self, prompt_name: str, version: str = "1.0.0", alias: str = "development", version_or_alias: bool = True) -> bool:
+    def check_if_prompt_exists(self, prompt_name: str, version: str = "1.0.0", alias: str = "development", version_or_alias: bool = True) -> Tuple[str, str]:
         """
         Check if a prompt exists in MLflow Prompt Registry
         
         Args:
             prompt_name: Name of the prompt to check
-            version: Version of the prompt (default: "1")
+            version: Version of the prompt (default: "1.0.0")
             alias: Alias of the prompt version (default: "development")
             version_or_alias: If True, use version to check; if False, use alias
             
         Returns:
-            True if the prompt exists, False otherwise
+            Tuple containing:
+                - template: The prompt template content (str)
+                - uri: The URI of the prompt (str)
         """
         prompt_name = prompt_name.replace('.md', '').replace('.txt', '')
         
@@ -367,10 +353,10 @@ class MLflowTracker:
                     version_or_alias=True
                 )
                 
-                if i_prompt.tags['version'] == version and is_version_unique:
+                if i_prompt and i_prompt.tags['version'] == version and is_version_unique:
                     # It means that there are at least two prompts with the same version
                     raise ValueError(f"⚠️ Multiple prompts found with the same version: {prompt_name} (version: {version})")
-                elif i_prompt.tags['version'] == version:
+                elif i_prompt and i_prompt.tags['version'] == version:
                     prompt, uri, is_version_unique = i_prompt, i_uri, True
         
         return prompt.template, uri

@@ -5,7 +5,7 @@ from utils.mlflow_tracker import MLflowTracker
 
 def check_field_exists(config, field_name, config_type):
     if field_name not in config or config[field_name] is None:
-        raise ValueError(f"{config_type} configuration missing '{field_name}' field: ", yaml.dump(config))
+        raise ValueError(f"{config_type} configuration missing '{field_name}' field: {yaml.dump(config)}")
 
 
 def check_run_config_fields(run_config):
@@ -64,9 +64,9 @@ def check_if_prompts_exist(mlflow_tracker: MLflowTracker, run_config):
 
 def check_temperature_value(model_config):
     temperature = model_config['parameters'].get('temperature', None)
-    if isinstance(temperature, (float, int)) and 0.0 < temperature <= 1.0:
+    if isinstance(temperature, (float, int)) and 0.0 <= temperature <= 1.0:
         temperature = str(temperature)
     else:
-        raise ValueError(f"⚠️ Invalid temperature value in model configuration: {temperature}. Must be a float between 0.0 (exclusive) and 1.0.")
+        raise ValueError(f"⚠️ Invalid temperature value in model configuration: {temperature}. Must be a float between 0.0 and 1.0.")
 
     return temperature
