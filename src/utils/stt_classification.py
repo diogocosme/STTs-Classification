@@ -7,6 +7,7 @@ from .model import Model
 import re
 import mlflow
 from enum import Enum
+from mlflow.entities.model_registry import PromptVersion
 
 logger = logging.getLogger(__name__)
 
@@ -18,13 +19,18 @@ class OutputFormat(Enum):
 
 class STTClassification:
     
-    def __init__(self, model: Model, identifier_prompt: str, classifier_prompt: str):
+    def __init__(
+        self, model: Model, 
+        identifier_prompt: PromptVersion, 
+        classifier_prompt: PromptVersion, 
+        system_prompt: PromptVersion
+    ):
         self.model = model
         self.identifier_prompt = identifier_prompt
         self.classifier_prompt = classifier_prompt
-
+        self.system_prompt = system_prompt
         
-    def _build_prompt(self, prompt: str, solution_name: str, solution_description: str) -> str:
+    def _build_prompt(self, prompt, solution_name: str, solution_description: str) -> str:
         """Build the final prompt by replacing placeholders in the template"""
         prompt = prompt.format(
             solution_name=solution_name, 
@@ -145,7 +151,9 @@ class STTClassification:
             prompt_1 = self._build_prompt(self.identifier_prompt, solution_name, solution_description)
             identifier_response = self.model.send_prompt(prompt_1)
             
-            possible_stts = self._extract_identifier_output(identifier_response, solution_name)
+            # possible_stts = self._extract_identifier_output(identifier_response, solution_name)
+            print(identifier_response)
+            possible_stts = json.loads(identifier_response.replace("```json", "").replace("```", "").strip())
             
             if possible_stts and possible_stts[0].get('stt') is not True:
                 return possible_stts, None, None
@@ -159,7 +167,7 @@ class STTClassification:
                     possible_stt['name'],
                     possible_stt['description']
                 )
-                classification_response = self.model.send_prompt(prompt_2)
+                classification_response = self.model.send_prompt(prompt_2, self.system_prompt)
                 
                 # 4. Extract and return the classification result
                 result = self._extract_output(classification_response, output_format)

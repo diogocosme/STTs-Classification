@@ -19,6 +19,16 @@ python run.py configs/experiments/<THE_EXPERIMENT>.yaml
 ```
 > This will start the MLflow server, set up the MLflow experiment, and execute the classification pipeline according to the specified configurations.
 
+
+## Updates to the Classification Pipeline
+
+- If you need to modify the classification logic, edit the `STTClassification` class in [`src/stt_classification.py`](src/utils/stt_classification.py).
+- To add support for a new language model, create a new class that inherits from the abstract `Model` class in [`src/model.py`](src/utils/model.py) and implement the required methods.
+- To change the prompts used for classification, update the prompt templates in the `prompts/` directory and register the new versions in the MLflow Prompt Registry ([see notebook](notebooks/register_prompts.ipynb)).
+- To adjust the dataset or run configurations, modify the corresponding YAML files in the `configs/` directory.
+- To change the experiment preparation logic, edit the [`src/run_configuration.py`](src/utils/run_configuration.py) file.
+- To change the MLflow logging logic, edit the [`src/utils/mlflow_tracker.py`](src/utils/mlflow_tracker.py) file.
+
 ## MLflow Experiment Creation Guidelines
 
 ### When to Create a New Experiment

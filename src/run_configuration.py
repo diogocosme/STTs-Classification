@@ -164,7 +164,7 @@ def check_run_exists(mlflow_tracker: MLflowTracker, run_config, dataset_config) 
 def start_new_run(mlflow_tracker: MLflowTracker, run_config, model_config, hash_signature):
     
     print("\n" + "-"*20 + " MLflow print messages " + "-"*20)
-    identifier_prompt, identifier_prompt_uri, classifier_prompt, classifier_prompt_uri = check_if_prompts_exist(mlflow_tracker, run_config)
+    identifier_prompt, identifier_prompt_uri, classifier_prompt, classifier_prompt_uri, system_prompt, system_prompt_uri = check_if_prompts_exist(mlflow_tracker, run_config)
     
     temperature = check_temperature_value(model_config)
     
@@ -183,15 +183,21 @@ def start_new_run(mlflow_tracker: MLflowTracker, run_config, model_config, hash_
         identifier_prompt_uri=identifier_prompt_uri,
         classifier_prompt_uri=classifier_prompt_uri,
         identifier_prompt_version=run_config['prompts']['identifier_prompt_version'],
-        classifier_prompt_version=run_config['prompts']['classifier_prompt_version']
+        classifier_prompt_version=run_config['prompts']['classifier_prompt_version'],
+        system_prompt_uri=system_prompt_uri,
+        system_prompt_version=run_config['prompts']['system_prompt_version'],
+        model_provider=model_config['provider']
     )
     
     mlflow_tracker.log_artifact(identifier_prompt, artifact_path="prompts", artifact_name=run_config['prompts']['identifier_prompt_path'].split('/')[-1])
     
     mlflow_tracker.log_artifact(classifier_prompt, artifact_path="prompts", artifact_name=run_config['prompts']['classifier_prompt_path'].split('/')[-1])
+    
+    mlflow_tracker.log_artifact(system_prompt, artifact_path="prompts", artifact_name=run_config['prompts']['system_prompt_path'].split('/')[-1])
 
     run_config["identifier_prompt"] = identifier_prompt
     run_config["classifier_prompt"] = classifier_prompt
+    run_config["system_prompt"] = system_prompt
     
     return run_id, run_config
 
@@ -220,8 +226,9 @@ def execute_run(run_config, dataset_config, model_config):
     catalog_df, ground_truth_df = load_dataset(dataset_config)
     
     # Load prompts
-    identifier_prompt = run_config["identifier_prompt"]
-    classifier_prompt = run_config["classifier_prompt"]
+    # identifier_prompt = run_config["identifier_prompt"]
+    # classifier_prompt = run_config["classifier_prompt"]
+    # system_prompt = run_config["system_prompt"]
     
     col_solution_name = dataset_config['columns']['solution_name']
     col_solution_description = dataset_config['columns']['solution_description']
@@ -229,12 +236,13 @@ def execute_run(run_config, dataset_config, model_config):
     
     classification = STTClassification(
         model=model,
-        identifier_prompt=identifier_prompt,
-        classifier_prompt=classifier_prompt
+        identifier_prompt=run_config["identifier_prompt"],
+        classifier_prompt=run_config["classifier_prompt"],
+        system_prompt=run_config["system_prompt"]
     )
     
-    result_df = pd.DataFrame(columns=['solution_name', 'solution_description', 'identifier', 'classification_result'])
-    possible_stts_df = pd.DataFrame(columns=['original_name', 'original_description', 'identifier', 'stt', 'name', 'description'])  
+    result_df = pd.DataFrame(columns=['solution_name', 'solution_description', 'identifier', 'classification_result', 'trace_id'])
+    possible_stts_df = pd.DataFrame(columns=['original_name', 'original_description', 'identifier', 'stt', 'name', 'description', 'trace_id'])  
     
     print("ℹ️ The output format is:", run_config['prompts']['output_format'])
     
@@ -243,31 +251,37 @@ def execute_run(run_config, dataset_config, model_config):
         solution_description = row[col_solution_description]
         identifier = row[col_identifier]
         
-        possible_stts, results, trace_id = classification.classify(
-            solution_name=solution_name,
-            solution_description=solution_description,
-            solution_id=index,
-            output_format=run_config['prompts']['output_format']
-        )
+        try:
         
-        for i, result in enumerate(results):
-            result_df = result_df.append({
-                'solution_name': possible_stts[i]['name'],
-                'solution_description': possible_stts[i]['description'],
-                'identifier': identifier,
-                'classification_result': json.dumps(result),
-                'trace_id': trace_id
-            }, ignore_index=True)
+            possible_stts, results, trace_id = classification.classify(
+                solution_name=solution_name,
+                solution_description=solution_description,
+                solution_id=index,
+                output_format=run_config['prompts']['output_format']
+            )
             
-            possible_stts_df = possible_stts_df.append({
-                'original_name': solution_name,
-                'original_description': solution_description,
-                'identifier': identifier,
-                'stt': possible_stts[i]['stt'],
-                'name': possible_stts[i]['name'] if 'name' in possible_stts[i] else None,
-                'description': possible_stts[i]['description'] if 'description' in possible_stts[i] else None
-            }, ignore_index=True)
-        
+            for i, result in enumerate(results):
+                result_df.loc[len(result_df)] = {
+                    'solution_name': possible_stts[i]['name'],
+                    'solution_description': possible_stts[i]['description'],
+                    'identifier': identifier,
+                    'classification_result': json.dumps(result),
+                    'trace_id': trace_id
+                }
+                
+                possible_stts_df.loc[len(possible_stts_df)] = {
+                    'original_name': solution_name,
+                    'original_description': solution_description,
+                    'identifier': identifier,
+                    'stt': possible_stts[i]['stt'],
+                    'name': possible_stts[i]['name'] if 'name' in possible_stts[i] else None,
+                    'description': possible_stts[i]['description'] if 'description' in possible_stts[i] else None,
+                    'trace_id': trace_id
+                }
+        except Exception as e:
+            print(f"❌ Error classifying solution '{solution_name}': {e}")
+            continue
+            
     return result_df, ground_truth_df, possible_stts
         
 

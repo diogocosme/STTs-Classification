@@ -87,6 +87,7 @@ Smart Tourism Initiatives are programs, policies, events, or strategic efforts t
   - The description is clearly a technological tool, platform, application, or system
   - It provides specific digital capabilities to users
   - Examples: Booking platforms, AR applications, AI systems, data dashboards, mobile apps, CRM systems
+  - **Also include consultant or advisory services related to smart tourism** (these will be further refined in subsequent classification steps)
 
 - **Choose STI** when:
   - The description is an initiative, policy, program, event, or strategic effort
@@ -101,7 +102,11 @@ Smart Tourism Initiatives are programs, policies, events, or strategic efforts t
 Return only the JSON array, no additional text.
 
 The solution name is: 
+```markdown
 {{solution_name}}
+```
 
 The solution description is: 
+```markdown
 {{solution_description}}
+```
