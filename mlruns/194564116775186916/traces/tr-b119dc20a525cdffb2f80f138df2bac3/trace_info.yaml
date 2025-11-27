@@ -1,0 +1,21 @@
+execution_duration_ms: 2670
+request_preview: '{"solution_name": "\"Q\" FOR FOR TOURISM QUALITY. SICTED\r\n===================================",
+  "solution_description": "Technical assistance for the development and implementation
+  of tourism quality systems in destinations (SICTED) or companies (\"Q\" for Tourism
+  Quality certificate).\r\n\r\nThe Integrated System of Spanish Tourism Quality at
+  Destination (SICTED) is a methodology that provides a comprehensive and permanent
+  quality management system in a tourist destination with a conception of the expected
+  results, a focus on continuous improvement and an attitude of recovery and enhancement
+  of resources and space. SICTED seeks to ensure that there is homogeneous quality
+  in the services offered to tourists at a destination, so that no substantial quality
+  deficiencies are found among the agents that make up the offerings at the destination.\r\n\r\nIt
+  relies on a large team of consultants for the efficient and solvent development
+  of projects of different sizes, with notable satisfa...'
+request_time: '2025-11-27T19:32:29.298Z'
+response_preview: '[[{"stt": false}], null, null]'
+state: OK
+trace_id: tr-b119dc20a525cdffb2f80f138df2bac3
+trace_location:
+  mlflow_experiment:
+    experiment_id: '194564116775186916'
+  type: MLFLOW_EXPERIMENT

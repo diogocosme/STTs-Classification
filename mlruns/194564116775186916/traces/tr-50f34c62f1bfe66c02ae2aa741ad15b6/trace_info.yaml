@@ -1,0 +1,21 @@
+execution_duration_ms: 1897
+request_preview: '{"solution_name": "ACCESSCITY PROJECT\r\n==================", "solution_description":
+  "ACCESSCITY offers diagnosis and analysis of the urban environment from three perspectives:
+  universal accessibility, the feminist perspective and citizen participation.\r\n\r\nFor
+  the technical analysis of the environment, a proprietary technological tool for
+  data digitalisation; current European, state and regional regulations on universal
+  accessibility are taken as criteria. Physical, social and functional aspects of
+  the environment are analysed.\r\n\r\nThis tool can be an excellent way to invest
+  in a high quality tourism that is accessible, and also available to everybody, as
+  it allows the status of the town to be checked to see whether it breaks the accessibility
+  chain in routes to tourist destinations of interest.\r\n\r\nIn addition, ACCESSCITY
+  involves the target groups in its projects.\r\n\r\nACCESSCITY offers three types
+  of services:\r\n\r\n* Diagnosis and analysis of areas to extract touri...'
+request_time: '2025-11-27T19:38:16.807Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-50f34c62f1bfe66c02ae2aa741ad15b6
+trace_location:
+  mlflow_experiment:
+    experiment_id: '194564116775186916'
+  type: MLFLOW_EXPERIMENT

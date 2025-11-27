@@ -1,0 +1,17 @@
+execution_duration_ms: 1440
+request_preview: '{"solution_name": "IMPLEMENTATION AND MAINTENANCE OF TOURISM QUALITY
+  SYSTEMS\r\n=========================================================", "solution_description":
+  "Implementation of quality systems in tourism companies and entities with the aim
+  of achieving customer experience excellence, while providing the necessary tools
+  to improve internal management.\r\n\r\n* SICTED, Quality System of Tourist Destinations.\r\n*
+  for Tourism Quality.\r\n* Design and implementation of its own quality manuals adapted
+  to the needs of companies and destinations.\r\n* Mystery customer.", "solution_id":
+  46, "output_format": "json_array"}'
+request_time: '2025-11-27T19:39:35.807Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-f207627500420c5368fe4d92d1fdb1d0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '194564116775186916'
+  type: MLFLOW_EXPERIMENT

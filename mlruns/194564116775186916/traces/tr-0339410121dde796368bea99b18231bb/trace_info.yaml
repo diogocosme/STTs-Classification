@@ -1,0 +1,21 @@
+execution_duration_ms: 2017
+request_preview: '{"solution_name": "DEVELOPMENT OF TOURISM APPS. APP FOR THE TOURISM
+  DEVELOPMENT OF AN AREA\r\n=======================================================================",
+  "solution_description": "Anova develops **digital solutions and mobile apps** with
+  the aim of launching a digital guide through which users can access tourist information
+  and stay up-to-date with the range of products and services in the area.\r\n\r\nThe
+  solution consists of a **management tool** whereby all the roles and entities participating
+  in the ecosystem are parametrised:\r\n\r\n* System configuration.\r\n* Content management.\r\n*
+  User management.\r\n* Report visualisation.\r\n\r\nFor its implementation, Anova
+  is responsible for establishing **functional requirements adapted to the particular
+  needs** of the area, the design of the solution''s look and feel, the development
+  of features and provision of content.\r\n\r\nPrior to implementation, thorough testing
+  is carried out and training provided for the various ...'
+request_time: '2025-11-27T19:39:03.302Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-0339410121dde796368bea99b18231bb
+trace_location:
+  mlflow_experiment:
+    experiment_id: '194564116775186916'
+  type: MLFLOW_EXPERIMENT

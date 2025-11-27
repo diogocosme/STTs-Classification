@@ -1,0 +1,21 @@
+execution_duration_ms: 4190
+request_preview: '{"solution_name": "ADQUIVER – THE DEFINITIVE SELLING REVOLUTION\r\n============================================",
+  "solution_description": "AdQuiver develops its own technology, applying its full
+  potential through two areas:\r\n\r\nthe \"Data and Advanced Analytics\" area, which
+  offers solutions based on Big Data, Advanced Analytics, Artificial Intelligence
+  (AI) and Business Intelligence (BI) to the entire value chain of the tourism sector,
+  with two differentiated services:\r\n\r\n* Data-driven Technology: access as Software
+  as a Service, Platform as a Service or Data Gateway to MoirAI, a Big Data, BI and
+  AI platform capable of unifying all the digital channels and internal information
+  systems of a tourism business in the same ecosystem.\r\n* Data-driven Intelligence:
+  data exploitation through Advanced Analytics techniques and information consumption
+  using dashboards with descriptive and predictive capacity so that different functional
+  areas can extract the maximum value from the dat...'
+request_time: '2025-11-27T19:38:18.762Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-47a25489b6a2cb99b5d78d6abc6027ff
+trace_location:
+  mlflow_experiment:
+    experiment_id: '194564116775186916'
+  type: MLFLOW_EXPERIMENT

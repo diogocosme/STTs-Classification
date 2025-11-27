@@ -1,0 +1,21 @@
+execution_duration_ms: 1511
+request_preview: '{"solution_name": "TOURIST GUIDE APPS WITH AUGMENTED REALITY\r\n=========================================",
+  "solution_description": "This company develops **mobile app guides for tourist destinations,
+  museums and unique sites** that use augmented reality content and elements of gamification
+  to make tourism experiences more attractive.\r\n\r\nAt Amazing Up, they have extensive
+  experience in creating interactive guides for use on mobile phones, a much more
+  impressive and, in the long run, cheaper alternative to classic audio guides.\r\n\r\nIn
+  all their applications, they have achieved great results among the public, who value
+  the ease of use and the great wealth of content on their mobile devices, which makes
+  the visit more attractive and interesting. In addition to photographs and video,
+  both in conventional and 360º format, and high-quality audio, they incorporate impressive
+  Augmented Reality and Virtual Reality videos. These can be developed in several
+  languages.", "solution_id": 2...'
+request_time: '2025-11-27T19:38:58.176Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-1cb3eadd310d25f181761adaa0d3fbba
+trace_location:
+  mlflow_experiment:
+    experiment_id: '194564116775186916'
+  type: MLFLOW_EXPERIMENT

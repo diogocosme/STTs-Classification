@@ -1,0 +1,21 @@
+execution_duration_ms: 1650
+request_preview: '{"solution_name": "TOURISM PLANNING: STRATEGIC PLANS, TOURISM SUSTAINABILITY
+  PLANS\r\n===============================================================", "solution_description":
+  "Strategic planning is a key axis in tourist destinations. As a result, Avivae develops
+  plans that make up the short- and medium- term roadmap with specific and measurable
+  objectives and milestones. With each project, they thoroughly study the essence
+  of the territory to prepare the diagnosis, strategy, action plan and monitoring
+  system according to its needs. The involvement of direct and indirect agents, the
+  in-depth study of the potential areas and the alignment with the 2030 Agenda and
+  with the objectives of Spain''s Recovery, Transformation and Resilience Plan are
+  core axes when carrying out these projects.\r\n\r\nThese are projects intended to
+  increase the competitiveness of the business and public sector, improve the visitor
+  experience and the quality of life of residents.\r\n\r\n* Strategic Tourism Plan...'
+request_time: '2025-11-27T19:39:39.052Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-c0c1ddc658b77a21e62f9640ab83f8f4
+trace_location:
+  mlflow_experiment:
+    experiment_id: '194564116775186916'
+  type: MLFLOW_EXPERIMENT

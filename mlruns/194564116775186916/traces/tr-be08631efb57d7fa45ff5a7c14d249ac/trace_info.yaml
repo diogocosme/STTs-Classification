@@ -1,0 +1,21 @@
+execution_duration_ms: 1599
+request_preview: '{"solution_name": "CULTUAR\r\n=======", "solution_description":
+  "**CultuAR** is a free-of-charge solution for tourists and locals. Based on Augmented
+  Reality technology, it offers real-time dynamic and interactive content. It highlights
+  resources and points of interest, in addition to any digitalised information on
+  tourist destinations. It thus becomes a virtual information office for the destination.\r\n\r\nCurrently,
+  **CultuAR** includes more than 120 municipalities throughout Spain, and is the first
+  community of tourist destinations with augmented reality in Europe.\r\n\r\nThe solution
+  works without an internet connection, and meets needs such as audio guides, digital
+  or physical information panels, or other peripherals used to provide information.
+  All services are unified in the users'' mobile device, resulting in a significant
+  decrease in the carbon footprint and offering an **environmentally responsible solution**.\r\n\r\nThanks
+  to **CultuAR**, augmented reality technology is a...'
+request_time: '2025-11-27T19:39:15.698Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-be08631efb57d7fa45ff5a7c14d249ac
+trace_location:
+  mlflow_experiment:
+    experiment_id: '194564116775186916'
+  type: MLFLOW_EXPERIMENT

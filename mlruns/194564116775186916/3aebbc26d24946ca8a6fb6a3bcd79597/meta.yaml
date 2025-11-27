@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/194564116775186916/3aebbc26d24946ca8a6fb6a3bcd79597/artifacts
+deleted_time: 1764271717623
+end_time: null
+entry_point_name: ''
+experiment_id: '194564116775186916'
+lifecycle_stage: deleted
+run_id: 3aebbc26d24946ca8a6fb6a3bcd79597
+run_name: openai/gpt-oss-20b:free_20251127_192359
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1764271440068
+status: 1
+tags: []
+user_id: Diogo Cosme

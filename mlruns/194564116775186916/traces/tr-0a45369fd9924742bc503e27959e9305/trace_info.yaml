@@ -1,0 +1,18 @@
+execution_duration_ms: 1390
+request_preview: '{"solution_name": "AMADEUS DISCOVER\r\n================", "solution_description":
+  "Amadeus Discover is a simple and efficient platform that allows tourist destination
+  managers to recommend to travellers and locals the main activities as well as many
+  other lesser-known activities in the area.\r\n\r\nThis tool allows small and large
+  tourist destinations to digitalise the recommendation of activities, and facilitates
+  the digitalisation and distribution of SMEs that offer local activities.\r\n\r\nWith
+  this solution, the managers of tourist destinations will offer a better experience
+  to their guests, at the same time that they increase the reservation of activities
+  for the SMEs at the destination.", "solution_id": 21, "output_format": "json_array"}'
+request_time: '2025-11-27T19:38:53.309Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-0a45369fd9924742bc503e27959e9305
+trace_location:
+  mlflow_experiment:
+    experiment_id: '194564116775186916'
+  type: MLFLOW_EXPERIMENT

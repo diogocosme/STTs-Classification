@@ -1,4 +1,4 @@
-name: "meta-llama/llama-3.3-8b-instruct:free" # e.g., "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo"
+name: "openai/gpt-oss-20b:free" # e.g., "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo"
 provider: "openrouter" # e.g., "huggingface", "openrouter". This is important to know which Model sub class to instantiate.
 parameters:
   temperature: 0.000001 # This shouldn't be updated. Higher temperature means more randomness.

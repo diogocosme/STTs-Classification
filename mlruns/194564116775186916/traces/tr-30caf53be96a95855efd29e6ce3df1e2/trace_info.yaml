@@ -1,0 +1,15 @@
+execution_duration_ms: 1626
+request_preview: '{"solution_name": "DRONE RECORDING\r\n===============", "solution_description":
+  "Drone recording in city centres, beaches and places where people concentrate is
+  increasingly accessible to professionals with a flight licence.\r\n\r\nAllard Producciones
+  has had professional pilots since 2014 and flight licences throughout Spain.\r\n\r\nThey
+  are experts in destination videos for tourism, promotional campaigns and events.",
+  "solution_id": 19, "output_format": "json_array"}'
+request_time: '2025-11-27T19:38:49.730Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-30caf53be96a95855efd29e6ce3df1e2
+trace_location:
+  mlflow_experiment:
+    experiment_id: '194564116775186916'
+  type: MLFLOW_EXPERIMENT
