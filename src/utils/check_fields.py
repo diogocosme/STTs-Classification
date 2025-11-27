@@ -16,6 +16,7 @@ def check_run_config_fields(run_config):
     check_field_exists(run_config['prompts'], 'identifier_prompt_version', 'Run prompts')
     check_field_exists(run_config['prompts'], 'classifier_prompt_path', 'Run prompts')
     check_field_exists(run_config['prompts'], 'classifier_prompt_version', 'Run prompts')
+    check_field_exists(run_config['prompts'], 'output_format', 'Run prompts')
 
 def check_model_config_fields(model_config):
     check_field_exists(model_config, 'name', 'Model')

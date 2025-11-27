@@ -35,7 +35,7 @@ class Model(abc.ABC):
         pass
     
     @abc.abstractmethod
-    def send_prompt(self, prompt: str) -> str:
+    def send_prompt(self, prompt: str, trace_id: None) -> str:
         # Send a prompt to the model and return the response
         pass
     
@@ -74,8 +74,7 @@ class OpenRouterModel(Model):
         logger.info("System prompt set successfully.")
         
     
-    @mlflow.trace(name="Classification_Trace") 
-    def send_prompt(self, prompt: str, trace_id: None) -> str:
+    def send_prompt(self, prompt: str) -> str:
         if not prompt:
             raise ValueError("Prompt cannot be empty")
         
@@ -85,15 +84,15 @@ class OpenRouterModel(Model):
         # Store for tracing
         self.last_prompt = prompt
         
-        if trace_id:
-            # 1. Update the trace name dynamically
-            mlflow.update_current_trace(
-                metadata = {
-                    "mlflow.source.name": f"Classification_{trace_id}",  
-                }
-                # 2. Add the custom tag
-                # tags={"classification_config": config_name}
-            )
+        # if trace_id:
+        #     # 1. Update the trace name dynamically
+        #     mlflow.update_current_trace(
+        #         metadata = {
+        #             "mlflow.source.name": f"Classification_{trace_id}",  
+        #         }
+        #         # 2. Add the custom tag
+        #         # tags={"classification_config": config_name}
+        #     )
         
         try: 
             conversation = ChatPromptTemplate.from_messages([
