@@ -4,10 +4,20 @@ This repository contains a Python-based project for classifying Smart Tourism To
 
 ## Before running the code
 1. Version your dataset with Data Version Control (DVC).
-2. Register the prompts to be used in the MLflow Prompt Registry
+2. Register the prompts to be used in the MLflow Prompt Registry ([see notebook](notebooks/register_prompts.ipynb)).
 3. Set up the required API keys in the `.env` file.
 4. Install the required Python packages from `requirements.txt`.
 5. Check if your model as an associated Python Class that implements the abstract `Model` class.
+6. Create the required configuration files for dataset, model, and run settings.
+
+## How to Run the Classification Pipeline
+
+Run the following command in your terminal (replace `<THE_EXPERIMENT>` with the desired experiment configuration file):
+
+```bash 
+python run.py configs/experiments/<THE_EXPERIMENT>.yaml
+```
+> This will start the MLflow server, set up the MLflow experiment, and execute the classification pipeline according to the specified configurations.
 
 ## MLflow Experiment Creation Guidelines
 
@@ -62,6 +72,14 @@ To avoid clutter and enable easy navigation, use **MLflow Model Aliases**:
 | `champion` | Best performing version | `champion` → version 4 (v2.0.0) |
 
 
+## MLflow Run Setup
+
+Each MLflow Run in this project has as:
+- **Parameters:** model name, temperature, model size (i.e., tiny, small, or large), the mlflow uri and semantic version of each prompt (identifier and classification), the model family (e.g., `llama`, `gpt-4o`, `claude`), and model provider (e.g., `openrouter`, `open-source`, etc.). Check the function `log_model_config` in [`src/utils/mlflow_tracker.py`](src/utils/mlflow_tracker.py) for more details.
+- **Tags:** the run description (i.e., which dataset and prompts used), the run signature (i.e., a HASH code representing the configuration files. Check the function `_compute_run_signature` in [`src/run_configuration.py`](src/run_configuration.py) for more details), the last git commit hash (to track the exact code version used).
+- **Artifacts:** the prompt templates used (in case they are accidentaly removed from the MLflow Prompt Registry), the classification first step results in CSV format, and the final classification in JSON format.
+- **Metrics:** evaluation metrics such as Hamming Loss, Exact Match Accuracy, Precision, Recall, and F1-Score (micro, macro, and weighted averages).
+
 ## Python Classes Created
 
 - `Model` (in `src/model.py`): An abstract base class defining the interface for language models used in the classification process. The goal is to **abstract away the specifics of different LMs**, allowing for easy integration of various models in diverse testing environments (i.e., the classification pipeline must be agnostic to the underlying model).
@@ -77,7 +95,7 @@ To use the OpenRouter model for classification, you need to set up an API key. F
 2. Open the `.env` file and replace `your_openrouter_api_key_here` with your actual OpenRouter API key.
 3. Also, set the `OPENROUTER_BASE_URL` to the appropriate base URL for the OpenRouter service you are using.
 
-## Project Structure
+## Project Structure (NEEDS TO BE UPDATED)
 
 ```
 .
@@ -100,7 +118,7 @@ To use the OpenRouter model for classification, you need to set up an API key. F
 └── requirements.txt                  # Python dependencies.
 ```
 
-## Evaluation
+## 📈 Evaluation
 
 The evaluation script provides a comprehensive report on the model's performance. The key metrics are:
 
@@ -108,34 +126,8 @@ The evaluation script provides a comprehensive report on the model's performance
 - **Exact Match Accuracy**: The percentage of samples where the predicted set of labels exactly matches the true set of labels.
 - **Precision, Recall, F1-Score**: Standard metrics calculated for each category and averaged using different methods (`micro`, `macro`, `weighted`) to provide a holistic view of performance. [https://towardsdatascience.com/evaluating-multi-label-classifiers-a31be83da6ea/](https://towardsdatascience.com/evaluating-multi-label-classifiers-a31be83da6ea/)
 
-## Next Steps ⌛
 
-- Gather more manual classification examples to improve the training dataset (with STT classified examples and non-STT).
-- Aspects to taken into account in structuring this project:
-  - Two modules (identification and classification).
-  - in each run, I need to log the model used (OpenRouter model or Other, prompts version, the code used to check the metrics implementation, tokens consumed, time taken, etc).
-  - In MLflow trace, it should be visible the two different modules used (identification and classification).
-- Experiment with different language models by implementing new subclasses of the `Model` class.
-- The idea is to have different configurations files, load them, and then just run the entire DVC pipeline. I could save in a folder all the test configurations I want to try.
-- Then create a report explaining the project structure, how to add new models, how to run experiments with different configurations, and how to interpret the results.
-  
-```txt
-configs/
-├── experiments/
-│   ├── baseline_experiment.yaml
-│   ├── gpt4_vs_llama.yaml
-│   ├── prompt_engineering_v1.yaml
-│   └── temperature_sweep.yaml
-├── models/
-│   ├── gpt4o_mini.yaml
-│   ├── llama_3_8b.yaml
-│   └── claude_sonnet.yaml
-└── datasets/
-    ├── v1_full.yaml
-    └── v1_sample_100.yaml
-```
-
-## Experiments that may be worth trying
+## 🧪 Experiments that may be worth trying
 
 - Compare the classification performance in providing the solutions descriptions to be classified in markdown format vs html format.
   - In HTML format may consume more tokens.
@@ -196,7 +188,7 @@ Experiment: STT_Classification_v1
 
 # Data Versioning with Data Version Control (DVC)
 
-<a href="https://dvc.org/" target="_blank"><img src="https://dvc.org/img/logos/dvc.svg" alt="DVC Logo" width="200" height="100"></a>
+<a href="https://dvc.org/" target="_blank"><img src="https://dvc.org/wp-content/uploads/2025/10/logo.svg" alt="DVC Logo" width="200" height="100"></a>
 
 Data Version Control (DVC) is used in this project to manage and version the datasets used for STT classification. DVC allows us to track changes to data files, share datasets across team members, and reproduce experiments with specific versions of the data.
 
