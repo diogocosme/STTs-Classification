@@ -152,6 +152,13 @@ The evaluation script provides a comprehensive report on the model's performance
 
 ---
 
+# LLMOps
+
+[https://www.databricks.com/glossary/llmops](https://www.databricks.com/glossary/llmops)
+
+![LLMOps](https://www.databricks.com/sites/default/files/inline-images/development-to-production-workflow-for-llms.png)
+
+
 # MLflow Tracking Structure for STT Classification Experiments
 
 <a href="https://mlflow.org/" target="_blank"><img src="https://mlflow.org/docs/latest/api_reference/_static/MLflow-logo-final-black.png" alt="MLflow Logo" width="300" height="100"></a>
