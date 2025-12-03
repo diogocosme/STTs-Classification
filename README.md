@@ -45,6 +45,8 @@ Following MLflow best practices, experiments should group **related runs that yo
 | **Hyperparameter changes** | ❌ NO | Track as Run parameters |
 | **Bug fixes** | ❌ NO | Tag with git commit hash |
 
+> Documentation link of how to create and manage Git tags: [Git Tags](https://git-scm.com/book/en/v2/Git-Basics-Tagging). Use Git tags to version datasets managed with DVC.
+
 ### Experiment Naming Convention
 
 Use a hierarchical naming structure that reflects major version boundaries:

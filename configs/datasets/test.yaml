@@ -1,8 +1,8 @@
 # The script reads these files directly. DVC ensures they are the correct version.
-catalog_path: "src/data/catalog_segittur_2023.csv"
+catalog_path: "src/data/segittur_manual_15_examples.csv"
 ground_truth_path: "src/data/manual_classification.csv" # These are the results of the manual classification
 # This tag is logged to MLflow to link the run to the Git/DVC version.
-dvc_tag: "manual_v1" # Change this with a specific name for the dataset
+dvc_tag: "manual_15_examples_v1.0.0" # Change this with a specific name for the dataset
 columns:
   solution_name: "Product Name"
   solution_description: "Product Description"

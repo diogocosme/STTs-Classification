@@ -326,7 +326,10 @@ def main():
             
             # Evaluation section based on ground_truth_df
             
+            mlflow_tracker.end_run()
+            
         except ValueError as e:
+            mlflow_tracker.end_run()
             print(f"❌ Skipping run because of error checking run configuration in file {yaml_file}:\n\t{e}")
             continue
         
