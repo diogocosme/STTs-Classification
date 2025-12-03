@@ -210,6 +210,8 @@ class MLflowTracker:
         mlflow.log_metric("hamming_loss", evaluation_results["hamming_loss"])
         mlflow.log_metric("exact_match_accuracy", evaluation_results["exact_match_accuracy"])
         
+        mlflow.log_dict(evaluation_results, "results/evaluation_results.json")
+        
         # Log classification report metrics
         report = evaluation_results["classification_report"]
         
@@ -239,6 +241,7 @@ class MLflowTracker:
                     mlflow.log_metric(f"{category}/recall", report[category]["recall"])
                     mlflow.log_metric(f"{category}/f1", report[category]["f1-score"])
                     mlflow.log_metric(f"{category}/support", report[category]["support"])
+                    
         else:
             logger.warning("No per-category metrics found in evaluation results.")
             

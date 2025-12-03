@@ -11,6 +11,7 @@ import hashlib
 from utils.mlflow_tracker import MLflowTracker
 from utils.model import OpenRouterModel
 from utils.stt_classification import STTClassification
+from utils.multi_label_evaluator import MultiLabelEvaluator
 import pandas as pd
 import dvc.api
 import json
@@ -96,7 +97,7 @@ def _compute_run_signature(run_config, dataset_config, model_config):
     run_config_str = yaml.dump(filtered_config, sort_keys=True)
     hasher.update(run_config_str.encode())
     
-    dataset_config_str = yaml.dump(dataset_config, sort_keys=True)    
+    dataset_config_str = yaml.dump(dataset_config, sort_keys=True)      
     hasher.update(dataset_config_str.encode())
     
     model_config_str = yaml.dump(model_config, sort_keys=True)
@@ -325,6 +326,12 @@ def main():
             mlflow_tracker.log_artifact(possible_stts_df, artifact_path="results", artifact_name=f"possible_stts_run_{run_id}.csv")
             
             # Evaluation section based on ground_truth_df
+            evaluator = MultiLabelEvaluator(mlflow_tracker=mlflow_tracker)
+            evaluator.evaluate(
+                predictions_df=result_df,
+                ground_truth_df=ground_truth_df
+            )
+            
             
             mlflow_tracker.end_run()
             

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from typing import Dict, List, Tuple, Any, Optional
 from .mlflow_tracker import MLflowTracker
+import pandas as pd
 
 
 class MultiLabelEvaluator:
@@ -21,8 +22,8 @@ class MultiLabelEvaluator:
         self.evaluation_results = None
         self.mlflow_tracker = mlflow_tracker
     
-    def prepare_evaluation_data(self, ground_truth: Dict[str, List[str]], 
-                              results: Dict[str, Any]) -> Tuple[List[List[str]], List[List[str]], List[str], List[str]]:
+    def _prepare_evaluation_data(self, ground_truth_df: pd.DataFrame, 
+                              results_df: pd.DataFrame) -> Tuple[List[List[str]], List[List[str]], List[str], List[str]]:
         """
         Prepare ground truth and predictions for multi-label evaluation.
         
@@ -34,37 +35,37 @@ class MultiLabelEvaluator:
             Tuple of (y_true, y_pred, all_categories, product_names)
         """
         # Get all unique categories from both ground truth and results
-        all_categories = set()
-        
-        # Extract categories from ground truth
-        for categories in ground_truth.values():
-            all_categories.update(categories)
+        ground_truth_cols = ground_truth_df.columns.to_list()[2:]
+        all_categories = set(ground_truth_cols) # Removes the Product Name and Page columns
         
         # Extract categories from results
-        for product_name, result in results.items():
-            if isinstance(result, list):
-                all_categories.update(result)
+        for _, row in results_df.iterrows():
+            classification_result = json.loads(row['classification_result'])
+            if isinstance(classification_result, list):
+                all_categories.update(classification_result)
             else:
-                print(f"Warning: Unexpected result format for product '{product_name}': {result}")
+                print(f"Warning: Unexpected result format for product '{row['solution_name']}': {classification_result}")
         
         # Create lists of labels for products that exist in both datasets
         y_true = []
         y_pred = []
         product_names = []
         
-        for product_name in ground_truth.keys():
+        for product_name in ground_truth_df['Product Name'].to_list():
             name = ""
-            for n in results.keys():
+            for n in results_df['solution_name'].to_list():
                 if product_name in n:
                     name = n
                     break
             
             if name != "":
                 product_names.append(product_name)
-                y_true.append(ground_truth[product_name])
+                categories = [cat for cat in ground_truth_cols if ground_truth_df.loc[ground_truth_df['Product Name'] == product_name, cat].values[0].strip().lower() == 'yes']
+                y_true.append(categories)
                 
                 # Extract predicted categories
-                result = results[name]
+                result = results_df.loc[results_df['solution_name'] == name, 'classification_result'].values[0]
+                result = json.loads(result)
                 if isinstance(result, list):
                     predicted_categories = result
                 else:
@@ -76,7 +77,7 @@ class MultiLabelEvaluator:
         return y_true, y_pred, list(all_categories), product_names
     
     def evaluate(self, ground_truth: Dict[str, List[str]], 
-                results: Dict[str, Any], 
+                results: Dict[str, Any],
                 verbose: bool = True) -> Dict[str, Any]:
         """
         Perform complete evaluation of multi-label classification results.
@@ -90,7 +91,7 @@ class MultiLabelEvaluator:
             Dictionary containing all evaluation metrics and detailed predictions
         """
         # Prepare the data
-        y_true, y_pred, all_categories, product_names = self.prepare_evaluation_data(ground_truth, results)
+        y_true, y_pred, all_categories, product_names = self._prepare_evaluation_data(ground_truth, results)
         
         # Store for later use
         self.all_categories = all_categories
