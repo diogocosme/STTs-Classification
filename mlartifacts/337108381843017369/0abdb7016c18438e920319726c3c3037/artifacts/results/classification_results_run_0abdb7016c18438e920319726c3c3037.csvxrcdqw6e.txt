@@ -1,0 +1,10 @@
+                                       solution_name  ...                             trace_id
+0           DEVELOPMENT OF VIRTUAL IMMERSIVE CONTENT  ...  tr-6bef4f3021b2c9ed10ce85534ff4ee08
+1                                 APP&TOWN INDOORNAV  ...  tr-2d575a70256b4917a16c4f8c8f42b2ef
+2         IMMERSIVE 3D VIDEOS IN 180° FOR VR GLASSES  ...  tr-bd3eed81ab035dcc8e4cae6b364742fd
+3  CONTROL OF CAPACITY IN TOURIST SPACES THROUGH ...  ...  tr-2d452a7000f9eb489f74239abbcaf591
+4                       Destination Management Tools  ...  tr-4bb021515cb9995f3344d305aad1744e
+5  TECHNICAL ASSISTANCE FOR DEVELOPING A TOURIST ...  ...  tr-9a5a7fdb503473606a848e11bd422dd9
+6                                       MEASURING CO  ...  tr-58ae5766e783a0225dfbc3087151fa66
+
+[7 rows x 5 columns]
