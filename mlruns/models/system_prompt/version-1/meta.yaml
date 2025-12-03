@@ -1,8 +1,8 @@
-creation_timestamp: 1763571812648
+creation_timestamp: 1764269594515
 current_stage: None
 deployment_job_state: null
-description: Initial commit of system prompt
-last_updated_timestamp: 1763571812648
+description: The params were missing in the prompt
+last_updated_timestamp: 1764269594515
 model_id: ''
 name: system_prompt
 run_id: ''

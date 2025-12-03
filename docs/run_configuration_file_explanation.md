@@ -96,7 +96,14 @@ def main():
         dataset_config = load_yaml(dataset_config_path)
 
         # 4b. Generate unique run signature
-        prompt_paths = [run_config['prompts']['identifier_prompt_path'], run_config['prompts']['classifier_prompt_path']]
+        prompt_paths = [
+            run_config['prompts']['identifier_prompt_path'],
+            run_config['prompts']['identifier_prompt_version'],
+            run_config['prompts']['classifier_prompt_path'],
+            run_config['prompts']['classifier_prompt_version'],
+            run_config['prompts']['system_prompt_path'],
+            run_config['prompts']['system_prompt_version']
+        ]
         all_config_paths = [run_file_path, model_config_path, dataset_config_path]
         
         run_signature = get_file_hash(*(all_config_paths + prompt_paths))
@@ -135,8 +142,10 @@ def execute_new_run(signature, run_cfg, model_cfg, dataset_cfg):
         # Register prompts and log URIs
         id_prompt_uri = get_or_create_prompt(run_cfg['prompts']['identifier_prompt_path'])
         cls_prompt_uri = get_or_create_prompt(run_cfg['prompts']['classifier_prompt_path'])
+        sys_prompt_uri = get_or_create_prompt(run_cfg['prompts']['system_prompt_path'])
         mlflow.log_param("identifier_prompt_uri", id_prompt_uri)
         mlflow.log_param("classifier_prompt_uri", cls_prompt_uri)
+        mlflow.log_param("system_prompt_uri", sys_prompt_uri)
 
         # Log parameters
         mlflow.log_params(model_cfg['parameters'])

@@ -1,7 +1,7 @@
 aliases: {}
-creation_timestamp: 1763571812602
+creation_timestamp: 1764269594466
 deployment_job_id: null
 deployment_job_state: null
-description: Initial commit of system prompt
-last_updated_timestamp: 1763654699178
+description: The params were missing in the prompt
+last_updated_timestamp: 1764269594596
 name: system_prompt

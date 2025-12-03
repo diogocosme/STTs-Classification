@@ -9,6 +9,7 @@ prompts:
   identifier_prompt_version: "<PROMPT_VERSION>" # e.g., "1.0.0"
   classifier_prompt_path: "<PATH_TO_CLASSIFIER_PROMPT>" # e.g., "src/prompts/stt_classifier.md"
   classifier_prompt_version: "<PROMPT_VERSION>" # e.g., "1.0.0"
+  output_format: "<OUTPUT_FORMAT>" # e.g., "json_array", "toon", "vsc"
   # Here, we will retrieve the prompt version using the aliases. Therefore, there is no need to pass the version on, either.
 
 tags:

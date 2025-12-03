@@ -8,6 +8,7 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 import yaml
 import logging
 import mlflow
+from mlflow.entities.model_registry import PromptVersion
 
 
 logging.basicConfig(level=logging.INFO)
@@ -35,7 +36,7 @@ class Model(abc.ABC):
         pass
     
     @abc.abstractmethod
-    def send_prompt(self, prompt: str) -> str:
+    def send_prompt(self, prompt: str, system_prompt: PromptVersion = None) -> str:
         # Send a prompt to the model and return the response
         pass
     
@@ -74,44 +75,46 @@ class OpenRouterModel(Model):
         logger.info("System prompt set successfully.")
         
     
-    @mlflow.trace(name="Classification_Trace") 
-    def send_prompt(self, prompt: str, trace_id: None) -> str:
+    def send_prompt(self, prompt: str, system_prompt: PromptVersion = None) -> str:
         if not prompt:
             raise ValueError("Prompt cannot be empty")
         
-        if self.system_prompt is None:
-            raise ValueError("System prompt not set. Please set it using set_system_prompt().")
+        # if self.system_prompt is None:
+        #     raise ValueError("System prompt not set. Please set it using set_system_prompt().")
         
         # Store for tracing
         self.last_prompt = prompt
         
-        if trace_id:
-            # 1. Update the trace name dynamically
-            mlflow.update_current_trace(
-                metadata = {
-                    "mlflow.source.name": f"Classification_{trace_id}",  
-                }
-                # 2. Add the custom tag
-                # tags={"classification_config": config_name}
-            )
+        # if trace_id:
+        #     # 1. Update the trace name dynamically
+        #     mlflow.update_current_trace(
+        #         metadata = {
+        #             "mlflow.source.name": f"Classification_{trace_id}",  
+        #         }
+        #         # 2. Add the custom tag
+        #         # tags={"classification_config": config_name}
+        #     )
         
         try: 
-            conversation = ChatPromptTemplate.from_messages([
-                ("system", self.system_prompt),
-                ("human", prompt)
-            ])
-
-            """
-            Since the model returns a AIMessage object, we add a StrOutputParser() to extract just the text content (.content) and return a clean string, matching the behavior of llm_chain.run().
-            """
-            chain = conversation | self.client | StrOutputParser()
-            # By sending only the system and user prompts, we ensure a fresh context, i.e., a new conversation.
-            response = chain.invoke({})
+            messages = []
+            
+            if system_prompt is not None:
+                messages.append(SystemMessage(content=system_prompt.template))
+            messages.append(HumanMessage(content=prompt))
+            
+            response = self.client.invoke(messages)
+            self.last_response = response.content
+            # """
+            # Since the model returns a AIMessage object, we add a StrOutputParser() to extract just the text content (.content) and return a clean string, matching the behavior of llm_chain.run().
+            # """
+            # chain = conversation | self.client | StrOutputParser()
+            # # By sending only the system and user prompts, we ensure a fresh context, i.e., a new conversation.
+            # response = chain.invoke({})
             
             # Store response for tracing
-            self.last_response = response
+            # self.last_response = response
             
-            return response
+            return response.content
         except Exception as e:
             logger.error(f"Error sending prompt to model: {e}")
             raise RuntimeError(f"Failed to get response from model: {e}")

@@ -1,0 +1,16 @@
+execution_duration_ms: 1728
+request_preview: '{"solution_name": "TOURISMATIC", "solution_description": "A technological
+  solution that provides tourist offices with the ability to **display destinations''
+  full tourist product offers through their websites**. It is an independent, modern
+  and open marketplace (it can be shared with any tourism product provider), customisable,
+  multi-language and multi-source as it works as a meta search engine. Through a simple
+  banner they link directly to the provider''s sales platform, email or phone. Offers
+  can be uploaded via APIs or Intranets.", "solution_id": 12, "output_format": "json_array"}'
+request_time: '2025-12-03T16:34:33.032Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-54e175861ff8d7e1232e937a30520d1d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '337108381843017369'
+  type: MLFLOW_EXPERIMENT

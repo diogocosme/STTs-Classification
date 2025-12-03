@@ -137,8 +137,11 @@ class MLflowTracker:
         model_name: str, 
         identifier_prompt_uri: str,
         classifier_prompt_uri: str,
+        system_prompt_uri: str,
         identifier_prompt_version: str,
         classifier_prompt_version: str,
+        system_prompt_version: str,
+        model_provider: str,
         temperature: float=0.1,
         system_prompt: str=None, 
         model_size: str='small'
@@ -156,17 +159,19 @@ class MLflowTracker:
         mlflow.log_param("classifier_prompt_uri", classifier_prompt_uri)
         mlflow.log_param("identifier_prompt_version", identifier_prompt_version)
         mlflow.log_param("classifier_prompt_version", classifier_prompt_version)
+        mlflow.log_param("system_prompt_uri", system_prompt_uri)
+        mlflow.log_param("system_prompt_version", system_prompt_version)
         
         # Extract model provider and family
-        model_family, model_provider = "unknown", "unknown"
+        model_family = "unknown"
         if "llama" in model_name.lower():
-            model_family, model_provider = "llama", "meta"
+            model_family = "llama"
         elif "gpt" in model_name.lower():
-            model_family, model_provider = "gpt", "openai"
+            model_family = "gpt"
         elif "claude" in model_name.lower():
-            model_family, model_provider = "claude", "anthropic"
+            model_family = "claude"
         elif "gemini" in model_name.lower():
-            model_family, model_provider = "gemini", "google"
+            model_family = "gemini"
         # Add more model families/providers as needed
         
         mlflow.log_param("model_family", model_family)
@@ -359,7 +364,7 @@ class MLflowTracker:
                 elif i_prompt and i_prompt.tags['version'] == version:
                     prompt, uri, is_version_unique = i_prompt, i_uri, True
         
-        return prompt.template, uri
+        return prompt, uri
     
     
     def log_artifact(self, prompt_content: str, artifact_path: str = None, artifact_name: str = None):
