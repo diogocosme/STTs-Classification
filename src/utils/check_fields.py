@@ -26,6 +26,8 @@ def check_model_config_fields(model_config):
 def check_dataset_config_fields(dataset_config):
     check_field_exists(dataset_config, 'catalog_path', 'Dataset')
     check_field_exists(dataset_config, 'ground_truth_path', 'Dataset')
+    check_field_exists(dataset_config, 'ground_truth_identifier_path', 'Dataset')
+    check_field_exists(dataset_config, 'columns', 'Dataset')
     check_field_exists(dataset_config, 'dvc_tag', 'Dataset')
     
 def check_experiment_config_fields(experiment_config):
