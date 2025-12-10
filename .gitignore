@@ -11,3 +11,11 @@ wheels/
 
 # Keys and credentials
 .env
+
+# Others files
+notebooks/classification.ipynb
+notebooks/dataset_json_to_df.ipynb
+notebooks/html-to-md.ipynb
+notebooks/stt-classification.ipynb
+notebooks/classification_test_one_example.ipynb
+notebooks/mlruns
