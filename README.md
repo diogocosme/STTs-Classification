@@ -217,3 +217,52 @@ How DVC is used in this project:
   > In reality, we are also pushing the actual data files to the GitHub repository for simplicity, but in a real-world scenario, these files should be stored in the DVC remote storage outside the root project.
 - When a **change is made to a dataset**, we create a new `git tag` representing the **new version** of the dataset (e.g., `v1`, `manual_v1`). This is useful for retrieving the specific version of the dataset used instead the specific commit hash.
 - **Each MLflow experiment is linked to a specific dataset version**, allowing us to track which dataset version was used for each classification run. Check each experiment tags in MLflow for DVC dataset version information.
+
+# Important commands to know for this project
+
+- Initialize the DVC repository:
+```bash
+dvc init
+```
+- After each DVC change, we shuould commit it:
+```bash
+git commit -m "Initialize DVC"
+```
+
+- Setting up the remote DVC storage:
+```bash
+dvc remote add -d dvc-storage .\tmp\dvc-storage\ 
+```
+> Here we created a remote storage named `dvc-storage` pointing to the local folder `tmp/dvc-storage`. This can be changed to a remote storage location as needed (e.g., AWS S3, Google Drive, etc.).
+
+- Adding a dataset, or more, to DVC tracking:
+```bash
+dvc add ./src/data/manual_classification_15_examples.csv ./src/data/segittur_manual_15_examples_identifier_gt.csv ./src/data/segittur_manual_15_examples.csv
+```
+Then commit the changes to Git:
+```bash
+git add .\src\data\manual_classification_15_examples.csv.dvc .\src\data\segittur_manual_15_examples.csv.dvc .\src\data\segittur_manual_15_examples_identifier_gt.csv.dvc .\src\data\.gitignore
+```
+> Don't forget the `./src/data/.gitignore` file, which is updated by DVC to ignore the actual data files.
+
+```bash
+git commit -m "Added the datasets for the 15 examples manually classified"
+```
+
+Finally, create a git tag to be easily reference this dataset version:
+```bash
+git tag -a 'v1.0.0' -m 'Dataset version 1.0.0 with 15 manually classified examples'
+```
+> Use semantic versioning for the dataset versions.
+
+- Pushing the data files to the DVC remote storage:
+```bash
+dvc push
+```
+
+- Pulling the data files from the DVC remote storage:
+```bash
+dvc pull
+```
+
+
