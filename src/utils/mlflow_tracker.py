@@ -3,6 +3,13 @@ from pathlib import Path
 from typing import Dict, Any, Optional, List, Tuple
 import logging
 from datetime import datetime
+import json
+import tempfile
+import os
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+        
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +53,59 @@ class MLflowTracker:
         self.current_run_id = None
         self.traces = [] # Store traces for this run
         
+    def _log_confusion_matrix_artifact(self, metrics: Dict[str, Any]):
+            
+        # Save confusion matrix as JSON
+        confusion_matrix_data = {
+            "matrix": ["confusion_matrix"],
+            "categories": metrics["categories"]
+        }
+            
+        # Create JSON file
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', prefix='confusion_matrix_', delete=False) as tmp_json_file:
+            json.dump(confusion_matrix_data, tmp_json_file, indent=2)
+            tmp_json_path = tmp_json_file.name
+            
+        # Create confusion matrix visualization
+        conf_matrix = np.array(metrics["confusion_matrix"])
+        categories = metrics["categories"]
+            
+        # Create the plot
+        plt.figure(figsize=(10, 8))
+        sns.heatmap(conf_matrix, 
+            annot=True, 
+            fmt='d', 
+            cmap='Blues',
+            xticklabels=categories,
+            yticklabels=categories,
+            cbar_kws={'label': 'Count'})
+            
+        plt.title('Confusion Matrix', fontsize=16, fontweight='bold')
+        plt.xlabel('Predicted', fontsize=12)
+        plt.ylabel('Actual', fontsize=12)
+        plt.xticks(rotation=45, ha='right')
+        plt.yticks(rotation=0)
+        plt.tight_layout()
+            
+        # Save plot to temporary file
+        with tempfile.NamedTemporaryFile(suffix='.png', prefix='confusion_matrix_', delete=False) as tmp_img_file:
+            tmp_img_path = tmp_img_file.name
+            plt.savefig(tmp_img_path, dpi=300, bbox_inches='tight')
+            plt.close()  # Close the plot to free memory
+            
+        try:
+            # Log both JSON and image artifacts
+            mlflow.log_artifact(tmp_json_path, artifact_path="results")
+            mlflow.log_artifact(tmp_img_path, artifact_path="results")
+            logger.info("Logged confusion matrix JSON and image as artifacts")
+        except Exception as e:
+            logger.error(f"Failed to log confusion matrix artifacts: {e}")
+        finally:
+            # Clean up temporary files
+            os.remove(tmp_json_path)
+            os.remove(tmp_img_path)
+            
+        
     def start_run(self, model_name: Optional[str], tags: Optional[Dict[str, str]]) -> str:
         """Start a new MLflow run"""
         if not model_name:
@@ -60,77 +120,6 @@ class MLflowTracker:
         # logger.info(f"Started MLflow run: {run_name} (ID: {self.current_run_id})")
         return self.current_run_id
     
-    def register_system_prompt(self, system_prompt: str, prompt_name: str = "stt_classification_system_prompt", 
-                              commit_message: str = None) -> str:
-        """Register system prompt in MLflow Prompt Registry"""
-        if commit_message is None:
-            commit_message = f"System prompt for STT classification - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
-        
-        try:
-            _ = mlflow.genai.load_prompt(name_or_uri=f"prompts:/{prompt_name}@development")
-            logger.info(f"Prompt \"{prompt_name}\" is already registered.")
-        except mlflow.exceptions.MlflowException:
-            try:
-                prompt_version = mlflow.genai.register_prompt(
-                    name=prompt_name,
-                    template=system_prompt,
-                    commit_message=commit_message,
-                    tags={
-                        "prompt_type": "system",
-                        "use_case": "stt_classification",
-                        "created_at": datetime.now().isoformat()
-                    }
-                )
-                
-                # Log the prompt version used in this run
-                mlflow.log_param("system_prompt_name", prompt_name)
-                mlflow.log_param("system_prompt_version", prompt_version.version)
-                
-                alias = "development"
-                mlflow.genai.set_prompt_alias(name=prompt_name, version=prompt_version.version, alias=alias)
-                
-                logger.info(f"Registered system prompt '{prompt_name}' version {prompt_version.version}")
-                return f"{prompt_name}:{prompt_version.version} ({alias})"
-
-            except Exception as e:
-                raise RuntimeError(f"Failed to register system prompt: {e}.")
-       
-            
-    def register_prompt_template(self, template: str, template_name: str = "stt_classification_template",
-                                commit_message: str = None) -> str:
-        """Register prompt template in MLflow Prompt Registry"""
-        if commit_message is None:
-            commit_message = f"Classification template - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
-        
-        try:
-            _ = mlflow.genai.load_prompt(name_or_uri=f"prompts:/{template_name}@development")
-            logger.info(f"Prompt \"{template_name}\" is already registered.")
-        except mlflow.exceptions.MlflowException:
-            try:
-                prompt_version = mlflow.genai.register_prompt(
-                    name=template_name,
-                    template=template,
-                    commit_message=commit_message,
-                    tags={
-                        "prompt_type": "template",
-                        "use_case": "stt_classification",
-                        "created_at": datetime.now().isoformat()
-                    }
-                )
-                
-                # Log the template version used in this run
-                mlflow.log_param("template_name", template_name)
-                mlflow.log_param("template_version", prompt_version.version)
-                
-                alias = "development"
-                mlflow.genai.set_prompt_alias(name=template_name, version=prompt_version.version, alias=alias)
-                
-                logger.info(f"Registered template '{template_name}' version {prompt_version.version}")
-                return f"{template_name}:{prompt_version.version} ({alias})"
-                
-            except Exception as e:
-                raise RuntimeError(f"Failed to register template prompt: {e}.")
-        
     
     def log_model_config(
         self, 
@@ -180,9 +169,16 @@ class MLflowTracker:
         # Register system prompt if provided
         if system_prompt:
             self.register_system_prompt(system_prompt)
+            
         
-    def log_classification_interaction(self, solution_name: str, solution_description: str, 
-                                     final_prompt: str, response: str, result: List[str]):
+    def log_classification_interaction(
+        self, 
+        solution_name: str, 
+        solution_description: str, 
+        final_prompt: str, 
+        response: str, 
+        result: List[str]
+        ):
         """
             Log individual classification interaction as trace
             This should be only for manual tracing.    
@@ -204,16 +200,19 @@ class MLflowTracker:
         # Try to use automatic trace logging if available
         
         
-    def log_evaluation_metrics(self, evaluation_results: Dict[str, Any]):
+    def log_classification_metrics(
+        self, 
+        metrics: Dict[str, Any]
+    ):
         """Log evaluation metrics from MultiLabelEvaluator"""
         # Log main metrics
-        mlflow.log_metric("hamming_loss", evaluation_results["hamming_loss"])
-        mlflow.log_metric("exact_match_accuracy", evaluation_results["exact_match_accuracy"])
+        mlflow.log_metric("hamming_loss", metrics["hamming_loss"])
+        mlflow.log_metric("exact_match_accuracy", metrics["exact_match_accuracy"])
         
-        mlflow.log_dict(evaluation_results, "results/evaluation_results.json")
+        mlflow.log_dict(metrics, "results/evaluation_results.json")
         
         # Log classification report metrics
-        report = evaluation_results["classification_report"]
+        report = metrics["classification_report"]
         
         # Log macro averages
         if "macro avg" in report:
@@ -234,8 +233,52 @@ class MLflowTracker:
             mlflow.log_metric("weighted_avg/f1", report["weighted avg"]["f1-score"])
 
         # Log per-category metrics
-        if "categories" in evaluation_results:
-            for category in evaluation_results["categories"]:
+        if "categories" in metrics:
+            for category in metrics["categories"]:
+                if category in report:
+                    mlflow.log_metric(f"{category}/precision", report[category]["precision"])
+                    mlflow.log_metric(f"{category}/recall", report[category]["recall"])
+                    mlflow.log_metric(f"{category}/f1", report[category]["f1-score"])
+                    mlflow.log_metric(f"{category}/support", report[category]["support"])
+                    
+        else:
+            logger.warning("No per-category metrics found in classification results.")
+    
+    
+    def log_possible_stts_metrics(
+        self, 
+        metrics: Dict[str, Any]
+    ):
+        """Log evaluation metrics from MultiClassEvaluator"""
+        # Log main metrics
+        mlflow.log_metric("accuracy", metrics["accuracy"])
+        
+        mlflow.log_dict(metrics, "results/evaluation_results.json")
+        
+        # Log classification report metrics
+        report = metrics["classification_report"]
+        
+        # Log macro averages
+        if "macro avg" in report:
+            mlflow.log_metric("macro_avg/precision", report["macro avg"]["precision"])
+            mlflow.log_metric("macro_avg/recall", report["macro avg"]["recall"])
+            mlflow.log_metric("macro_avg/f1", report["macro avg"]["f1-score"])
+    
+        # Log micro averages
+        if "micro avg" in report:
+            mlflow.log_metric("micro_avg/precision", report["micro avg"]["precision"])
+            mlflow.log_metric("micro_avg/recall", report["micro avg"]["recall"])
+            mlflow.log_metric("micro_avg/f1", report["micro avg"]["f1-score"])
+    
+        # Log weighted averages
+        if "weighted avg" in report:
+            mlflow.log_metric("weighted_avg/precision", report["weighted avg"]["precision"])
+            mlflow.log_metric("weighted_avg/recall", report["weighted avg"]["recall"])
+            mlflow.log_metric("weighted_avg/f1", report["weighted avg"]["f1-score"])
+    
+        # Log per-category metrics
+        if "categories" in metrics:
+            for category in metrics["categories"]:
                 if category in report:
                     mlflow.log_metric(f"{category}/precision", report[category]["precision"])
                     mlflow.log_metric(f"{category}/recall", report[category]["recall"])
@@ -244,7 +287,21 @@ class MLflowTracker:
                     
         else:
             logger.warning("No per-category metrics found in evaluation results.")
+        
+        if "content_similarity" in metrics:
+            similarity = metrics["content_similarity"]
+            group = "content_similarity"
             
+            mlflow.log_metric(f"{group}/overall_avg_similarity", similarity["overall_avg_similarity"])
+            mlflow.log_metric(f"{group}/overall_avg_precision", similarity["overall_avg_precision"])
+            mlflow.log_metric(f"{group}/overall_avg_recall", similarity["overall_avg_recall"])
+            
+            mlflow.log_param(f"{group}/similarity_method", similarity["similarity_method"])
+            mlflow.log_param(f"{group}/similarity_threshold", similarity["similarity_threshold"])
+        
+        # Log confusion matrix as artifact if available
+        if "confusion_matrix" in metrics:
+            self._log_confusion_matrix_artifact(metrics)
     
     def end_run(self):
         """End the current MLflow run"""
@@ -370,7 +427,7 @@ class MLflowTracker:
         return prompt, uri
     
     
-    def log_artifact(self, prompt_content: str, artifact_path: str = None, artifact_name: str = None):
+    def log_artifact(self, content, artifact_path: str = None, artifact_name: str = None):
         """
         Log prompt content as an artifact in MLflow
         
@@ -380,13 +437,15 @@ class MLflowTracker:
             artifact_name: Name of the artifact file (e.g., "identifier_prompt.txt"). If None, uses random name.
         """
         try:
-            if prompt_content is None:
+            if content is None:
                 logger.warning("Prompt content is None, skipping artifact logging")
                 return
             
             # Create temporary file to store the prompt content
             import tempfile
             import os
+            import csv
+            import pandas as pd
             
             # Determine prefix and suffix from artifact_name
             if artifact_name:
@@ -396,18 +455,42 @@ class MLflowTracker:
                 elif '.md' in artifact_name:
                     prefix = artifact_name.replace('.md', '') + "_"
                     suffix = '.md'
+                elif '.csv' in artifact_name:
+                    prefix = artifact_name.replace('.csv', '') + "_"
+                    suffix = '.csv'
                 else:
                     prefix = artifact_name
                     suffix = '.txt'
             else:
                 prefix = 'prompt_'
                 suffix = '.md'
-            
-            with tempfile.NamedTemporaryFile(mode='w', suffix=suffix, prefix=prefix, delete=False) as tmp_file:
-                # Write the prompt content directly
-                content = prompt_content.template if hasattr(prompt_content, 'template') else str(prompt_content)
-                tmp_file.write(content)
-                tmp_file_path = tmp_file.name
+                
+            # Handle CSV files differently
+            if suffix == '.csv':
+                with tempfile.NamedTemporaryFile(mode='w', suffix=suffix, prefix=prefix, delete=False, encoding='utf-8', newline='') as tmp_file:
+                    if isinstance(content, pd.DataFrame):
+                        # If DataFrame, use pandas to_csv
+                        content.to_csv(tmp_file, index=False)
+                    elif isinstance(content, str):
+                        # If string, write directly
+                        tmp_file.write(content)
+                    elif isinstance(content, (list, dict)):
+                        # If list of dicts or dict, use csv.DictWriter
+                        csv_writer = csv.DictWriter(tmp_file, fieldnames=content[0].keys() if isinstance(content, list) else content.keys())
+                        csv_writer.writeheader()
+                        if isinstance(content, list):
+                            csv_writer.writerows(content)
+                        else:
+                            csv_writer.writerow(content)
+                    else:
+                        raise ValueError(f"Unsupported content type for CSV: {type(content)}")
+                    tmp_file_path = tmp_file.name
+            else:
+                with tempfile.NamedTemporaryFile(mode='w', suffix=suffix, prefix=prefix, delete=False, encoding='utf-8') as tmp_file:
+                    # Write the prompt content directly
+                    content = content.template if hasattr(content, 'template') else str(content)
+                    tmp_file.write(content)
+                    tmp_file_path = tmp_file.name
             
             # Log the temporary file as an artifact
             mlflow.log_artifact(tmp_file_path, artifact_path=artifact_path)
@@ -420,4 +503,12 @@ class MLflowTracker:
         except Exception as e:
             logger.error(f"Failed to log artifact to '{artifact_path}': {e}")
             raise
+        
+    def log_param(self, param, value):
+        """Log a parameter to the current MLflow run"""
+        mlflow.log_param(param, value)
+        
+    def set_tag(self, tag, value):
+        """Set a tag for the current MLflow run"""
+        mlflow.set_tag(tag, value)
         

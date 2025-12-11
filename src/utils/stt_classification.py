@@ -144,8 +144,12 @@ class STTClassification:
     def classify(self, solution_name: str, solution_description: str, solution_id: int, output_format: str = 'json_array') -> str:
         """Classify a Smart Tourism Tool"""
         
+        print("\n" + "-"*50 + "\n")
+        
+        logger.info(f"Classifying solution: {solution_name}")
         
         output_format = self._check_output_format(output_format)
+        results = []
         try:
             # 1. Run the identifier prompt to know if is a STT, a STI, or several STTs
             prompt_1 = self._build_prompt(self.identifier_prompt, solution_name, solution_description)
@@ -156,12 +160,12 @@ class STTClassification:
             possible_stts = json.loads(identifier_response.replace("```json", "").replace("```", "").strip())
             
             if possible_stts and possible_stts[0].get('stt') is not True:
-                return possible_stts, None, None
+                return possible_stts, results, None
                 
             # 2. Run the classification process
-            results = []
+            
             for possible_stt in possible_stts:
-                logger.info(f"Possible STT identified: {possible_stt['name']}")
+                logger.info(f" Possible STT identified: {possible_stt['name']}")
                 prompt_2 = self._build_prompt(
                     self.classifier_prompt,
                     possible_stt['name'],
@@ -171,6 +175,8 @@ class STTClassification:
                 
                 # 4. Extract and return the classification result
                 result = self._extract_output(classification_response, output_format)
+                
+                logger.info(f" Classification result: {result}")
                 
                 results.append(result)
             

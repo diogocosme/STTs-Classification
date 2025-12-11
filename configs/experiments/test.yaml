@@ -4,6 +4,6 @@ prompt_major_version: "1.x.x"
 dataset_config: "configs/datasets/test.yaml" # e.g., "configs/datasets/baseline.yaml"
 
 # Points to a directory containing all run configurations for this experiment
-runs_directory: "configs/runs/manual_15_examples_v1.0.0/" # e.g., "configs/runs/dataset_v1/"
+runs_directory: "configs/runs/v1.0.0/" # e.g., "configs/runs/dataset_v1/"
 
 description: "Testing the setup" 

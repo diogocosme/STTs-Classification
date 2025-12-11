@@ -12,6 +12,7 @@ from utils.mlflow_tracker import MLflowTracker
 from utils.model import OpenRouterModel
 from utils.stt_classification import STTClassification
 from utils.multi_label_evaluator import MultiLabelEvaluator
+from utils.possible_stts_evaluator import PossibleSTTsEvaluator
 import pandas as pd
 import dvc.api
 import json
@@ -63,16 +64,18 @@ def load_dataset_config_file(dataset_config_path):
     
     check_dataset_config_fields(dataset_config)
     
-    
     catalog_path = dataset_config['catalog_path']
     ground_truth_path = dataset_config['ground_truth_path']
+    ground_truth_identifier_path = dataset_config['ground_truth_identifier_path']
     dvc_tag = dataset_config['dvc_tag']
     
     catalog_url = fetch_dvc_file(catalog_path, dvc_tag)
     ground_truth_url = fetch_dvc_file(ground_truth_path, dvc_tag)
+    ground_truth_identifier_url = fetch_dvc_file(ground_truth_identifier_path, dvc_tag)
     
     dataset_config['catalog_url'] = catalog_url
     dataset_config['ground_truth_url'] = ground_truth_url
+    dataset_config['ground_truth_identifier_url'] = ground_truth_identifier_url
     
     return dvc_tag, dataset_config
     
@@ -117,7 +120,8 @@ def setup_experiment(config_path: str) -> MLflowTracker:
         experiment_name=f'STT_Classification_{dvc_tag}_{prompt_major_version}',
         tags = {
             'catalog_path': dataset_config['catalog_url'],
-            'ground_truth_path': dataset_config['ground_truth_url'],  
+            'ground_truth_path': dataset_config['ground_truth_url'],
+            'ground_truth_identifier_path': dataset_config['ground_truth_identifier_url'],
             'dvc_tag': dvc_tag,
             'experiment_description': description,
             'prompt_major_version': prompt_major_version
@@ -214,26 +218,27 @@ def load_dataset(dataset_config):
         catalog_df = pd.read_csv(dataset_config['catalog_url'])
     if dataset_config['ground_truth_path'].endswith('.csv'):
         ground_truth_df = pd.read_csv(dataset_config['ground_truth_url'])
-    
+    if dataset_config['ground_truth_identifier_path'].endswith('.csv'):
+        ground_truth_identifier_df = pd.read_csv(dataset_config['ground_truth_identifier_url'])
+        
     if catalog_df is None or ground_truth_df is None:
         raise ValueError("⚠️ Unsupported dataset file format. Only CSV files are supported currently.")
-    return catalog_df, ground_truth_df
+    
+    if len(catalog_df) != len(ground_truth_df):
+        raise ValueError("⚠️ Catalog and ground truth file have different number of entries.")
+    
+    return catalog_df, ground_truth_df, ground_truth_identifier_df
 
 def execute_run(run_config, dataset_config, model_config):
     # Checking the model provider
     model = check_model_provider(model_config)
     
     # Load dataset
-    catalog_df, ground_truth_df = load_dataset(dataset_config)
-    
-    # Load prompts
-    # identifier_prompt = run_config["identifier_prompt"]
-    # classifier_prompt = run_config["classifier_prompt"]
-    # system_prompt = run_config["system_prompt"]
+    catalog_df, ground_truth_df, ground_truth_identifier_df = load_dataset(dataset_config)
     
     col_solution_name = dataset_config['columns']['solution_name']
     col_solution_description = dataset_config['columns']['solution_description']
-    col_identifier = dataset_config['columns']['identifier']
+    col_identifier = dataset_config['columns']['ID']
     
     classification = STTClassification(
         model=model,
@@ -242,8 +247,8 @@ def execute_run(run_config, dataset_config, model_config):
         system_prompt=run_config["system_prompt"]
     )
     
-    result_df = pd.DataFrame(columns=['solution_name', 'solution_description', 'identifier', 'classification_result', 'trace_id'])
-    possible_stts_df = pd.DataFrame(columns=['original_name', 'original_description', 'identifier', 'stt', 'name', 'description', 'trace_id'])  
+    result_df = pd.DataFrame(columns=['solution_name', 'solution_description', 'parent_ID', 'ID', 'classification_result', 'trace_id'])
+    possible_stts_df = pd.DataFrame(columns=['original_name', 'original_description', 'parent_ID', 'ID', 'stt', 'name', 'description', 'trace_id'])  
     
     print("ℹ️ The output format is:", run_config['prompts']['output_format'])
     
@@ -265,25 +270,28 @@ def execute_run(run_config, dataset_config, model_config):
                 result_df.loc[len(result_df)] = {
                     'solution_name': possible_stts[i]['name'],
                     'solution_description': possible_stts[i]['description'],
-                    'identifier': identifier,
+                    'parent_ID': identifier,
+                    'ID': len(result_df), # For i==0 the identifier will be the same
                     'classification_result': json.dumps(result),
                     'trace_id': trace_id
                 }
-                
+            
+            for i, possible_stt in enumerate(possible_stts):    
                 possible_stts_df.loc[len(possible_stts_df)] = {
                     'original_name': solution_name,
                     'original_description': solution_description,
-                    'identifier': identifier,
-                    'stt': possible_stts[i]['stt'],
-                    'name': possible_stts[i]['name'] if 'name' in possible_stts[i] else None,
-                    'description': possible_stts[i]['description'] if 'description' in possible_stts[i] else None,
+                    'parent_ID': identifier, # In most cases parent_ID is equal to ID
+                    'ID': len(possible_stts_df), # For i==0 the identifier will be the same
+                    'stt': possible_stt['stt'],
+                    'name': possible_stt['name'] if 'name' in possible_stt else None,
+                    'description': possible_stt['description'] if 'description' in possible_stt else None,
                     'trace_id': trace_id
                 }
         except Exception as e:
             print(f"❌ Error classifying solution '{solution_name}': {e}")
             continue
             
-    return result_df, ground_truth_df, possible_stts
+    return result_df, ground_truth_df, ground_truth_identifier_df, possible_stts_df
         
 
 def main():
@@ -308,10 +316,10 @@ def main():
             run_exists, model_config, hash_signature= check_run_exists(mlflow_tracker, run_config, dataset_config)
             
             if run_exists:
-                print(f"ℹ️ Run with an existing signature. Skipping execution.\n\tDescription: {run_config['description']}\n")
+                print(f"ℹ️ Run with an existing signature. Skipping execution.\nDescription: {run_config['description']}\n")
                 continue
             
-            print(f"ℹ️ No existing run found with the same signature. Proceeding with execution.\n\tDescription: {run_config['description']}\n")
+            print(f"ℹ️ No existing run found with the same signature. Proceeding with execution.\nDescription: {run_config['description']}\n")
             
             # If we reach here, the run does not exist and can be executed
             """
@@ -320,26 +328,47 @@ def main():
             
             run_id, run_config = start_new_run(mlflow_tracker, run_config, model_config, hash_signature)
             
-            result_df, ground_truth_df, possible_stts_df = execute_run(run_config, dataset_config, model_config)
-            
-            mlflow_tracker.log_artifact(result_df, artifact_path="results", artifact_name=f"classification_results_run_{run_id}.csv")
-            mlflow_tracker.log_artifact(possible_stts_df, artifact_path="results", artifact_name=f"possible_stts_run_{run_id}.csv")
-            
-            # Evaluation section based on ground_truth_df
-            evaluator = MultiLabelEvaluator(mlflow_tracker=mlflow_tracker)
-            evaluator.evaluate(
-                predictions_df=result_df,
-                ground_truth_df=ground_truth_df
-            )
-            
-            
-            mlflow_tracker.end_run()
+            result_df, ground_truth_df, ground_truth_identifier_df, possible_stts_df = execute_run(run_config, dataset_config, model_config)
             
         except ValueError as e:
             mlflow_tracker.end_run()
-            print(f"❌ Skipping run because of error checking run configuration in file {yaml_file}:\n\t{e}")
+            print(f"❌ Skipping run because of error checking run configuration in file {yaml_file}: {e}")
             continue
         
+        try:
+            mlflow_tracker.log_artifact(result_df, artifact_path="results", artifact_name=f"classification_results_run_{run_id}.csv")
+            mlflow_tracker.log_artifact(possible_stts_df, artifact_path="results", artifact_name=f"possible_stts_run_{run_id}.csv")
+        except Exception as e:
+            mlflow_tracker.end_run()
+            print(f"❌ Error logging artifacts to MLflow for run {run_id}: {e}")
+            continue
+            
+        both_evaluations_successful = True
+        try:
+            # Evaluation section based on ground_truth_df
+            multi_label_evaluator = MultiLabelEvaluator(mlflow_tracker=mlflow_tracker)
+            multi_label_evaluator.evaluate(
+                ground_truth_df=ground_truth_df,
+                results_df=result_df
+            )
+        except Exception as e:
+            print(f"❌ Error during multi label evaluation. Skipping evaluation step: {e}")
+            both_evaluations_successful = False
+        
+        try:        
+            multi_class_evaluator = PossibleSTTsEvaluator(mlflow_tracker=mlflow_tracker)
+            multi_class_evaluator.evaluate(
+                ground_truth_df=ground_truth_identifier_df,
+                results_df=possible_stts_df
+            )
+        except Exception as e:
+            print(f"❌ Error during multi class evaluation. Skipping evaluation step: {e}")
+            both_evaluations_successful = False
+                
+        mlflow_tracker.set_tag("Evaluation Completed", both_evaluations_successful)
+                
+        mlflow_tracker.end_run()
+            
         
 if __name__ == '__main__':
     main()

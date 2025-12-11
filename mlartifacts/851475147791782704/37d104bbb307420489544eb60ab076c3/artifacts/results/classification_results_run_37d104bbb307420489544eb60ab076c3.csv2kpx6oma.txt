@@ -1,0 +1,15 @@
+                                        solution_name  ...                             trace_id
+0               Virtual Immersive Content Development  ...  tr-a35509accc659e319d7f0b7a93996168
+1                                  APP&TOWN INDOORNAV  ...  tr-60abbfb3d04d2cfc5d024202d7601c63
+2          IMMERSIVE 3D VIDEOS IN 180° FOR VR GLASSES  ...  tr-7054d82596c15dc68f239c8e32ba16c4
+3                       Smart Capacity Control System  ...  tr-6cc8e3023b28b729bebfacc44bc8c800
+4                        Destination Management Tools  ...  tr-fc6233be0dd99fa722e8751c50503812
+5                   Digital Tourist Office Assistants  ...  tr-fc6233be0dd99fa722e8751c50503812
+6                                  Group Radio Guides  ...  tr-fc6233be0dd99fa722e8751c50503812
+7          Access, Flow and Capacity Control Platform  ...  tr-fc6233be0dd99fa722e8751c50503812
+8                    Wireless CO₂ Monitoring Solution  ...  tr-30512587ba2425c7b57f8f389c2382c2
+9                                       ECOCOMPOSTAJE  ...  tr-878a2b48bdf01f9a733e86097898ea79
+10                                        TOURISMATIC  ...  tr-fa28032edcc55125d8a1beb1b3ca339e
+11  MONITOR OF TOURISM SUSTAINABILITY IN DESTINATIONS  ...  tr-f9f78018b55e6bcbb4682b5925a36597
+
+[12 rows x 5 columns]
