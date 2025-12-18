@@ -1,11 +1,30 @@
-# The script reads these files directly. DVC ensures they are the correct version.
-catalog_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
-ground_truth_path: "<FILE_PATH_FROM_PROJECT_ROOT>" # These are the results of the manual classification
-ground_truth_identifier_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
+steps:
+  step_1:
+    test_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
+    test_dvc_tag: "<GIT_TAG>"
+    gt_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
+    gt_dvc_tag: "<GIT_TAG>" # Change this with a specific name for the dataset
+    columns:
+      solution_name: "<COLUMN_NAME>"
+      solution_description: "<COLUMN_NAME>"
+      ID: "<COLUMN_NAME>" # Column used to identify solutions uniquely. For example, the page number
 
-# This tag is logged to MLflow to link the run to the Git/DVC version.
-dvc_tag: "dataset-v1.0" # Change this with a specific name for the dataset
-columns:
-  solution_name: "<COLUMN_NAME>"
-  solution_description: "<COLUMN_NAME>"
-  ID: "<COLUMN_NAME>" # Column used to identify solutions uniquely. For example, the page number
+  step_2:
+    test_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
+    test_dvc_tag: "<GIT_TAG>"
+    gt_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
+    gt_dvc_tag: "<GIT_TAG>" # Change this with a specific name for the dataset
+    columns:
+      solution_name: "<COLUMN_NAME>"
+      solution_description: "<COLUMN_NAME>"
+      ID: "<COLUMN_NAME>" # Column used to identify solutions uniquely. For example, the page number
+
+  step_3:
+    test_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
+    test_dvc_tag: "<GIT_TAG>"
+    gt_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
+    gt_dvc_tag: "<GIT_TAG>" # Change this with a specific name for the dataset
+    columns:
+      solution_name: "<COLUMN_NAME>"
+      solution_description: "<COLUMN_NAME>"
+      ID: "<COLUMN_NAME>" # Column used to identify solutions uniquely. For example, the page number

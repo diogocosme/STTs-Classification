@@ -1,16 +1,27 @@
 description: "<BRIEF_DESCRIPTION_OF_THE_RUN>" # e.g., "Baseline run using LLaMA 3 8B model"
 
-# References to component configurations
-model: "<YAML_FILE_WITH_MODEL_CONFIG>" # e.g., "configs/models/baseline.yaml"
+steps:
+  step_1:
+    model: "<YAML_FILE_WITH_STEP_1_MODEL_CONFIG>" # e.g., "configs/models/baseline.yaml"
+    prompt_path: "<PATH_TO_STEP_1_PROMPT>" # e.g., "src/prompts/step_1_template.md"
+    prompt_version: "<PROMPT_VERSION>" # e.g., "1.0.0
+    output_format: "<OUTPUT_FORMAT>" # e.g., "json_array", "toon", "vsc"
 
-# MLflow Run-specific parameters
-prompts:
-  identifier_prompt_path: "<PATH_TO_IDENTIFIER_PROMPT>" # e.g., "src/prompts/stt_identifier.md"
-  identifier_prompt_version: "<PROMPT_VERSION>" # e.g., "1.0.0"
-  classifier_prompt_path: "<PATH_TO_CLASSIFIER_PROMPT>" # e.g., "src/prompts/stt_classifier.md"
-  classifier_prompt_version: "<PROMPT_VERSION>" # e.g., "1.0.0"
-  output_format: "<OUTPUT_FORMAT>" # e.g., "json_array", "toon", "vsc"
-  # Here, we will retrieve the prompt version using the aliases. Therefore, there is no need to pass the version on, either.
+  step_2:
+    model: "<YAML_FILE_WITH_STEP_2_MODEL_CONFIG>" # e.g., "configs/models/baseline.yaml"
+    prompt_path: "<PATH_TO_STEP_2_PROMPT>" # e.g., "src/prompts/identifier_prompt.md"
+    prompt_version: "<PROMPT_VERSION>" # e.g., "1.2.0"
+    output_format: "<OUTPUT_FORMAT>" # e.g., "json_array", "toon", "vsc"
+  
+  step_3:
+    model: "<YAML_FILE_WITH_STEP_3_MODEL_CONFIG>" # e.g., "configs/models/baseline.yaml"
+    prompt_path: "<PATH_TO_STEP_3_PROMPT>" # e.g., "src/prompts/classification_template.md"
+    prompt_version: "<PROMPT_VERSION>" # e.g., "1.0.0"
+    system_prompt_path: "<PATH_TO_SYSTEM_PROMPT>" # e.g., "src/prompts/system_prompt.md. Contains the context of the taxonomy.
+    system_prompt_version: "<PROMPT_VERSION>" # e.g., "1.0.0"
+    output_format: "<OUTPUT_FORMAT>" # e.g., "json_array", "toon", "vsc"
+
+# If you want to only run specific steps, comment or remove the ones that you do not want to run.
 
 tags:
   author: "<AUTHOR_NAME>" # e.g., "Diogo Cosme"

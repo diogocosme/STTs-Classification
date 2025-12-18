@@ -17,7 +17,10 @@ import pandas as pd
 import dvc.api
 import json
 import subprocess
-from utils.check_fields import check_dataset_config_fields, check_experiment_config_fields, check_model_config_fields, check_run_config_fields, check_mlflow_tracking_uri, check_if_prompts_exist, check_temperature_value
+from utils.check_fields import check_dataset_config_fields, check_experiment_config_fields, check_model_config_fields, check_run_config_fields, check_mlflow_tracking_uri, check_if_prompts_exist
+from typing import Dict, Any, Optional, List, Tuple
+from datetime import datetime
+
 
 """
 The script is invoked with a single command-line argument pointing to an experiment configuration file.
@@ -25,7 +28,7 @@ The script is invoked with a single command-line argument pointing to an experim
 python src/run_configuration.py --config configs/experiments/<EXPERIMENT_CONFIG_FILE>.yaml
 """
 
-def fetch_dvc_file(file_path, rev):
+def _fetch_dvc_file(file_path, rev):
     try:
         data_url = dvc.api.get_url(
             path=file_path,
@@ -38,7 +41,7 @@ def fetch_dvc_file(file_path, rev):
     except Exception as e:
         raise ValueError(f"Error fetching DVC URL: {type(e).__name__}: {e}")
 
-def load_config(config_path):
+def _load_config(config_path):
     """Loads a YAML configuration file."""
     try:
         with open(config_path, 'r') as f:
@@ -46,8 +49,8 @@ def load_config(config_path):
     except FileNotFoundError:
         raise ValueError(f"Configuration file not found: {config_path}")
         
-def load_experiment_config_file(experiment_config_path):
-    config = load_config(experiment_config_path)
+def _load_experiment_config_file(experiment_config_path):
+    config = _load_config(experiment_config_path)
     
     check_experiment_config_fields(config)
     
@@ -59,28 +62,22 @@ def load_experiment_config_file(experiment_config_path):
     return prompt_major_version, dataset_config_path, runs_directory, description
     
     
-def load_dataset_config_file(dataset_config_path):
-    dataset_config = load_config(dataset_config_path)
+def _load_dataset_config_file(dataset_config_path):
+    dataset_config = _load_config(dataset_config_path)
     
     check_dataset_config_fields(dataset_config)
     
-    catalog_path = dataset_config['catalog_path']
-    ground_truth_path = dataset_config['ground_truth_path']
-    ground_truth_identifier_path = dataset_config['ground_truth_identifier_path']
-    dvc_tag = dataset_config['dvc_tag']
+    for _, step_config in dataset_config['steps'].items():
+        gt_url = _fetch_dvc_file(step_config['gt_path'], step_config['gt_dvc_tag'])
+        step_config['gt_url'] = gt_url
+        
+        test_url = _fetch_dvc_file(step_config['test_path'], step_config['test_dvc_tag'])
+        step_config['test_url'] = test_url
     
-    catalog_url = fetch_dvc_file(catalog_path, dvc_tag)
-    ground_truth_url = fetch_dvc_file(ground_truth_path, dvc_tag)
-    ground_truth_identifier_url = fetch_dvc_file(ground_truth_identifier_path, dvc_tag)
-    
-    dataset_config['catalog_url'] = catalog_url
-    dataset_config['ground_truth_url'] = ground_truth_url
-    dataset_config['ground_truth_identifier_url'] = ground_truth_identifier_url
-    
-    return dvc_tag, dataset_config
+    return dataset_config
     
 
-def _compute_run_signature(run_config, dataset_config, model_config):
+def _compute_run_signature(run_config: dict, dataset_config: dict) -> str:
     """
     Computes a SHA256 hash signature based on:
     - Run configuration (prompts, tags)
@@ -103,35 +100,53 @@ def _compute_run_signature(run_config, dataset_config, model_config):
     dataset_config_str = yaml.dump(dataset_config, sort_keys=True)      
     hasher.update(dataset_config_str.encode())
     
-    model_config_str = yaml.dump(model_config, sort_keys=True)
-    hasher.update(model_config_str.encode())
-    
     return hasher.hexdigest()
 
     
-def setup_experiment(config_path: str) -> MLflowTracker:
-    prompt_major_version, dataset_config_path, runs_directory, description = load_experiment_config_file(config_path)
+def _setup_experiment(config_path: str) -> MLflowTracker:
+    #!TODO: check if prompt_major_version is needed
+    prompt_major_version, dataset_config_path, runs_directory, description = _load_experiment_config_file(config_path)
     
-    dvc_tag, dataset_config = load_dataset_config_file(dataset_config_path)
+    dataset_config = _load_dataset_config_file(dataset_config_path)
+    dvc_tag = dataset_config['dvc_tag']
     
     tracking_uri = check_mlflow_tracking_uri()
+    
+    data_steps = dataset_config['steps']
+    
+    tags_step_1 = {
+        'step_1_test_path': data_steps['step_1']['test_url'] if 'step_1' in data_steps else 'N/A', 
+        'step_1_test_dvc_tag': data_steps['step_1']['test_dvc_tag'] if 'step_1' in data_steps else 'N/A',
+        'step_1_gt_path': data_steps['step_1']['gt_url'] if 'step_1' in data_steps else 'N/A',
+        'step_1_gt_dvc_tag': data_steps['step_1']['gt_dvc_tag'] if 'step_1' in data_steps else 'N/A'
+    }
+    
+    tags_step_2 = {
+        'step_2_test_path': data_steps['step_2']['test_url'] if 'step_2' in data_steps else 'N/A', 
+        'step_2_test_dvc_tag': data_steps['step_2']['test_dvc_tag'] if 'step_2' in data_steps else 'N/A',
+        'step_2_gt_path': data_steps['step_2']['gt_url'] if 'step_2' in data_steps else 'N/A',
+        'step_2_gt_dvc_tag': data_steps['step_2']['gt_dvc_tag'] if 'step_2' in data_steps else 'N/A'
+    }
+    
+    tags_step_3 = {
+        'step_3_test_path': data_steps['step_3']['test_url'] if 'step_3' in data_steps else 'N/A', 
+        'step_3_test_dvc_tag': data_steps['step_3']['test_dvc_tag'] if 'step_3' in data_steps else 'N/A',
+        'step_3_gt_path': data_steps['step_3']['gt_url'] if 'step_3' in data_steps else 'N/A',
+        'step_3_gt_dvc_tag': data_steps['step_3']['gt_dvc_tag'] if 'step_3' in data_steps else 'N/A'
+    }
+    
+    tags = {**tags_step_1, **tags_step_2, **tags_step_3}
+    tags['experiment_description'] = description
         
     mlflow_tracker = MLflowTracker(
-        experiment_name=f'STT_Classification_{dvc_tag}_{prompt_major_version}',
-        tags = {
-            'catalog_path': dataset_config['catalog_url'],
-            'ground_truth_path': dataset_config['ground_truth_url'],
-            'ground_truth_identifier_path': dataset_config['ground_truth_identifier_url'],
-            'dvc_tag': dvc_tag,
-            'experiment_description': description,
-            'prompt_major_version': prompt_major_version
-        },
+        experiment_name=f'STT_Classification_{datetime.now().strftime('%Y%m%d_%H%M%S')}',
+        tags = tags,
         tracking_uri=tracking_uri
     )
     
     return mlflow_tracker, runs_directory, dataset_config
 
-def get_git_commit_hash():
+def _get_git_commit_hash():
     """Get the current git commit hash"""
     try:
         result = subprocess.run(
@@ -150,61 +165,54 @@ def get_git_commit_hash():
         print(f"⚠️ Could not get git commit hash: {e}")
         return "unknown"
 
-def check_run_exists(mlflow_tracker: MLflowTracker, run_config, dataset_config) -> bool:
-    check_run_config_fields(run_config)
-    
-    model_config = load_config(run_config['model'])
-    check_model_config_fields(model_config)
+def _check_step_run_exists(mlflow_tracker: MLflowTracker, step_config: dict, dataset_config: dict) -> Tuple[bool, str]:
     
     hash_signature = _compute_run_signature(
-        run_config,
-        dataset_config=dataset_config,
-        model_config=model_config
+        step_config,
+        dataset_config
     )
     
-    runs_found = mlflow_tracker.search_runs_by_tag('run_signature', hash_signature)
+    step_runs_found = mlflow_tracker.search_runs_by_tag('run_signature', hash_signature)
     
-    return len(runs_found) > 0, model_config, hash_signature
+    return len(step_runs_found) > 0, hash_signature
 
-def start_new_run(mlflow_tracker: MLflowTracker, run_config, model_config, hash_signature):
+def _start_new_step_run(mlflow_tracker: MLflowTracker, step_num: str, run_config: dict, hash_signature: str) -> Tuple[str, Dict[str, Any]]:
     
     print("\n" + "-"*20 + " MLflow print messages " + "-"*20)
-    identifier_prompt, identifier_prompt_uri, classifier_prompt, classifier_prompt_uri, system_prompt, system_prompt_uri = check_if_prompts_exist(mlflow_tracker, run_config)
     
-    temperature = check_temperature_value(model_config)
+    step_config = run_config['steps'][step_num]
     
+    step_prompt, step_prompt_uri, step_3_system_prompt, step_3_system_prompt_uri = check_if_prompts_exist(mlflow_tracker, step_config)
+    step_config['prompt'] = step_prompt
+    step_config['prompt_uri'] = step_prompt_uri
+    
+    exists_system_prompt = False
+    if step_num == 'step_3':
+        step_config['system_prompt'] = step_3_system_prompt
+        step_config['system_prompt_uri'] = step_3_system_prompt_uri
+        exists_system_prompt = True    
+        
+    step_config['model_config'] = _load_config(step_config['model'])
+    check_model_config_fields(step_config['model_config'])
+        
+    # After all checks the run can be started
     run_id = mlflow_tracker.start_run(
-        model_name=model_config['name'],
+        step_config=step_config,
         tags={
             'run_description': run_config['description'],
             'run_signature': hash_signature,
-            'git_commit_hash': get_git_commit_hash()
+            'git_commit_hash': _get_git_commit_hash()
         }    
     )
     
-    mlflow_tracker.log_model_config(
-        model_name=model_config['name'], 
-        temperature=temperature,
-        identifier_prompt_uri=identifier_prompt_uri,
-        classifier_prompt_uri=classifier_prompt_uri,
-        identifier_prompt_version=run_config['prompts']['identifier_prompt_version'],
-        classifier_prompt_version=run_config['prompts']['classifier_prompt_version'],
-        system_prompt_uri=system_prompt_uri,
-        system_prompt_version=run_config['prompts']['system_prompt_version'],
-        model_provider=model_config['provider']
-    )
+    mlflow_tracker.log_model_config(step_num = step_num, step_config = step_config)
     
-    mlflow_tracker.log_artifact(identifier_prompt, artifact_path="prompts", artifact_name=run_config['prompts']['identifier_prompt_path'].split('/')[-1])
+    if exists_system_prompt:
+        mlflow_tracker.log_artifact(step_config['system_prompt'], artifact_path="prompts", artifact_name=step_config['system_prompt_path'].split('/')[-1])
+        
+    mlflow_tracker.log_artifact(step_config['prompt'], artifact_path="prompts", artifact_name=step_config['prompt_path'].split('/')[-1])
     
-    mlflow_tracker.log_artifact(classifier_prompt, artifact_path="prompts", artifact_name=run_config['prompts']['classifier_prompt_path'].split('/')[-1])
-    
-    mlflow_tracker.log_artifact(system_prompt, artifact_path="prompts", artifact_name=run_config['prompts']['system_prompt_path'].split('/')[-1])
-
-    run_config["identifier_prompt"] = identifier_prompt
-    run_config["classifier_prompt"] = classifier_prompt
-    run_config["system_prompt"] = system_prompt
-    
-    return run_id, run_config
+    return run_id, step_config
 
 
 def check_model_provider(model_config):
@@ -212,86 +220,99 @@ def check_model_provider(model_config):
     if model_provider == 'openrouter':
         return OpenRouterModel(model_config['name'], temperature=float(model_config['parameters'].get('temperature', 0.0)))
 
-def load_dataset(dataset_config):
-    catalog_df, ground_truth_df = None, None
-    if dataset_config['catalog_path'].endswith('.csv'):
-        catalog_df = pd.read_csv(dataset_config['catalog_url'])
-    if dataset_config['ground_truth_path'].endswith('.csv'):
-        ground_truth_df = pd.read_csv(dataset_config['ground_truth_url'])
-    if dataset_config['ground_truth_identifier_path'].endswith('.csv'):
-        ground_truth_identifier_df = pd.read_csv(dataset_config['ground_truth_identifier_url'])
+def load_dataset(data_step_config: dict, step_num: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    dataset_df, gt_df = None, None
+    
+    if data_step_config['test_path'].endswith('.csv'):
+        dataset_df = pd.read_csv(data_step_config['test_url'])
         
-    if catalog_df is None or ground_truth_df is None:
-        raise ValueError("⚠️ Unsupported dataset file format. Only CSV files are supported currently.")
+    if data_step_config['gt_path'].endswith('.csv'):
+        gt_df = pd.read_csv(data_step_config['gt_url'])
+        
+    if dataset_df is None or gt_df is None:
+        raise ValueError(f"⚠️ Unsupported dataset file format for step run {step_num}. Only CSV files are supported currently.")
     
-    if len(catalog_df) != len(ground_truth_df):
-        raise ValueError("⚠️ Catalog and ground truth file have different number of entries.")
+    if step_num != 'step_2' and len(dataset_df) != len(gt_df):
+        raise ValueError(f"⚠️ Catalog and ground truth file have different number of entries for Step {step_num}.")
     
-    return catalog_df, ground_truth_df, ground_truth_identifier_df
+    return dataset_df, gt_df
 
-def execute_run(run_config, dataset_config, model_config):
-    # Checking the model provider
-    model = check_model_provider(model_config)
+def execute_run(step_num: str, step_config: dict, data_step_config: dict):
+    # Checking the model provide
+    model = check_model_provider(step_config['model_config'])
     
     # Load dataset
-    catalog_df, ground_truth_df, ground_truth_identifier_df = load_dataset(dataset_config)
+    dataset_df, gt_df = load_dataset(data_step_config, step_num)
     
-    col_solution_name = dataset_config['columns']['solution_name']
-    col_solution_description = dataset_config['columns']['solution_description']
-    col_identifier = dataset_config['columns']['ID']
+    col_solution_name = data_step_config['columns']['solution_name']
+    col_solution_description = data_step_config['columns']['solution_description']
+    col_identifier = data_step_config['columns']['ID']
     
     classification = STTClassification(
-        model=model,
-        identifier_prompt=run_config["identifier_prompt"],
-        classifier_prompt=run_config["classifier_prompt"],
-        system_prompt=run_config["system_prompt"]
+        model = model,
+        prompt = step_config['prompt'],
+        step_num = step_num,
+        system_prompt = step_config["system_prompt"] if step_num == 'step_3' else None
     )
     
-    result_df = pd.DataFrame(columns=['solution_name', 'solution_description', 'parent_ID', 'ID', 'classification_result', 'trace_id'])
-    possible_stts_df = pd.DataFrame(columns=['original_name', 'original_description', 'parent_ID', 'ID', 'stt', 'name', 'description', 'trace_id'])  
+    if step_num == 'step_1':
+        columns = ['original_name', 'original_description', 'ID', 'class', 'trace_id']
+    elif step_num == 'step_2':
+        columns = ['original_name', 'original_description', 'ID', 'name', 'description', 'trace_id']
+    else:
+        columns = ['solution_name', 'solution_description', 'ID', 'classes', 'trace_id']
     
-    print("ℹ️ The output format is:", run_config['prompts']['output_format'])
+    results_df = pd.DataFrame(columns=columns)
     
-    for index, row in catalog_df.iterrows():
+    print("ℹ️ The output format is:", step_config['output_format'])
+    
+    for index, row in dataset_df.iterrows():
         solution_name = row[col_solution_name]
         solution_description = row[col_solution_description]
         identifier = row[col_identifier]
         
         try:
         
-            possible_stts, results, trace_id = classification.classify(
+            output, trace_id = classification.classify(
                 solution_name=solution_name,
                 solution_description=solution_description,
                 solution_id=index,
-                output_format=run_config['prompts']['output_format']
+                output_format=step_config['output_format']
             )
             
-            for i, result in enumerate(results):
-                result_df.loc[len(result_df)] = {
-                    'solution_name': possible_stts[i]['name'],
-                    'solution_description': possible_stts[i]['description'],
-                    'parent_ID': identifier,
-                    'ID': len(result_df), # For i==0 the identifier will be the same
-                    'classification_result': json.dumps(result),
-                    'trace_id': trace_id
-                }
-            
-            for i, possible_stt in enumerate(possible_stts):    
-                possible_stts_df.loc[len(possible_stts_df)] = {
-                    'original_name': solution_name,
-                    'original_description': solution_description,
-                    'parent_ID': identifier, # In most cases parent_ID is equal to ID
-                    'ID': len(possible_stts_df), # For i==0 the identifier will be the same
-                    'stt': possible_stt['stt'],
-                    'name': possible_stt['name'] if 'name' in possible_stt else None,
-                    'description': possible_stt['description'] if 'description' in possible_stt else None,
-                    'trace_id': trace_id
-                }
+            if step_num == 'step_1':
+                results_df.loc[len(results_df)] = {
+                        'original_name': solution_name,
+                        'original_description': solution_description,
+                        'ID': f'{identifier}.{i}', # For i==0 the identifier will be the same
+                        'class': output,
+                        'trace_id': trace_id
+                    }
+            elif step_num == 'step_2' and isinstance(output, list):
+                for i, possible_stt in enumerate(output):    
+                    results_df.loc[len(results_df)] = {
+                        'original_name': solution_name,
+                        'original_description': solution_description,
+                        'ID': f'{identifier}.{i}', # For i==0 the identifier will be the same
+                        'name': possible_stt['name'],
+                        'description': possible_stt['description'],
+                        'trace_id': trace_id
+                    }
+            else:
+                for i, result in enumerate(output):
+                    results_df.loc[len(results_df)] = {
+                        'solution_name': solution_name,
+                        'solution_description': solution_description,
+                        'ID': f'{identifier}', # For i==0 the identifier will be the same
+                        'classes': json.dumps(result),
+                        'trace_id': trace_id
+                    }
+                
         except Exception as e:
             print(f"❌ Error classifying solution '{solution_name}': {e}")
             continue
             
-    return result_df, ground_truth_df, ground_truth_identifier_df, possible_stts_df
+    return results_df, gt_df
         
 
 def main():
@@ -301,7 +322,7 @@ def main():
     parser.add_argument('--config', required=True, help='Path to experiment configuration file')
     args = parser.parse_args()
     
-    mlflow_tracker, runs_directory, dataset_config = setup_experiment(args.config)
+    mlflow_tracker, runs_directory, dataset_config = _setup_experiment(args.config)
 
     if not isinstance(mlflow_tracker, MLflowTracker): 
         raise ValueError("Failed to set up MLflow tracker.")
@@ -309,65 +330,77 @@ def main():
     runs_path = Path(runs_directory)
 
     for yaml_file in runs_path.glob('*.yaml'):
-        print("\n" + "#"*60)
+        print("\n" + "#"*80)
         print(f"ℹ️ Processing the run: {yaml_file}")
-        run_config = load_config(yaml_file)
+        run_config = _load_config(yaml_file)
+        print(f"ℹ️ Description: {run_config['description']}")
+        
         try:
-            run_exists, model_config, hash_signature= check_run_exists(mlflow_tracker, run_config, dataset_config)
+            check_run_config_fields(run_config, dataset_config)
+        except Exception as e:
+            print(f"❌ Skipping invalid run configuration in {yaml_file}: {e}")
+            continue
+        
+        for step_num, step_config in run_config['steps'].items():
+            print(f"\n{'='*40}")
+            print(f"Processing Step {step_num}")
+            data_step_config = dataset_config['steps'][step_num]
             
-            if run_exists:
-                print(f"ℹ️ Run with an existing signature. Skipping execution.\nDescription: {run_config['description']}\n")
+            results_df, gt_df = None, None
+            try:
+                step_run_exists, hash_signature = _check_step_run_exists(mlflow_tracker, step_config, data_step_config)
+                
+                if step_run_exists:
+                    print(f"ℹ️ Step run with an existing signature. Skipping execution.\n")
+                    continue
+                
+                print(f"ℹ️ No existing step run found with the same signature. Proceeding with execution.\n")
+                
+                # If we reach here, the run does not exist and can be executed
+                
+                run_id, run_config['steps'][step_num] = _start_new_step_run(mlflow_tracker, step_num, run_config, hash_signature)
+                
+                results_df, gt_df = execute_run(run_config['steps'][step_num], data_step_config)
+                
+            except ValueError as e:
+                mlflow_tracker.end_run()
+                print(f"❌ Skipping {step_num} run because of error: {e}")
                 continue
             
-            print(f"ℹ️ No existing run found with the same signature. Proceeding with execution.\nDescription: {run_config['description']}\n")
-            
-            # If we reach here, the run does not exist and can be executed
-            """
-            Implement the logic to execute the run here.
-            """
-            
-            run_id, run_config = start_new_run(mlflow_tracker, run_config, model_config, hash_signature)
-            
-            result_df, ground_truth_df, ground_truth_identifier_df, possible_stts_df = execute_run(run_config, dataset_config, model_config)
-            
-        except ValueError as e:
-            mlflow_tracker.end_run()
-            print(f"❌ Skipping run because of error checking run configuration in file {yaml_file}: {e}")
-            continue
-        
-        try:
-            mlflow_tracker.log_artifact(result_df, artifact_path="results", artifact_name=f"classification_results_run_{run_id}.csv")
-            mlflow_tracker.log_artifact(possible_stts_df, artifact_path="results", artifact_name=f"possible_stts_run_{run_id}.csv")
-        except Exception as e:
-            mlflow_tracker.end_run()
-            print(f"❌ Error logging artifacts to MLflow for run {run_id}: {e}")
-            continue
-            
-        both_evaluations_successful = True
-        try:
-            # Evaluation section based on ground_truth_df
-            multi_label_evaluator = MultiLabelEvaluator(mlflow_tracker=mlflow_tracker)
-            multi_label_evaluator.evaluate(
-                ground_truth_df=ground_truth_df,
-                results_df=result_df
-            )
-        except Exception as e:
-            print(f"❌ Error during multi label evaluation. Skipping evaluation step: {e}")
-            both_evaluations_successful = False
-        
-        try:        
-            multi_class_evaluator = PossibleSTTsEvaluator(mlflow_tracker=mlflow_tracker)
-            multi_class_evaluator.evaluate(
-                ground_truth_df=ground_truth_identifier_df,
-                results_df=possible_stts_df
-            )
-        except Exception as e:
-            print(f"❌ Error during multi class evaluation. Skipping evaluation step: {e}")
-            both_evaluations_successful = False
+            try:
+                mlflow_tracker.log_artifact(results_df, artifact_path="results", artifact_name=f"results_step_{step_num}_run_{run_id}.csv")
+            except Exception as e:
+                mlflow_tracker.end_run()
+                print(f"❌ Error logging artifacts to MLflow for run {run_id}: {e}")
+                continue
                 
-        mlflow_tracker.set_tag("Evaluation Completed", both_evaluations_successful)
+            evaluation_successful = True
+            try:
                 
-        mlflow_tracker.end_run()
+                if step_num == 'step_1':
+                    print("HEEEEE")
+                    
+                elif step_num == 'step_2':
+                    multi_class_evaluator = PossibleSTTsEvaluator(mlflow_tracker=mlflow_tracker)
+                    multi_class_evaluator.evaluate(
+                        ground_truth_df=gt_df,
+                        results_df=results_df
+                    )
+                else:
+                    # Evaluation section based on ground_truth_df
+                    multi_label_evaluator = MultiLabelEvaluator(mlflow_tracker=mlflow_tracker)
+                    multi_label_evaluator.evaluate(
+                        ground_truth_df=gt_df,
+                        results_df=results_df
+                    )
+                    
+            except Exception as e:
+                print(f"❌ Error during evaluation for {step_num}. Skipping evaluation step: {e}")
+                evaluation_successful = False
+                    
+            mlflow_tracker.set_tag("evaluation_completed", evaluation_successful)
+                    
+            mlflow_tracker.end_run()
             
         
 if __name__ == '__main__':

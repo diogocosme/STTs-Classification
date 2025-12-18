@@ -105,13 +105,24 @@ class MLflowTracker:
             os.remove(tmp_json_path)
             os.remove(tmp_img_path)
             
+            
+    def _extract_model_short_name(self, model_name: str) -> str:
+        """Extract short model name from config path"""
+        # Example: "configs/models/claude.yaml" -> "claude"
+        # Example: "configs/models/gpt4-turbo.yaml" -> "gpt4turbo"
+        if '/' in model_name:
+            model_name = model_name.split('/')[-1]
         
-    def start_run(self, model_name: Optional[str], tags: Optional[Dict[str, str]]) -> str:
+        return model_name.replace('-', '').replace('_', '')[:10]  # Limit length
+            
+        
+    def start_run(self, step_config: dict, tags: Optional[Dict[str, str]]) -> str:
         """Start a new MLflow run"""
-        if not model_name:
-            raise ValueError("Model name must be provided to start a run.")
-        
-        run_name = f"{model_name}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        # Build run name from step models
+        model_name = self._extract_model_short_name(step_config['model_config']['name'])
+
+        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        run_name = f"{model_name}_{timestamp}"
         
         run = mlflow.start_run(run_name=run_name, tags=tags)
         self.current_run_id = run.info.run_id
@@ -122,18 +133,9 @@ class MLflowTracker:
     
     
     def log_model_config(
-        self, 
-        model_name: str, 
-        identifier_prompt_uri: str,
-        classifier_prompt_uri: str,
-        system_prompt_uri: str,
-        identifier_prompt_version: str,
-        classifier_prompt_version: str,
-        system_prompt_version: str,
-        model_provider: str,
-        temperature: float=0.1,
-        system_prompt: str=None, 
-        model_size: str='small'
+        self,
+        step_num: str, 
+        step_config: dict,
     ):
         """
         Log model configuration with enhanced tagging
@@ -141,16 +143,17 @@ class MLflowTracker:
         Args:
             - model_size: it can be `tiny`, `small`, `medium`, `large`
         """
-        mlflow.log_param("model_name", model_name)
-        mlflow.log_param("temperature", temperature)
-        mlflow.log_param("model_size", model_size)
-        mlflow.log_param("identifier_prompt_uri", identifier_prompt_uri)
-        mlflow.log_param("classifier_prompt_uri", classifier_prompt_uri)
-        mlflow.log_param("identifier_prompt_version", identifier_prompt_version)
-        mlflow.log_param("classifier_prompt_version", classifier_prompt_version)
-        mlflow.log_param("system_prompt_uri", system_prompt_uri)
-        mlflow.log_param("system_prompt_version", system_prompt_version)
+        model_name = step_config['model_config']['name']
+        mlflow.log_param(f"{step_num}_model_name", model_name)
+        mlflow.log_param(f"{step_num}_temperature", step_config['model_config']['parameters']['temperature'])
+        mlflow.log_param(f"{step_num}_model_size", step_config['model_config']['parameters']['model_size'] if 'model_size' in step_config['model_config']['parameters'] else "unknown")
+        mlflow.log_param(f"{step_num}_prompt_uri", step_config['prompt_uri'])
+        mlflow.log_param(f"{step_num}_prompt_version", step_config['prompt_version'])
         
+        if step_num == 'step_3' and 'system_prompt_uri' in step_config:
+            mlflow.log_param("step_3_system_prompt_uri", step_config['system_prompt_uri'])
+            mlflow.log_param("step_3_system_prompt_version", step_config['system_prompt_version'])
+                
         # Extract model provider and family
         model_family = "unknown"
         if "llama" in model_name.lower():
@@ -162,14 +165,9 @@ class MLflowTracker:
         elif "gemini" in model_name.lower():
             model_family = "gemini"
         # Add more model families/providers as needed
-        
-        mlflow.log_param("model_family", model_family)
-        mlflow.log_param("model_provider", model_provider)
-        
-        # Register system prompt if provided
-        if system_prompt:
-            self.register_system_prompt(system_prompt)
             
+        mlflow.log_param("model_family", model_family)
+        mlflow.log_param("model_provider", step_config['model_config']['provider'])
         
     def log_classification_interaction(
         self, 
@@ -434,7 +432,7 @@ class MLflowTracker:
         Args:
             prompt_content: The prompt template content (string)
             artifact_path: Path where to store the artifact in MLflow (e.g., "prompts/identifier")
-            artifact_name: Name of the artifact file (e.g., "identifier_prompt.txt"). If None, uses random name.
+            artifact_name: Name of the artifact file (e.g., "step_2_prompt.txt"). If None, uses random name.
         """
         try:
             if content is None:

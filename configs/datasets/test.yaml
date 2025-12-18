@@ -1,11 +1,34 @@
 # The script reads these files directly. DVC ensures they are the correct version.
-catalog_path: "src/data/segittur_manual_15_examples.csv"
-ground_truth_path: "src/data/manual_classification_15_examples.csv" # These are the results of the manual classification
-ground_truth_identifier_path: "src/data/segittur_manual_15_examples_identifier_gt.csv"
+dataset_path: "src/data/segittur_manual_15_examples.csv"
+dvc_tag: "manual_v1.0.0"
 
-# This tag is logged to MLflow to link the run to the Git/DVC version.
-dvc_tag: "manual_v1.0.0" # Change this with a specific name for the dataset
-columns:
-  solution_name: "Solution Name"
-  solution_description: "Solution Description"
-  ID: "ID" # Column used to identify solutions uniquely. For example, the page number
+steps:
+  step_1:
+    test_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
+    test_dvc_tag: "<GIT_TAG>"
+    gt_path: "src/data/segittur_manual_15_examples_identifier_gt.csv"
+    gt_dvc_tag: "manual_v1.0.0"
+    columns:
+      solution_name: "Solution Name"
+      solution_description: "Solution Description"
+      ID: "ID" # Column used to identify solutions uniquely. For example, the page number
+
+  step_2:
+    test_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
+    test_dvc_tag: "<GIT_TAG>"
+    gt_path: "src/data/segittur_manual_15_examples_identifier_gt.csv"
+    gt_dvc_tag: "manual_v1.0.0"
+    columns:
+      solution_name: "Solution Name"
+      solution_description: "Solution Description"
+      ID: "ID"
+
+  step_3:
+    test_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
+    test_dvc_tag: "<GIT_TAG>"
+    gt_path: "src/data/manual_classification_15_examples.csv" # These are the results of the manual classification
+    gt_dvc_tag: "manual_v1.0.0" # Change this with a specific name for the dataset
+    columns:
+      solution_name: "Solution Name"
+      solution_description: "Solution Description"
+      ID: "ID" # Column used to identify solutions uniquely. For example, the page number
