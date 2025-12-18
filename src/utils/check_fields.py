@@ -1,7 +1,7 @@
 import yaml
 import os
 from dotenv import load_dotenv
-from utils.mlflow_tracker import MLflowTracker
+from utils import MLflowTracker
 
 def _check_field_exists(config, field_name, config_type='', raise_error=True):
     if field_name not in config or config[field_name] is None:
