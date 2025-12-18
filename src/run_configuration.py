@@ -2,22 +2,32 @@ import sys
 from pathlib import Path
 
 # Add the project root to Python path
-project_root = Path(".").resolve()
-sys.path.append(str(project_root))
+script_dir = Path(__file__).resolve().parent  # This is the 'src' directory
+project_root = script_dir.parent  # This is the project root
+sys.path.insert(0, str(project_root / "src")) 
 
 import yaml
 import argparse
 import hashlib
-from utils.mlflow_tracker import MLflowTracker
+from utils import MLflowTracker, STTClassification
 from utils.model import OpenRouterModel
-from utils.stt_classification import STTClassification
-from utils.multi_label_evaluator import MultiLabelEvaluator
-from utils.possible_stts_evaluator import PossibleSTTsEvaluator
+from utils.evaluators import (
+    MultiLabelEvaluator, 
+    PossibleSTTsEvaluator, 
+    MultiClassEvaluator
+)
+from utils.check_fields import (
+    check_dataset_config_fields, 
+    check_experiment_config_fields, 
+    check_model_config_fields,
+    check_run_config_fields, 
+    check_mlflow_tracking_uri, 
+    check_if_prompts_exist
+)
 import pandas as pd
 import dvc.api
 import json
 import subprocess
-from utils.check_fields import check_dataset_config_fields, check_experiment_config_fields, check_model_config_fields, check_run_config_fields, check_mlflow_tracking_uri, check_if_prompts_exist
 from typing import Dict, Any, Optional, List, Tuple
 from datetime import datetime
 
@@ -378,11 +388,15 @@ def main():
             try:
                 
                 if step_num == 'step_1':
-                    print("HEEEEE")
+                    multi_class_evaluator = MultiClassEvaluator(mlflow_tracker=mlflow_tracker)
+                    multi_class_evaluator.evaluate(
+                        ground_truth_df=gt_df,
+                        results_df=results_df
+                    )
                     
                 elif step_num == 'step_2':
-                    multi_class_evaluator = PossibleSTTsEvaluator(mlflow_tracker=mlflow_tracker)
-                    multi_class_evaluator.evaluate(
+                    possible_stts_evaluator = PossibleSTTsEvaluator(mlflow_tracker=mlflow_tracker)
+                    possible_stts_evaluator.evaluate(
                         ground_truth_df=gt_df,
                         results_df=results_df
                     )

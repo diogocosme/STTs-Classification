@@ -300,6 +300,47 @@ class MLflowTracker:
         # Log confusion matrix as artifact if available
         if "confusion_matrix" in metrics:
             self._log_confusion_matrix_artifact(metrics)
+            
+    def log_multiclass_metrics(
+        self, 
+        metrics: Dict[str, Any]
+    ):
+        """Log evaluation metrics from MultiClassEvaluator (Step 1: STI vs STT)"""
+        # Log main metric
+        mlflow.log_metric("accuracy", metrics["accuracy"])
+        
+        # Save full results as JSON
+        mlflow.log_dict(metrics, "results/evaluation_results.json")
+        
+        # Log classification report metrics
+        report = metrics["classification_report"]
+        
+        # Log macro averages
+        if "macro avg" in report:
+            mlflow.log_metric("macro_avg/precision", report["macro avg"]["precision"])
+            mlflow.log_metric("macro_avg/recall", report["macro avg"]["recall"])
+            mlflow.log_metric("macro_avg/f1", report["macro avg"]["f1-score"])
+        
+        # Log weighted averages
+        if "weighted avg" in report:
+            mlflow.log_metric("weighted_avg/precision", report["weighted avg"]["precision"])
+            mlflow.log_metric("weighted_avg/recall", report["weighted avg"]["recall"])
+            mlflow.log_metric("weighted_avg/f1", report["weighted avg"]["f1-score"])
+        
+        # Log per-category metrics
+        if "categories" in metrics:
+            for category in metrics["categories"]:
+                if category in report:
+                    mlflow.log_metric(f"{category}/precision", report[category]["precision"])
+                    mlflow.log_metric(f"{category}/recall", report[category]["recall"])
+                    mlflow.log_metric(f"{category}/f1", report[category]["f1-score"])
+                    mlflow.log_metric(f"{category}/support", report[category]["support"])
+        else:
+            logger.warning("No per-category metrics found in classification results.")
+        
+        # Log confusion matrix as artifact if available
+        if "confusion_matrix" in metrics:
+            self._log_confusion_matrix_artifact(metrics)
     
     def end_run(self):
         """End the current MLflow run"""
