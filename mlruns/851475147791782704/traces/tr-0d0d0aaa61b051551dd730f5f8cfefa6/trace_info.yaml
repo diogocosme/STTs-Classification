@@ -1,0 +1,25 @@
+execution_duration_ms: 6740
+request_preview: '{"solution_name": "MONITOR OF TOURISM SUSTAINABILITY IN DESTINATIONS",
+  "solution_description": "**Goals and benefits**:\r\n\r\n* To help destination managers
+  work together with the private sector to offer a sustainable tourism experience.\r\n*
+  Identify areas for improvement in the perception of tourists, who are increasingly
+  responsible and sustainable, during the decision-making, visit and prescription
+  phases.\r\n* Improve the image and reputation of the different tourism services,
+  and in turn the destination as a whole.\r\n* Incorporate the perspective of local
+  population in the sustainability strategy of the tourist activity of their destinations.\r\n\r\n**Content**:\r\n\r\n*
+  **OFERTA module:** characterisation of the tourist offerings in terms of sustainability
+  (certifications available, communication in online channels, etc.)\r\n* **DEMANDA
+  module:** indicators of visitor perception and indicators of concentration of tourist
+  activity (flows, periods, markets, products, etc.).\r...'
+request_time: '2025-12-11T15:51:02.778Z'
+response_preview: '[[{"stt": true, "name": "MONITOR OF TOURISM SUSTAINABILITY IN DESTINATIONS",
+  "description": "A system to help destination managers work together with the private
+  sector to offer a sustainable tourism experience, characterizing tourist offerings,
+  measuring visitor perception, and incorporating local population opinions"}], [{"categories":
+  ["Maintenance/Evolution"]}], "tr-0d0d0aaa61b051551dd730f5f8cfefa6"]'
+state: OK
+trace_id: tr-0d0d0aaa61b051551dd730f5f8cfefa6
+trace_location:
+  mlflow_experiment:
+    experiment_id: '851475147791782704'
+  type: MLFLOW_EXPERIMENT

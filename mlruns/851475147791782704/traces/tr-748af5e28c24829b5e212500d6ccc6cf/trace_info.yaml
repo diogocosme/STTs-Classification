@@ -1,0 +1,33 @@
+execution_duration_ms: 28283
+request_preview: '{"solution_name": "DESTINATION MANAGEMENT TOOLS", "solution_description":
+  "GVAM is an expert partner in the implementation of bespoke technological solutions
+  for tourist destinations and a leading company in the production of destination
+  applications, with more than 100 apps/PWA produced, thousands of heritage resources
+  digitalised and more than two million unique users a year.\r\n\r\nGVAM solutions
+  provide destinations with reliable tools for addressing the reinvention of the tourist
+  model and the challenges that this presents, making the most of the opportunities
+  available:\r\n\r\n* Prioritise the protection of cultural heritage and natural resources.\r\n*
+  Make energy efficiency and green transportation more widespread.\r\n* Standardise
+  the digital transition by providing data, customisation, digital marketing and AI
+  tools.\r\n* Make the destination more competitive, digital and accessible, and boost
+  short consumption cycles.\r\n\r\nThe destination management tools developed by GV...'
+request_time: '2025-12-11T15:49:58.380Z'
+response_preview: '[[{"stt": true, "name": "Destination Management Tools", "description":
+  "GVAM provides destinations with technological solutions for addressing the reinvention
+  of the tourist model, prioritizing cultural heritage and natural resources, making
+  energy efficiency and green transportation widespread, standardizing the digital
+  transition, and making the destination more competitive, digital, and accessible."},
+  {"stt": true, "name": "Digital Tourist Office Assistants", "description": "Digital
+  route planners on tablet-like devices that provide suggested itineraries based on
+  visitor profiles and parameters."}, {"stt": true, "name": "Group Radio Guides",
+  "description": "Digitalized group radio guides that allow sharing of screen content
+  with participants."}, {"stt": true, "name": "Access, Flow, and Capacity Control
+  Platform", "description": "Real-time monitoring of visitors at the destination,
+  automating front-end information on car park or space status, and complementing
+  the booking process ...'
+state: OK
+trace_id: tr-748af5e28c24829b5e212500d6ccc6cf
+trace_location:
+  mlflow_experiment:
+    experiment_id: '851475147791782704'
+  type: MLFLOW_EXPERIMENT
