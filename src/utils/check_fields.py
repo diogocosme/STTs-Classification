@@ -82,6 +82,10 @@ def check_experiment_config_fields(experiment_config):
     _check_field_exists(experiment_config, 'dataset_config', 'Experiment')
     _check_field_exists(experiment_config, 'runs_directory', 'Experiment')
     _check_field_exists(experiment_config, 'description', 'Experiment')
+    _check_field_exists(experiment_config, 'metrics', 'Experiment')
+    _check_field_exists(experiment_config['metrics'], 'similarity_threshold', 'Experiment Metrics')
+    _check_field_exists(experiment_config['metrics'], 'name_weight', 'Experiment Metrics')
+    _check_field_exists(experiment_config['metrics'], 'description_weight', 'Experiment Metrics')
     
 def check_mlflow_tracking_uri() -> str:
     load_dotenv()

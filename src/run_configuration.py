@@ -68,8 +68,9 @@ def _load_experiment_config_file(experiment_config_path):
     dataset_config_path = config['dataset_config']
     runs_directory = config['runs_directory']
     description = config['description']
+    metrics = config['metrics']
     
-    return prompt_major_version, dataset_config_path, runs_directory, description
+    return prompt_major_version, dataset_config_path, runs_directory, description, metrics
     
     
 def _load_dataset_config_file(dataset_config_path):
@@ -115,7 +116,7 @@ def _compute_run_signature(run_config: dict, dataset_config: dict) -> str:
     
 def _setup_experiment(config_path: str) -> MLflowTracker:
     #!TODO: check if prompt_major_version is needed
-    prompt_major_version, dataset_config_path, runs_directory, description = _load_experiment_config_file(config_path)
+    prompt_major_version, dataset_config_path, runs_directory, description, metrics = _load_experiment_config_file(config_path)
     
     dataset_config = _load_dataset_config_file(dataset_config_path)
     dvc_tag = dataset_config['dvc_tag']
@@ -154,7 +155,7 @@ def _setup_experiment(config_path: str) -> MLflowTracker:
         tracking_uri=tracking_uri
     )
     
-    return mlflow_tracker, runs_directory, dataset_config
+    return mlflow_tracker, runs_directory, dataset_config, metrics
 
 def _get_git_commit_hash():
     """Get the current git commit hash"""
@@ -332,7 +333,7 @@ def main():
     parser.add_argument('--config', required=True, help='Path to experiment configuration file')
     args = parser.parse_args()
     
-    mlflow_tracker, runs_directory, dataset_config = _setup_experiment(args.config)
+    mlflow_tracker, runs_directory, dataset_config, metrics = _setup_experiment(args.config)
 
     if not isinstance(mlflow_tracker, MLflowTracker): 
         raise ValueError("Failed to set up MLflow tracker.")
@@ -398,7 +399,10 @@ def main():
                     possible_stts_evaluator = PossibleSTTsEvaluator(mlflow_tracker=mlflow_tracker)
                     possible_stts_evaluator.evaluate(
                         ground_truth_df=gt_df,
-                        results_df=results_df
+                        results_df=results_df,
+                        similarity_threshold = metrics['similarity_threshold'],
+                        name_weight = metrics['name_weight'],
+                        description_weight = metrics['description_weight']
                     )
                 else:
                     # Evaluation section based on ground_truth_df

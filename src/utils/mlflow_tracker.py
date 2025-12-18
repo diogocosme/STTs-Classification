@@ -247,59 +247,51 @@ class MLflowTracker:
         self, 
         metrics: Dict[str, Any]
     ):
-        """Log evaluation metrics from MultiClassEvaluator"""
-        # Log main metrics
-        mlflow.log_metric("accuracy", metrics["accuracy"])
+        """Log evaluation metrics from PossibleSTTsEvaluator (Step 2: STT identification)"""
         
+        # Log main overall metrics
+        mlflow.log_metric("overall_precision", metrics["overall_precision"])
+        mlflow.log_metric("overall_recall", metrics["overall_recall"])
+        mlflow.log_metric("overall_f1", metrics["overall_f1"])
+        mlflow.log_metric("avg_similarity", metrics["avg_similarity"])
+        
+        # Log aggregate counts
+        mlflow.log_metric("total_gt_stts", metrics["total_gt_stts"])
+        mlflow.log_metric("total_pred_stts", metrics["total_pred_stts"])
+        mlflow.log_metric("total_matches", metrics["total_matches"])
+        mlflow.log_metric("total_false_negatives", metrics["total_fn"])
+        mlflow.log_metric("total_false_positives", metrics["total_fp"])
+        mlflow.log_metric("num_solutions", metrics["num_solutions"])
+        
+        # Log similarity configuration as parameters
+        mlflow.log_param("similarity_threshold", metrics["similarity_threshold"])
+        mlflow.log_param("name_weight", metrics["name_weight"])
+        mlflow.log_param("description_weight", metrics["description_weight"])
+        
+        # Save full results as JSON artifact
         mlflow.log_dict(metrics, "results/evaluation_results.json")
         
-        # Log classification report metrics
-        report = metrics["classification_report"]
-        
-        # Log macro averages
-        if "macro avg" in report:
-            mlflow.log_metric("macro_avg/precision", report["macro avg"]["precision"])
-            mlflow.log_metric("macro_avg/recall", report["macro avg"]["recall"])
-            mlflow.log_metric("macro_avg/f1", report["macro avg"]["f1-score"])
-    
-        # Log micro averages
-        if "micro avg" in report:
-            mlflow.log_metric("micro_avg/precision", report["micro avg"]["precision"])
-            mlflow.log_metric("micro_avg/recall", report["micro avg"]["recall"])
-            mlflow.log_metric("micro_avg/f1", report["micro avg"]["f1-score"])
-    
-        # Log weighted averages
-        if "weighted avg" in report:
-            mlflow.log_metric("weighted_avg/precision", report["weighted avg"]["precision"])
-            mlflow.log_metric("weighted_avg/recall", report["weighted avg"]["recall"])
-            mlflow.log_metric("weighted_avg/f1", report["weighted avg"]["f1-score"])
-    
-        # Log per-category metrics
-        if "categories" in metrics:
-            for category in metrics["categories"]:
-                if category in report:
-                    mlflow.log_metric(f"{category}/precision", report[category]["precision"])
-                    mlflow.log_metric(f"{category}/recall", report[category]["recall"])
-                    mlflow.log_metric(f"{category}/f1", report[category]["f1-score"])
-                    mlflow.log_metric(f"{category}/support", report[category]["support"])
-                    
-        else:
-            logger.warning("No per-category metrics found in evaluation results.")
-        
-        if "content_similarity" in metrics:
-            similarity = metrics["content_similarity"]
-            group = "content_similarity"
+        # Log per-solution statistics as aggregates
+        if "solution_details" in metrics and metrics["solution_details"]:
+            solution_precisions = [s["precision"] for s in metrics["solution_details"]]
+            solution_recalls = [s["recall"] for s in metrics["solution_details"]]
+            solution_f1s = [s["f1"] for s in metrics["solution_details"]]
+            solution_similarities = [s["avg_similarity"] for s in metrics["solution_details"] if s["avg_similarity"] > 0]
             
-            mlflow.log_metric(f"{group}/overall_avg_similarity", similarity["overall_avg_similarity"])
-            mlflow.log_metric(f"{group}/overall_avg_precision", similarity["overall_avg_precision"])
-            mlflow.log_metric(f"{group}/overall_avg_recall", similarity["overall_avg_recall"])
+            mlflow.log_metric("avg_solution_precision", np.mean(solution_precisions))
+            mlflow.log_metric("avg_solution_recall", np.mean(solution_recalls))
+            mlflow.log_metric("avg_solution_f1", np.mean(solution_f1s))
             
-            mlflow.log_param(f"{group}/similarity_method", similarity["similarity_method"])
-            mlflow.log_param(f"{group}/similarity_threshold", similarity["similarity_threshold"])
+            if solution_similarities:
+                mlflow.log_metric("avg_solution_similarity", np.mean(solution_similarities))
+            
+            # Log distribution statistics
+            mlflow.log_metric("std_solution_precision", np.std(solution_precisions))
+            mlflow.log_metric("std_solution_recall", np.std(solution_recalls))
+            mlflow.log_metric("std_solution_f1", np.std(solution_f1s))
         
-        # Log confusion matrix as artifact if available
-        if "confusion_matrix" in metrics:
-            self._log_confusion_matrix_artifact(metrics)
+        logger.info("Logged Step 2 possible STTs evaluation metrics to MLflow")
+
             
     def log_multiclass_metrics(
         self, 
