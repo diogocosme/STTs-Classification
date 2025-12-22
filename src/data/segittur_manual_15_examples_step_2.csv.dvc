@@ -1,0 +1,5 @@
+outs:
+- md5: 18e29662f5027cce1970c41f4884a2bd
+  size: 2052
+  hash: md5
+  path: segittur_manual_15_examples_step_2.csv
