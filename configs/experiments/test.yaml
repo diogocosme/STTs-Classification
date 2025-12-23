@@ -8,6 +8,12 @@ runs_directory: "configs/runs/v1.0.0/" # e.g., "configs/runs/dataset_v1/"
 
 description: "Testing the setup" 
 
+# Define experiment names for each step
+experiments:
+  step_1: "STT_Classification_Step1_dataset-v1.0.0"
+  step_2: "STT_Classification_Step2_dataset-v1.0.0"
+  step_3: "STT_Classification_Step3_dataset-v1.0.0"
+
 metrics:
   similarity_threshold: 0.6 # Minimum similarity to consider a match (0-1)
   name_weight: 0.4 # Weight for name similarity in combined score

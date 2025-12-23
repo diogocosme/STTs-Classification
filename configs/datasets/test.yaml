@@ -1,34 +1,30 @@
-# The script reads these files directly. DVC ensures they are the correct version.
-dataset_path: "src/data/segittur_manual_15_examples.csv"
-dvc_tag: "manual_v1.0.0"
-
 steps:
   step_1:
-    test_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
-    test_dvc_tag: "<GIT_TAG>"
-    gt_path: "src/data/segittur_manual_15_examples_identifier_gt.csv"
+    test_path: "src/data/segittur_manual_15_examples_step_1.csv"
+    test_dvc_tag: "manual_v1.0.0"
+    gt_path: "src/data/segittur_manual_15_examples_step_1.csv"
     gt_dvc_tag: "manual_v1.0.0"
     columns:
-      solution_name: "Solution Name"
-      solution_description: "Solution Description"
+      solution_name: "original_name"
+      solution_description: "original_description"
       ID: "ID" # Column used to identify solutions uniquely. For example, the page number
 
   step_2:
-    test_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
-    test_dvc_tag: "<GIT_TAG>"
-    gt_path: "src/data/segittur_manual_15_examples_identifier_gt.csv"
+    test_path: "src/data/segittur_manual_15_examples_step_2.csv"
+    test_dvc_tag: "manual_v1.0.0"
+    gt_path: "src/data/segittur_manual_15_examples_step_2_gt.csv"
     gt_dvc_tag: "manual_v1.0.0"
     columns:
-      solution_name: "Solution Name"
-      solution_description: "Solution Description"
+      solution_name: "original_name"
+      solution_description: "original_description"
       ID: "ID"
 
   step_3:
-    test_path: "<FILE_PATH_FROM_PROJECT_ROOT>"
-    test_dvc_tag: "<GIT_TAG>"
-    gt_path: "src/data/manual_classification_15_examples.csv" # These are the results of the manual classification
+    test_path: "src/data/segittur_manual_15_examples_step_3.csv"
+    test_dvc_tag: "manual_v1.0.0"
+    gt_path: "src/data/segittur_manual_15_examples_step_3_gt.csv" # These are the results of the manual classification
     gt_dvc_tag: "manual_v1.0.0" # Change this with a specific name for the dataset
     columns:
-      solution_name: "Solution Name"
-      solution_description: "Solution Description"
-      ID: "ID" # Column used to identify solutions uniquely. For example, the page number
+      solution_name: "name"
+      solution_description: "description"
+      ID: "id" # Column used to identify solutions uniquely. For example, the page number
