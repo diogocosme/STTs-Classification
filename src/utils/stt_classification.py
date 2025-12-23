@@ -3,7 +3,6 @@ import json
 import logging
 from pathlib import Path
 from .model import Model
-# from .mlflow_tracker import MLflowTracker
 import re
 import mlflow
 from enum import Enum
@@ -22,17 +21,25 @@ class STTClassification:
     
     def __init__(
         self, 
-        model: Model,
-        prompt: PromptVersion,
+        model,
+        prompt,
         step_num: str,
-        system_prompt: PromptVersion = None,
+        system_prompt = None,
     ):
         if not step_num in ['step_1', 'step_2', 'step_3']:
             raise ValueError(f"Unsupported step number: {step_num}")
         
+        if not isinstance(model, Model):
+            raise ValueError("model must be an instance of Model class")
         self.model = model
         self.step_num = step_num
+        
+        if not isinstance(prompt, PromptVersion):
+            raise ValueError("prompt must be an instance of PromptVersion")
         self.prompt = prompt
+        
+        if system_prompt is not None and not isinstance(system_prompt, PromptVersion):
+            raise ValueError("system_prompt must be an instance of PromptVersion or None")
         self.system_prompt = system_prompt
         
         if self.system_prompt is not None:
@@ -137,8 +144,8 @@ class STTClassification:
                 valid_format = False
                         
         if not possible_stts or not valid_format:
-            # logger.error(f"Invalid classification from step 2 for {solution_name}: {answer}")
-            raise ValueError(f"Invalid classification from step 2 for {solution_name}: {answer}")
+            logger.error(f"Invalid classification from step 2 for {solution_name}: {answer}")
+            possible_stts = [{'name': 'error', 'description': 'Invalid classification format from step 2'}]
         
         return possible_stts
     
@@ -148,7 +155,8 @@ class STTClassification:
         print(s1_class)
             
         if not (s1_class and isinstance(s1_class, list) and s1_class[0] in ['STI', 'STT', 'STTs', 'Unknown']):
-            raise ValueError(f"Invalid classification from step 1 for {solution_name}: {answer}")
+            logger.error(f"Invalid classification from step 1 for {solution_name}: {answer}")
+            s1_class = ['error']
         
         return s1_class[0]
     

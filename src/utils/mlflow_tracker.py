@@ -119,7 +119,8 @@ class MLflowTracker:
     def start_run(self, step_config: dict, tags: Optional[Dict[str, str]]) -> str:
         """Start a new MLflow run"""
         # Build run name from step models
-        model_name = self._extract_model_short_name(step_config['model_config']['name'])
+        # model_name = self._extract_model_short_name(step_config['model_config']['name'])
+        model_name = step_config['model_config']['name']
 
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         run_name = f"{model_name}_{timestamp}"
@@ -543,3 +544,6 @@ class MLflowTracker:
         """Set a tag for the current MLflow run"""
         mlflow.set_tag(tag, value)
         
+    def set_experiment(self):
+        """Set the MLflow experiment (creates if not exists)"""
+        mlflow.set_experiment(self.experiment_name)
