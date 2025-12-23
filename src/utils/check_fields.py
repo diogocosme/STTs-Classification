@@ -86,6 +86,9 @@ def check_experiment_config_fields(experiment_config):
     _check_field_exists(experiment_config['metrics'], 'similarity_threshold', 'Experiment Metrics')
     _check_field_exists(experiment_config['metrics'], 'name_weight', 'Experiment Metrics')
     _check_field_exists(experiment_config['metrics'], 'description_weight', 'Experiment Metrics')
+    _check_field_exists(experiment_config, 'experiments', 'Experiment')
+    if not any(step_num in ['step_1', 'step_2', 'step_3'] for step_num in experiment_config['experiments']):
+        raise ValueError("⚠️ Experiment configuration must have at least one step defined in 'experiments' (step_1, step_2, or step_3).")
     
 def check_mlflow_tracking_uri() -> str:
     load_dotenv()
