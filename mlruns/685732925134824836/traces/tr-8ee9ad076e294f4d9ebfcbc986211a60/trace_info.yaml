@@ -1,0 +1,21 @@
+execution_duration_ms: 2554
+request_preview: '{"solution_name": "DEVELOPMENT OF VIRTUAL IMMERSIVE CONTENT", "solution_description":
+  "Anova IT Consulting works on the **conceptualisation, creation and development
+  of 360º videos for virtual glasses and mobile phones**, adapting the content to
+  the needs of each customer and each objective. Likewise, it uses video gaming technology
+  to generate the spaces where the immersive content is projected.\r\n\r\n360º videos,
+  also known as immersive videos or spherical videos, are video recordings where a
+  view in every direction is recorded at the same time, shot using an omnidirectional
+  camera or a collection of cameras. During playback on normal flat display the viewer
+  has control of the viewing direction like a panorama.\r\n\r\nVR videos and immersive
+  virtual reality achieve a **greater impact** on your customers, as this experience
+  allows you to virtually reproduce real-world conditions in different business processes
+  such as training, selling services, predicting consumer behaviour, demo...'
+request_time: '2025-12-23T10:49:52.132Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-8ee9ad076e294f4d9ebfcbc986211a60
+trace_location:
+  mlflow_experiment:
+    experiment_id: '685732925134824836'
+  type: MLFLOW_EXPERIMENT

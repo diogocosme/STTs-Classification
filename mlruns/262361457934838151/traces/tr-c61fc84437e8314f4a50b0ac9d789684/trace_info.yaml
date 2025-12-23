@@ -1,0 +1,10 @@
+execution_duration_ms: 0
+request_preview: 'null'
+request_time: '2025-12-23T10:43:58.268Z'
+response_preview: ''
+state: ERROR
+trace_id: tr-c61fc84437e8314f4a50b0ac9d789684
+trace_location:
+  mlflow_experiment:
+    experiment_id: '262361457934838151'
+  type: MLFLOW_EXPERIMENT
