@@ -1,9 +1,9 @@
 steps:
   step_1:
     test_path: "src/data/segittur_manual_15_examples_step_1.csv"
-    test_dvc_tag: "manual_v1.0.0"
-    gt_path: "src/data/segittur_manual_15_examples_step_1.csv"
-    gt_dvc_tag: "manual_v1.0.0"
+    test_dvc_tag: "step_1_v1.1.0"
+    gt_path: "src/data/segittur_manual_15_examples_step_1_gt.csv"
+    gt_dvc_tag: "step_1_v1.1.0"
     columns:
       solution_name: "original_name"
       solution_description: "original_description"

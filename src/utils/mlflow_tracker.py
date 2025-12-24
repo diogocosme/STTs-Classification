@@ -57,7 +57,7 @@ class MLflowTracker:
             
         # Save confusion matrix as JSON
         confusion_matrix_data = {
-            "matrix": ["confusion_matrix"],
+            "matrix": metrics["confusion_matrix"],
             "categories": metrics["categories"]
         }
             
@@ -95,8 +95,8 @@ class MLflowTracker:
             
         try:
             # Log both JSON and image artifacts
-            mlflow.log_artifact(tmp_json_path, artifact_path="results")
-            mlflow.log_artifact(tmp_img_path, artifact_path="results")
+            mlflow.log_artifact(tmp_json_path, artifact_path="images")
+            mlflow.log_artifact(tmp_img_path, artifact_path="images")
             logger.info("Logged confusion matrix JSON and image as artifacts")
         except Exception as e:
             logger.error(f"Failed to log confusion matrix artifacts: {e}")

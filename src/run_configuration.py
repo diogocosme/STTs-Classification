@@ -268,6 +268,8 @@ def load_dataset(data_step_config: dict, step_num: str) -> Tuple[pd.DataFrame, p
     return dataset_df, gt_df
 
 def _check_if_columns_exist(df: pd.DataFrame, required_columns: List[str], df_name: str):
+    # print("Required columns: ", required_columns)
+    # print("DataFrame columns: ", df.columns.tolist())
     for col in required_columns:
         if col not in df.columns:
             raise ValueError(f"⚠️ Required column '{col}' not found in {df_name} DataFrame.")
@@ -319,7 +321,7 @@ def execute_run(step_num: str, step_config: dict, data_step_config: dict):
                 results_df.loc[len(results_df)] = {
                         'original_name': solution_name,
                         'original_description': solution_description,
-                        'id': f'{identifier}.{i}', # For i==0 the identifier will be the same
+                        'id': f'{identifier}', # For i==0 the identifier will be the same
                         'class': output,
                         'trace_id': trace_id
                     }

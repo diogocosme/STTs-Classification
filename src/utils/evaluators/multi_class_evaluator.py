@@ -96,6 +96,8 @@ class MultiClassEvaluator:
         solution_names = []
         
         results_cols_list = results_df.columns.tolist()
+        print("GT columns: ", ground_truth_df.columns.tolist())
+        print("Results columns: ", results_cols_list)
         
         for _, gt_row in ground_truth_df.iterrows():
             solution_id = gt_row['id']

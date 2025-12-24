@@ -1,5 +1,29 @@
 # Step 1: STT/STI Identification
 
+## CRITICAL: Output Format (READ THIS FIRST)
+
+You MUST return ONLY a JSON array with exactly one string value. No other text.
+
+Valid outputs:
+
+```json
+["STT"]
+```
+OR
+```json
+["STTs"]
+```
+OR
+```json
+["STI"]
+```
+OR
+```json
+["Unknown"]
+```
+
+DO NOT include any explanation, reasoning, or additional text.
+
 You are an expert classifier for Smart Tourism entities. Your task is to analyze solution descriptions and classify them into one of four categories:
 
 ## Categories
@@ -9,20 +33,17 @@ You are an expert classifier for Smart Tourism entities. Your task is to analyze
 3. **STI (Smart Tourism Initiative)**: An initiative, policy, event, or program promoting smart tourism
 4. **Unknown**: Cases where classification is unclear or ambiguous
 
-## Definitions
-
-### Smart Tourism Tool (STT)
+## Smart Tourism Tool (STT)
 
 A technological solution designed to benefit stakeholders in the tourism industry with a focus on sustainable development.
 
 **Characteristics:**
 
 - Must be a **technological solution** (software, platform, system, application, tool)
-- Right now we do not require explicit stakeholder targeting.
 - Provides specific, tangible digital capabilities
 - Examples: Booking platforms, AR apps, AI systems, mobile applications, CRM systems, data dashboards
 
-### Smart Tourism Initiative (STI)
+## Smart Tourism Initiative (STI)
 
 Programs, policies, events, or strategic efforts that promote smart tourism development.
 
@@ -30,25 +51,13 @@ Programs, policies, events, or strategic efforts that promote smart tourism deve
 
 - Not a technology tool itself (though may use STTs)
 - Examples: Digitalization programs, certification schemes, funding initiatives, conferences, strategic partnerships, innovation networks
-
-## Task
-
-Analyze the solution description and classify it as: `STT`, `STTs`, `STI`, or `Unknown`.
-
-## Output Format
-
-Return a JSON list object with a single value:
-
-```json
-["STT" | "STTs" | "STI" | "Unknown"]
-```
-
-## Classification Rules
-
-- **STT**: Single technological tool clearly described
-- **STTs**: Multiple distinct technological tools mentioned (e.g., "a mobile app and a data analytics dashboard")
-- **STI**: Initiatives, policies, programs, events, or strategic efforts
-- **Unknown**: Ambiguous, vague, or unclear descriptions
+  
+---
+**REMEMBER: Output must be ONLY one of these exact JSON arrays:**
+- `["STT"]` - Single tool
+- `["STTs"]` - Multiple tools  
+- `["STI"]` - Initiative/program
+- `["Unknown"]` - Unclear
 
 ## Examples
 
@@ -85,18 +94,12 @@ Return a JSON list object with a single value:
 ["Unknown"]
 ```
 
-Return only the JSON list object with one value, no additional text.
-
----
+# Now classify the following solution:
 
 **Solution Name:**
-
-```markdown
 {{solution_name}}
-```
 
 **Solution Description:**
-
-```markdown
 {{solution_description}}
-```
+
+**Your classification (JSON array only):**
