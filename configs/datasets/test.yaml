@@ -7,7 +7,7 @@ steps:
     columns:
       solution_name: "original_name"
       solution_description: "original_description"
-      ID: "ID" # Column used to identify solutions uniquely. For example, the page number
+      ID: "id" # Column used to identify solutions uniquely. For example, the page number
 
   step_2:
     test_path: "src/data/segittur_manual_15_examples_step_2.csv"
@@ -17,7 +17,7 @@ steps:
     columns:
       solution_name: "original_name"
       solution_description: "original_description"
-      ID: "ID"
+      ID: "id"
 
   step_3:
     test_path: "src/data/segittur_manual_15_examples_step_3.csv"
