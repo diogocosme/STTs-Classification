@@ -1,0 +1,70 @@
+{
+  "num_solutions": 1,
+  "total_gt_stts": 4,
+  "total_pred_stts": 3,
+  "total_matches": 0,
+  "total_fn": 4,
+  "total_fp": 3,
+  "overall_precision": 0.0,
+  "overall_recall": 0.0,
+  "overall_f1": 0.0,
+  "avg_similarity": 0.0,
+  "solution_details": [
+    {
+      "base_id": "6",
+      "solution_name": "DESTINATION MANAGEMENT TOOLS",
+      "num_gt": 4,
+      "num_pred": 3,
+      "num_matches": 0,
+      "num_fn": 4,
+      "num_fp": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "avg_similarity": 0.0,
+      "matches": [],
+      "false_negatives": [
+        {
+          "name": "Digital Tourist Office Assistants",
+          "description": "A tablet-based interface that allows tourist office staff or visitors to create personalized itineraries using a drag-and-drop system. It processes visitor profiles and preferences to generate interactive maps and lists of activities. These custom routes can then be saved directly to the visitor's personal device for use during their stay."
+        },
+        {
+          "name": "Digital Group Radio Guides",
+          "description": "Integrated directly into the destination\u2019s mobile app, this technology turns smartphones into transmitter-receiver units for group tours. In addition to standard voice transmission, it allows the guide to share their screen with participants, providing a multimedia layer to guided visits."
+        },
+        {
+          "name": "Access, Flow, and Capacity Control Platform",
+          "description": "This platform monitors visitor movement and density in real time. It automates public information updates regarding parking availability or occupancy levels in restricted areas. It also manages the booking process and triggers automatic alerts or notifications if visitor thresholds are exceeded."
+        },
+        {
+          "name": "Destination Apps / PWA (Progressive Web Apps)",
+          "description": "GVAM produces customized applications that serve as the primary interface for the \"digital transition.\" These apps host various tools including digital marketing, AI features, and data collection capabilities, aiming to make the destination more accessible and competitive while promoting local consumption."
+        }
+      ],
+      "false_positives": [
+        {
+          "name": "Digital Tourist Office Assistant",
+          "description": "Digital route planners on tablet-like devices providing destination activities, allowing visitors to save itineraries to their own devices"
+        },
+        {
+          "name": "Group Radio Guide",
+          "description": "Digitalised group radio guides allowing visitors to share the screen with other participants and send voice messages"
+        },
+        {
+          "name": "Access, Flow and Capacity Control Platform",
+          "description": "Real-time monitoring of visitors at the destination, automating front-end information on car park or space status, and sending notices and alerts when capacity thresholds are exceeded"
+        }
+      ]
+    }
+  ],
+  "similarity_method": "BERTScore",
+  "similarity_threshold": 0.6,
+  "name_weight": 0.4,
+  "description_weight": 0.6,
+  "format_compliance": {
+    "total": 1,
+    "compliant": 1,
+    "non_compliant": 0,
+    "errors": []
+  }
+}

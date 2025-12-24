@@ -1,0 +1,16 @@
+execution_duration_ms: 6666
+request_preview: '{"solution_name": "Access, Flow, and Capacity Control Platform",
+  "solution_description": "This platform monitors visitor movement and density in
+  real time. It automates public information updates regarding parking availability
+  or occupancy levels in restricted areas. It also manages the booking process and
+  triggers automatic alerts or notifications if visitor thresholds are exceeded.",
+  "output_format": "json_array"}'
+request_time: '2025-12-23T14:22:06.474Z'
+response_preview: '[{"categories": [], "error": "Expecting value: line 1 column 2
+  (char 1)"}, "tr-0f6cf9eea86ab4e499dd341d5d1da55a"]'
+state: OK
+trace_id: tr-0f6cf9eea86ab4e499dd341d5d1da55a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '262361457934838151'
+  type: MLFLOW_EXPERIMENT

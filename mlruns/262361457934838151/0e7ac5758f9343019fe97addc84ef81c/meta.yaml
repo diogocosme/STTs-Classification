@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/262361457934838151/0e7ac5758f9343019fe97addc84ef81c/artifacts
+deleted_time: 1766503402469
+end_time: null
+entry_point_name: ''
+experiment_id: '262361457934838151'
+lifecycle_stage: deleted
+run_id: 0e7ac5758f9343019fe97addc84ef81c
+run_name: capricious-mouse-354
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1766503290667
+status: 1
+tags: []
+user_id: Diogo Cosme

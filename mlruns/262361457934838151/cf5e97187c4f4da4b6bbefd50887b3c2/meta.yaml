@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/262361457934838151/cf5e97187c4f4da4b6bbefd50887b3c2/artifacts
+end_time: 1766499739210
+entry_point_name: ''
+experiment_id: '262361457934838151'
+lifecycle_stage: active
+run_id: cf5e97187c4f4da4b6bbefd50887b3c2
+run_name: meta-llama/llama-3.1-8b-instruct_20251223_141834
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1766499514881
+status: 1
+tags: []
+user_id: Diogo Cosme

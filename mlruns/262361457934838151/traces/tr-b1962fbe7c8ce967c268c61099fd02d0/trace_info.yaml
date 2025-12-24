@@ -1,0 +1,15 @@
+execution_duration_ms: 7234
+request_preview: '{"solution_name": "Digital Group Radio Guides", "solution_description":
+  "Integrated directly into the destination’s mobile app, this technology turns smartphones
+  into transmitter-receiver units for group tours. In addition to standard voice transmission,
+  it allows the guide to share their screen with participants, providing a multimedia
+  layer to guided visits.", "output_format": "json_array"}'
+request_time: '2025-12-23T14:21:57.150Z'
+response_preview: '[{"categories": ["Deployment", "Operation", "Partial Digital Experience"]},
+  "tr-b1962fbe7c8ce967c268c61099fd02d0"]'
+state: OK
+trace_id: tr-b1962fbe7c8ce967c268c61099fd02d0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '262361457934838151'
+  type: MLFLOW_EXPERIMENT
