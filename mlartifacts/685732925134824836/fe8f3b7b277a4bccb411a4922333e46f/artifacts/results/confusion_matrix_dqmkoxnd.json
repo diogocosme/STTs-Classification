@@ -1,0 +1,11 @@
+{
+  "matrix": [
+    "confusion_matrix"
+  ],
+  "categories": [
+    "STI",
+    "STT",
+    "STTs",
+    "Unknown"
+  ]
+}
