@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 from typing import Dict, List, Tuple, Any, Optional
-from utils import MLflowTracker
+from .. import MLflowTracker
 import seaborn as sns
 import matplotlib.pyplot as plt
 
@@ -21,6 +21,52 @@ class MultiClassEvaluator:
         self.solution_names = None
         self.evaluation_results = None
         self.mlflow_tracker = mlflow_tracker
+        self.format_compliance_stats = {
+            "total": 0,
+            "compliant": 0,
+            "non_compliant": 0,
+            "errors": []
+        }
+        
+    def _validate_output_format(self, result: Any) -> Tuple[bool, str, str]:
+        """
+        Validate if the model output complies with expected format for multi-class classification.
+        
+        Args:
+            result: The classification result to validate
+            solution_name: Name of the solution being validated
+            
+        Returns:
+            Tuple of (is_valid, class_label, error_message)
+        """
+        # Expected format: single string (class label)
+        if isinstance(result, str):
+            # Check if it's one of the valid categories
+            valid_categories = {'STI', 'STT', 'STTs', 'Unknown'}
+            if result in valid_categories:
+                return True, result, ""
+            else:
+                return False, "", f"Invalid category '{result}' (valid: {valid_categories})"
+        
+        # Alternative format: dict with 'class' key
+        elif isinstance(result, dict):
+            if 'class' in result:
+                class_label = result['class']
+                if isinstance(class_label, str):
+                    valid_categories = {'STI', 'STT', 'STTs', 'Unknown'}
+                    if class_label in valid_categories:
+                        return True, class_label, "Dict format (acceptable)"
+                    else:
+                        return False, "", f"Invalid category '{class_label}' (valid: {valid_categories})"
+                else:
+                    return False, "", f"'class' value is not a string: {class_label}"
+            else:
+                return False, "", f"Dict missing 'class' key: {result}"
+        
+        # Unexpected format
+        else:
+            return False, "", f"Unexpected format (type: {type(result)}): {result}"
+    
     
     def _prepare_evaluation_data(
         self, 
@@ -33,6 +79,15 @@ class MultiClassEvaluator:
         Returns:
             Tuple of (y_true, y_pred, all_categories, solution_names)
         """
+        
+        # Reset format compliance stats
+        self.format_compliance_stats = {
+            "total": 0,
+            "compliant": 0,
+            "non_compliant": 0,
+            "errors": []
+        }
+        
         # Expected categories: 'STI', 'STT'
         all_categories = {'STI', 'STT', 'STTs', 'Unknown'}
         
@@ -43,8 +98,8 @@ class MultiClassEvaluator:
         results_cols_list = results_df.columns.tolist()
         
         for _, gt_row in ground_truth_df.iterrows():
-            solution_id = gt_row['ID']
-            result_row = results_df[results_df['ID'] == solution_id]
+            solution_id = gt_row['id']
+            result_row = results_df[results_df['id'] == solution_id]
             
             if len(result_row) == 0:
                 raise ValueError(f"No matching result found for solution with ID: {solution_id}")
@@ -53,22 +108,61 @@ class MultiClassEvaluator:
                 
             result_row = result_row.values[0]  # numpy.ndarray
             
-            solution_names.append(result_row[results_cols_list.index('original_name')])
+            self.format_compliance_stats["total"] += 1
+            
+            solution_name = result_row[results_cols_list.index('original_name')]
+            solution_names.append(solution_name)
             
             # Get ground truth classification
             y_true.append(gt_row['class'])
             
             # Get predicted classification
             pred_class = result_row[results_cols_list.index('class')]  # Should be 'STI' or 'STT'
-            y_pred.append(pred_class)
+            is_valid, validated_class, error_msg = self._validate_output_format(pred_class)
+            
+            if is_valid:
+                self.format_compliance_stats["compliant"] += 1
+                y_pred.append(validated_class)
+            else:
+                self.format_compliance_stats["non_compliant"] += 1
+                self.format_compliance_stats["errors"].append({
+                    "solution_name": solution_name,
+                    "error": error_msg
+                })
+                y_pred.append("Unknown")  # Default to Unknown for non-compliant outputs
+        
         
         return y_true, y_pred, list(all_categories), solution_names
+    
+    def _print_format_compliance(self):
+        """Print format compliance statistics."""
+        stats = self.format_compliance_stats
+        total = stats["total"]
+        compliant = stats["compliant"]
+        non_compliant = stats["non_compliant"]
+        
+        print(f"\n{'='*50}")
+        print("OUTPUT FORMAT COMPLIANCE")
+        print(f"{'='*50}")
+        print(f"Total predictions: {total}")
+        print(f"Compliant: {compliant} ({compliant/total*100:.1f}%)" if total > 0 else "No predictions")
+        print(f"Non-compliant: {non_compliant} ({non_compliant/total*100:.1f}%)" if total > 0 else "")
+        
+        if non_compliant > 0:
+            print(f"\nNon-compliant outputs:")
+            for error in stats["errors"][:10]:  # Show first 10 errors
+                print(f"  - {error['solution_name']}: {error['error']}")
+            if len(stats["errors"]) > 10:
+                print(f"  ... and {len(stats['errors']) - 10} more")
     
     def _print_results(self):
         """Print detailed evaluation results to console."""
         if self.evaluation_results is None:
             print("No evaluation results available. Run evaluate() first.")
             return
+        
+        # Print format compliance first
+        self._print_format_compliance()
         
         accuracy = self.evaluation_results["accuracy"]
         report = self.evaluation_results["classification_report"]
@@ -214,7 +308,8 @@ class MultiClassEvaluator:
             "confusion_matrix": conf_matrix.tolist(),
             "detailed_predictions": detailed_predictions,
             "categories": self.all_categories,
-            "num_solutions": len(solution_names)
+            "num_solutions": len(solution_names),
+            "format_compliance": self.format_compliance_stats
         }
         
         # Log to MLflow if tracker is available

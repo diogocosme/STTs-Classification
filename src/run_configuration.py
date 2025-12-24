@@ -156,7 +156,7 @@ def _setup_experiment(config_path: str) -> Tuple[Dict[str, MLflowTracker], str, 
     experiment_configs = config['experiments']
     
     for step_num in ['step_1', 'step_2', 'step_3']:
-        if step_num in data_steps:
+        if step_num in data_steps and step_num in experiment_configs:
             step_tags = {
                 **base_tags,
                 f'{step_num}_test_path': data_steps[step_num]['test_url'],
@@ -291,11 +291,11 @@ def execute_run(step_num: str, step_config: dict, data_step_config: dict):
     )
     
     if step_num == 'step_1':
-        columns = ['original_name', 'original_description', 'ID', 'class', 'trace_id']
+        columns = ['original_name', 'original_description', 'id', 'class', 'trace_id']
     elif step_num == 'step_2':
-        columns = ['original_name', 'original_description', 'ID', 'name', 'description', 'trace_id']
+        columns = ['original_name', 'original_description', 'id', 'name', 'description', 'trace_id']
     else:
-        columns = ['solution_name', 'solution_description', 'ID', 'classes', 'trace_id']
+        columns = ['solution_name', 'solution_description', 'id', 'classes', 'trace_id']
     
     results_df = pd.DataFrame(columns=columns)
     
@@ -319,7 +319,7 @@ def execute_run(step_num: str, step_config: dict, data_step_config: dict):
                 results_df.loc[len(results_df)] = {
                         'original_name': solution_name,
                         'original_description': solution_description,
-                        'ID': f'{identifier}.{i}', # For i==0 the identifier will be the same
+                        'id': f'{identifier}.{i}', # For i==0 the identifier will be the same
                         'class': output,
                         'trace_id': trace_id
                     }
@@ -328,20 +328,19 @@ def execute_run(step_num: str, step_config: dict, data_step_config: dict):
                     results_df.loc[len(results_df)] = {
                         'original_name': solution_name,
                         'original_description': solution_description,
-                        'ID': f'{identifier}.{i}', # For i==0 the identifier will be the same
+                        'id': f'{identifier}.{i}', # For i==0 the identifier will be the same
                         'name': possible_stt['name'],
                         'description': possible_stt['description'],
                         'trace_id': trace_id
                     }
             else:
-                for i, result in enumerate(output):
-                    results_df.loc[len(results_df)] = {
-                        'solution_name': solution_name,
-                        'solution_description': solution_description,
-                        'ID': f'{identifier}', # For i==0 the identifier will be the same
-                        'classes': json.dumps(result),
-                        'trace_id': trace_id
-                    }
+                results_df.loc[len(results_df)] = {
+                    'solution_name': solution_name,
+                    'solution_description': solution_description,
+                    'id': f'{identifier}', # For i==0 the identifier will be the same
+                    'classes': json.dumps(output),
+                    'trace_id': trace_id
+                }
                 
         except Exception as e:
             print(f"❌ Error classifying solution '{solution_name}': {e}")
@@ -413,7 +412,7 @@ def main():
                 continue
             
             try:
-                mlflow_tracker.log_artifact(results_df, artifact_path="results", artifact_name=f"results_step_{step_num}_run_{run_id}.csv")
+                mlflow_tracker.log_artifact(results_df, artifact_path="results", artifact_name=f"results_{step_num}_run_{run_id}.csv")
             except Exception as e:
                 mlflow_tracker.end_run()
                 print(f"❌ Error logging artifacts to MLflow for run {run_id}: {e}")

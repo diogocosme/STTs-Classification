@@ -4,7 +4,7 @@ import numpy as np
 import json
 from pathlib import Path
 from typing import Dict, List, Tuple, Any, Optional
-from ..mlflow_tracker import MLflowTracker
+from .. import MLflowTracker
 import pandas as pd
 
 
@@ -21,6 +21,46 @@ class MultiLabelEvaluator:
         self.product_names = None
         self.evaluation_results = None
         self.mlflow_tracker = mlflow_tracker
+        self.format_compliance_stats = {
+            "total": 0,
+            "compliant": 0,
+            "non_compliant": 0,
+            "errors": []
+        }
+        
+    def _validate_output_format(self, result: Any) -> Tuple[bool, List[str], str]:
+        """
+        Validate if the model output complies with expected format.
+        
+        Args:
+            result: The classification result to validate
+            
+        Returns:
+            Tuple of (is_valid, categories, error_message)
+        """
+        # Expected format: list of strings (categories)
+        if isinstance(result, list):
+            # Check if all elements are strings
+            if all(isinstance(cat, str) for cat in result):
+                return True, result, ""
+            else:
+                return False, [], f"List contains non-string elements: {result}"
+        
+        # Alternative format: dict with 'categories' key
+        elif isinstance(result, dict):
+            if 'categories' in result and isinstance(result['categories'], list):
+                categories = result['categories']
+                if all(isinstance(cat, str) for cat in categories):
+                    return True, categories, "Dict format (acceptable)"
+                else:
+                    return False, [], f"Categories list contains non-string elements: {categories}"
+            else:
+                return False, [], f"Dict missing 'categories' key or not a list: {result}"
+        
+        # Unexpected format
+        else:
+            return False, [], f"Unexpected format (type: {type(result)}): {result}"
+    
     
     def _prepare_evaluation_data(self, ground_truth_df: pd.DataFrame, 
                               results_df: pd.DataFrame) -> Tuple[List[List[str]], List[List[str]], List[str], List[str]]:
@@ -34,20 +74,19 @@ class MultiLabelEvaluator:
         Returns:
             Tuple of (y_true, y_pred, all_categories, product_names)
         """
-        # Get all unique categories from both ground truth and results
-        ground_truth_cols = ground_truth_df.columns.to_list()[3:]
-        all_categories = set(ground_truth_cols) # Removes the Solution Name, Page and ID columns
+        print("Preparing evaluation data...")
         
-        # Extract categories from results not present in ground truth. Unrepresented categories in the ground truth but represented in the results
-        for _, row in results_df.iterrows():
-            classification_result = json.loads(row['classification_result'])
-            if isinstance(classification_result, list):
-                all_categories.update(classification_result)
-            elif isinstance(classification_result, dict) and 'categories' in classification_result and isinstance(classification_result['categories'], list):
-                cats = classification_result['categories']
-                all_categories.update(cats)
-            else:
-                print(f"Warning: Unexpected result format for product '{row['solution_name']}': {classification_result}")
+        # Reset format compliance stats
+        self.format_compliance_stats = {
+            "total": 0,
+            "compliant": 0,
+            "non_compliant": 0,
+            "errors": []
+        }
+        
+        # Get all unique categories from both ground truth and results
+        ground_truth_cols = ground_truth_df.columns.to_list()[4:] # Skip first columns: id, name, description, page
+        all_categories = set(ground_truth_cols)
         
         # Create lists of labels for products that exist in both datasets
         y_true = []
@@ -57,27 +96,57 @@ class MultiLabelEvaluator:
         results_cols_list = results_df.columns.tolist()
         
         for _, ground_row in ground_truth_df.iterrows():
-            solution = results_df[results_df['ID'] == ground_row['ID']].values[0] # Now solution is numpy.ndarray
-            solution_id = solution[results_cols_list.index('ID')]
+            solution = results_df[results_df['id'] == ground_row['id']].values[0] # Now solution is numpy.ndarray
+            solution_id = solution[results_cols_list.index('id')]
             
             if solution_id > 0:
+                self.format_compliance_stats["total"] += 1
+                
                 solution_names.append(solution[results_cols_list.index('solution_name')])
                 categories = [cat for cat in ground_truth_cols if ground_row[cat].strip().lower() == 'yes']
                 y_true.append(categories)
                 
                 # Extract predicted categories
-                result = json.loads(solution[results_cols_list.index('classification_result')])
-                if isinstance(result, list):
-                    predicted_categories = result
+                result = json.loads(solution[results_cols_list.index('classes')])
+                is_valid, predicted_categories, error_msg = self._validate_output_format(result)
+                predicted_categories = [cat.lower() for cat in predicted_categories]
+                
+                if is_valid:
+                    self.format_compliance_stats["compliant"] += 1
+                    y_pred.append(predicted_categories)
+                    all_categories.update(predicted_categories) # Extract categories from results not present in ground truth. Unrepresented categories in the ground truth but represented in the results
                 else:
-                    print(f"Warning: Unexpected result format for product '{solution[results_cols_list.index('solution_name')]}': {result}")
-                    predicted_categories = []
-
-                y_pred.append(predicted_categories)
+                    self.format_compliance_stats["non_compliant"] += 1
+                    self.format_compliance_stats["errors"].append({
+                        "solution_name": solution[results_cols_list.index('solution_name')],
+                        "error": error_msg
+                    })
+                    y_pred.append([])  # Empty prediction for non-compliant outputs
             else:
                 raise ValueError(f"⚠️ ID Solution '{id}' invalid, for {solution.str}.")
                 
         return y_true, y_pred, list(all_categories), solution_names
+    
+    def _print_format_compliance(self):
+        """Print format compliance statistics."""
+        stats = self.format_compliance_stats
+        total = stats["total"]
+        compliant = stats["compliant"]
+        non_compliant = stats["non_compliant"]
+        
+        print(f"\n{'='*50}")
+        print("OUTPUT FORMAT COMPLIANCE")
+        print(f"{'='*50}")
+        print(f"Total predictions: {total}")
+        print(f"Compliant: {compliant} ({compliant/total*100:.1f}%)" if total > 0 else "No predictions")
+        print(f"Non-compliant: {non_compliant} ({non_compliant/total*100:.1f}%)" if total > 0 else "")
+        
+        if non_compliant > 0:
+            print(f"\nNon-compliant outputs:")
+            for error in stats["errors"][:10]:  # Show first 10 errors
+                print(f"  - {error['solution_name']}: {error['error']}")
+            if len(stats["errors"]) > 10:
+                print(f"  ... and {len(stats['errors']) - 10} more")
     
     
     def _print_results(self):
@@ -85,6 +154,9 @@ class MultiLabelEvaluator:
         if self.evaluation_results is None:
             print("No evaluation results available. Run evaluate() first.")
             return
+        
+        # Print format compliance first
+        self._print_format_compliance()
         
         hamming = self.evaluation_results["hamming_loss"]
         exact_match_accuracy = self.evaluation_results["exact_match_accuracy"]
@@ -136,6 +208,9 @@ class MultiLabelEvaluator:
             Dictionary containing all evaluation metrics and detailed predictions
         """
         # Prepare the data
+        ground_truth_df.columns = [col.lower() for col in ground_truth_df.columns]
+        results_df.columns = [col.lower() for col in results_df.columns]
+        
         y_true, y_pred, all_categories, product_names = self._prepare_evaluation_data(ground_truth_df, results_df)
         
         # Store for later use
@@ -187,7 +262,8 @@ class MultiLabelEvaluator:
             "classification_report": report,
             "detailed_predictions": detailed_predictions,
             "categories": list(self.mlb.classes_),
-            "num_products": len(product_names)
+            "num_products": len(product_names),
+            "format_compliance": self.format_compliance_stats
         }
         
         # Log to MLflow if tracker is available

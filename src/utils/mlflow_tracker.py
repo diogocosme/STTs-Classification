@@ -208,7 +208,7 @@ class MLflowTracker:
         mlflow.log_metric("hamming_loss", metrics["hamming_loss"])
         mlflow.log_metric("exact_match_accuracy", metrics["exact_match_accuracy"])
         
-        mlflow.log_dict(metrics, "results/evaluation_results.json")
+        mlflow.log_dict(metrics, "metrics/evaluation_results.json")
         
         # Log classification report metrics
         report = metrics["classification_report"]
@@ -242,6 +242,12 @@ class MLflowTracker:
                     
         else:
             logger.warning("No per-category metrics found in classification results.")
+            
+        # Log format compliance rate
+        compliance_rate = metrics['format_compliance']["compliant"] / metrics['format_compliance']["total"] if metrics['format_compliance']["total"] > 0 else 0
+        mlflow.log_metric("format_compliance_rate", compliance_rate)
+        
+        logger.info("Logged Step 3 evaluation metrics to MLflow")
     
     
     def log_possible_stts_metrics(
@@ -270,7 +276,7 @@ class MLflowTracker:
         mlflow.log_param("description_weight", metrics["description_weight"])
         
         # Save full results as JSON artifact
-        mlflow.log_dict(metrics, "results/evaluation_results.json")
+        mlflow.log_dict(metrics, "metrics/evaluation_results.json")
         
         # Log per-solution statistics as aggregates
         if "solution_details" in metrics and metrics["solution_details"]:
@@ -291,8 +297,11 @@ class MLflowTracker:
             mlflow.log_metric("std_solution_recall", np.std(solution_recalls))
             mlflow.log_metric("std_solution_f1", np.std(solution_f1s))
         
-        logger.info("Logged Step 2 possible STTs evaluation metrics to MLflow")
+        # Log format compliance rate
+        compliance_rate = metrics['format_compliance']["compliant"] / metrics['format_compliance']["total"] if metrics['format_compliance']["total"] > 0 else 0
+        mlflow.log_metric("format_compliance_rate", compliance_rate)
 
+        logger.info("Logged Step 2 evaluation metrics to MLflow")
             
     def log_multiclass_metrics(
         self, 
@@ -303,7 +312,7 @@ class MLflowTracker:
         mlflow.log_metric("accuracy", metrics["accuracy"])
         
         # Save full results as JSON
-        mlflow.log_dict(metrics, "results/evaluation_results.json")
+        mlflow.log_dict(metrics, "metrics/evaluation_results.json")
         
         # Log classification report metrics
         report = metrics["classification_report"]
@@ -334,6 +343,12 @@ class MLflowTracker:
         # Log confusion matrix as artifact if available
         if "confusion_matrix" in metrics:
             self._log_confusion_matrix_artifact(metrics)
+            
+        # Log format compliance rate
+        compliance_rate = metrics['format_compliance']["compliant"] / metrics['format_compliance']["total"] if metrics['format_compliance']["total"] > 0 else 0
+        mlflow.log_metric("format_compliance_rate", compliance_rate)
+        
+        logger.info("Logged Step 1 evaluation metrics to MLflow")
     
     def end_run(self):
         """End the current MLflow run"""
@@ -547,3 +562,7 @@ class MLflowTracker:
     def set_experiment(self):
         """Set the MLflow experiment (creates if not exists)"""
         mlflow.set_experiment(self.experiment_name)
+        
+    def set_active_run(self, run_id: str):
+        """Set the active MLflow run by ID"""
+        mlflow.start_run(run_id=run_id)
