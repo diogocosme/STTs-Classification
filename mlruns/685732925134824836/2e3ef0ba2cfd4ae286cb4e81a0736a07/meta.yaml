@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/685732925134824836/2e3ef0ba2cfd4ae286cb4e81a0736a07/artifacts
+deleted_time: 1767629313852
+end_time: null
+entry_point_name: ''
+experiment_id: '685732925134824836'
+lifecycle_stage: deleted
+run_id: 2e3ef0ba2cfd4ae286cb4e81a0736a07
+run_name: gaudy-mare-324
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767629284804
+status: 1
+tags: []
+user_id: Diogo Cosme

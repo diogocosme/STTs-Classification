@@ -1,0 +1,173 @@
+{
+  "accuracy": 0.7333333333333333,
+  "classification_report": {
+    "STI": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "STT": {
+      "precision": 1.0,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.8333333333333334,
+      "support": 14.0
+    },
+    "STTs": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "Unknown": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "accuracy": 0.7333333333333333,
+    "macro avg": {
+      "precision": 0.5,
+      "recall": 0.4285714285714286,
+      "f1-score": 0.45833333333333337,
+      "support": 15.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 0.7333333333333333,
+      "f1-score": 0.8444444444444446,
+      "support": 15.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "detailed_predictions": [
+    {
+      "solution_name": "SMART TOURISM DESTINATION MANAGEMENT SYSTEMS AND SMART DESTINATION MASTER PLAN",
+      "ground_truth": "STT",
+      "predicted": "STI",
+      "correct": false
+    },
+    {
+      "solution_name": "DEVELOPMENT OF VIRTUAL IMMERSIVE CONTENT",
+      "ground_truth": "STT",
+      "predicted": "STT",
+      "correct": true
+    },
+    {
+      "solution_name": "APP&TOWN INDOORNAV",
+      "ground_truth": "STT",
+      "predicted": "STT",
+      "correct": true
+    },
+    {
+      "solution_name": "IMMERSIVE 3D VIDEOS IN 180\u00b0 FOR VR GLASSES",
+      "ground_truth": "STT",
+      "predicted": "STT",
+      "correct": true
+    },
+    {
+      "solution_name": "CONTROL OF CAPACITY IN TOURIST SPACES THROUGH ARTIFICIAL VISION",
+      "ground_truth": "STT",
+      "predicted": "STT",
+      "correct": true
+    },
+    {
+      "solution_name": "DESTINATION MANAGEMENT TOOLS",
+      "ground_truth": "STTs",
+      "predicted": "STTs",
+      "correct": true
+    },
+    {
+      "solution_name": "TECHNICAL ASSISTANCE FOR DEVELOPING A TOURIST DESTINATION SUSTAINABILITY PLAN",
+      "ground_truth": "STT",
+      "predicted": "STI",
+      "correct": false
+    },
+    {
+      "solution_name": "MEASURING CO",
+      "ground_truth": "STT",
+      "predicted": "STT",
+      "correct": true
+    },
+    {
+      "solution_name": "ECOCOMPOSTAJE",
+      "ground_truth": "STT",
+      "predicted": "STT",
+      "correct": true
+    },
+    {
+      "solution_name": "TOURISM CONSULTANCY",
+      "ground_truth": "STT",
+      "predicted": "STI",
+      "correct": false
+    },
+    {
+      "solution_name": "TOWN APP",
+      "ground_truth": "STT",
+      "predicted": "STT",
+      "correct": true
+    },
+    {
+      "solution_name": "DESIGN OF THE TOURIST DESTINATION DATA STRATEGY",
+      "ground_truth": "STT",
+      "predicted": "STI",
+      "correct": false
+    },
+    {
+      "solution_name": "TOURISMATIC",
+      "ground_truth": "STT",
+      "predicted": "STT",
+      "correct": true
+    },
+    {
+      "solution_name": "MONITOR OF TOURISM SUSTAINABILITY IN DESTINATIONS",
+      "ground_truth": "STT",
+      "predicted": "STT",
+      "correct": true
+    },
+    {
+      "solution_name": "CYBERSAFE DESTINATION",
+      "ground_truth": "STT",
+      "predicted": "STT",
+      "correct": true
+    }
+  ],
+  "categories": [
+    "STI",
+    "STT",
+    "STTs",
+    "Unknown"
+  ],
+  "num_solutions": 15,
+  "format_compliance": {
+    "total": 15,
+    "compliant": 15,
+    "non_compliant": 0,
+    "errors": []
+  }
+}

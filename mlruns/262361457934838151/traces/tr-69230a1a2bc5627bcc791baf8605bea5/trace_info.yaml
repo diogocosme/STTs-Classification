@@ -1,0 +1,17 @@
+execution_duration_ms: 664
+request_preview: '{"solution_name": "Destination Apps / PWA (Progressive Web Apps)",
+  "solution_description": "GVAM produces customized applications that serve as the
+  primary interface for the \"digital transition.\" These apps host various tools
+  including digital marketing, AI features, and data collection capabilities, aiming
+  to make the destination more accessible and competitive while promoting local consumption.",
+  "output_format": "json_array"}'
+request_time: '2026-01-05T15:53:50.570Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-69230a1a2bc5627bcc791baf8605bea5"]'
+state: OK
+trace_id: tr-69230a1a2bc5627bcc791baf8605bea5
+trace_location:
+  mlflow_experiment:
+    experiment_id: '262361457934838151'
+  type: MLFLOW_EXPERIMENT

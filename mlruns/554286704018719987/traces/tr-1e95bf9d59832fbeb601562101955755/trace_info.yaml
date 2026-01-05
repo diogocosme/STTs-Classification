@@ -1,0 +1,33 @@
+execution_duration_ms: 6452
+request_preview: '{"solution_name": "DESTINATION MANAGEMENT TOOLS", "solution_description":
+  "GVAM is an expert partner in the implementation of bespoke technological solutions
+  for tourist destinations and a leading company in the production of destination
+  applications, with more than 100 apps/PWA produced, thousands of heritage resources
+  digitalised and more than two million unique users a year.\r\n\r\nGVAM solutions
+  provide destinations with reliable tools for addressing the reinvention of the tourist
+  model and the challenges that this presents, making the most of the opportunities
+  available:\r\n\r\n* Prioritise the protection of cultural heritage and natural resources.\r\n*
+  Make energy efficiency and green transportation more widespread.\r\n* Standardise
+  the digital transition by providing data, customisation, digital marketing and AI
+  tools.\r\n* Make the destination more competitive, digital and accessible, and boost
+  short consumption cycles.\r\n\r\nThe destination management tools developed by GV...'
+request_time: '2026-01-05T16:03:38.062Z'
+response_preview: '[[{"name": "Digital Tourist Office Assistant", "description": "Tablet-based
+  application with a drag-and-drop interface for creating customizable digital route
+  planners. It generates itineraries as lists or interactive maps based on visitor
+  profiles and preferences, allowing users to save itineraries to their devices"},
+  {"name": "Digital Group Radio Guide System", "description": "Mobile application
+  enabling group audio guides with transmitter-receiver functionality. Supports voice
+  messaging and screen sharing among group participants"}, {"name": "Access, Flow,
+  and Capacity Control Platform", "description": "Real-time visitor monitoring platform
+  automating front-end information about parking status, capacity-limited spaces,
+  and booking processes. Sends alerts/notifications when predefined thresholds are
+  exceeded in specific areas"}, {"name": "Destination Application Development Framework",
+  "description": "Customizable platform for creating Progressive Web Apps (PWAs) and
+  mobile applic...'
+state: OK
+trace_id: tr-1e95bf9d59832fbeb601562101955755
+trace_location:
+  mlflow_experiment:
+    experiment_id: '554286704018719987'
+  type: MLFLOW_EXPERIMENT
