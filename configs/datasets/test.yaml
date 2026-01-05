@@ -11,7 +11,7 @@ steps:
 
   step_2:
     test_path: "src/data/segittur_manual_15_examples_step_2.csv"
-    test_dvc_tag: "manual_v1.0.0"
+    test_dvc_tag: "step_2_v1.1.0"
     gt_path: "src/data/segittur_manual_15_examples_step_2_gt.csv"
     gt_dvc_tag: "manual_v1.0.0"
     columns:
