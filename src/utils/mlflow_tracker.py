@@ -105,21 +105,10 @@ class MLflowTracker:
             os.remove(tmp_json_path)
             os.remove(tmp_img_path)
             
-            
-    def _extract_model_short_name(self, model_name: str) -> str:
-        """Extract short model name from config path"""
-        # Example: "configs/models/claude.yaml" -> "claude"
-        # Example: "configs/models/gpt4-turbo.yaml" -> "gpt4turbo"
-        if '/' in model_name:
-            model_name = model_name.split('/')[-1]
-        
-        return model_name.replace('-', '').replace('_', '')[:10]  # Limit length
-            
         
     def start_run(self, step_config: dict, tags: Optional[Dict[str, str]]) -> str:
         """Start a new MLflow run"""
         # Build run name from step models
-        # model_name = self._extract_model_short_name(step_config['model_config']['name'])
         model_name = step_config['model_config']['name']
 
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
