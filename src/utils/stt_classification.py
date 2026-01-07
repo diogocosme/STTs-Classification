@@ -105,7 +105,7 @@ class STTClassification:
             return {"categories": [], 'error': str(e)}
         
     @mlflow.trace
-    def _extract_output_step_3(self, response: str, output_format: OutputFormat) -> dict:
+    def _extract_output_step_3(self, response: str, output_format: OutputFormat) -> Dict[str, Any]:
         """Extract the relevant output from the model's response based on the specified format"""
         try:
             if output_format == OutputFormat.JSON_ARRAY:
@@ -124,7 +124,7 @@ class STTClassification:
         
     
     @mlflow.trace
-    def _extract_output_step_2(self, answer: str, solution_name: str) -> list:
+    def _extract_output_step_2(self, answer: str, solution_name: str) -> List[Dict[str, str]]:
         answer = json.loads(answer.replace("```json", "").replace("```", "").strip())
         possible_stts = []
         
@@ -151,6 +151,10 @@ class STTClassification:
     
     @mlflow.trace
     def _extract_output_step_1(self, answer: str, solution_name: str) -> str:
+        if "```json" not in answer:
+            logger.error(f"Invalid classification format from step 1 for {solution_name}: {answer}")
+            return f'error: Invalid classification format from step 1 for {solution_name}: {answer}'
+            
         s1_class = json.loads(answer.replace("```json", "").replace("```", "").strip())
         print(s1_class)
             
@@ -200,84 +204,5 @@ class STTClassification:
             raise RuntimeError(f"Classification failed in Step {self.step_num} for {solution_name}: {e}")
         
         
-        # 1. Step 1. Check if the solution is an possible STI, STT, STTs or Unknown
-        # try:
-        #     s1_prompt = self._build_prompt(self.step_1_prompt, solution_name, solution_description)  
-        #     s1_answer = self.model.send_prompt(s1_prompt)
-            
-        #     s1_class = json.loads(s1_answer.replace("```json", "").replace("```", "").strip())
-        #     print(s1_class)
-            
-        #     if s1_class and isinstance(s1_class, list) and s1_class[0] in ['STI', 'STT', 'STTs', 'Unknown']:
-        #         s1_class = s1_class[0]
-        #     else:
-        #         logger.error(f"Invalid classification from step 1 for {solution_name}: {s1_answer}")
-        #         raise ValueError(f"Invalid classification from step 1: {s1_answer}")
-            
-        #     if s1_class in ['STI', 'Unknown']:
-        #         logger.info(f"Solution {solution_name} classified as {s1_class}. Skipping further classification.")
-        #         return [{'class': s1_class}], results, trace_id
-            
-        # except Exception as e:
-        #     logger.error(f"Classification failed in Step 1 for {solution_name}: {e}")
-        #     raise RuntimeError(f"Classification failed in Step 1: {e}")
-        
-        # # 2. Step 2. If STTs derive the name and description of each possible STTs
-        # if s1_class == 'STTs':
-        #     try:
-        #         s2_prompt = self._build_prompt(self.step_2_prompt, solution_name, solution_description) 
-        #         s2_answer = self.model.send_prompt(s2_prompt) 
-                
-        #         s2_answer = json.loads(s2_answer.replace("```json", "").replace("```", "").strip())
-        #         possible_stts = []
-                
-        #         if s2_answer and isinstance(s2_answer, list):
-        #             # Normalize keys to lowercase
-        #             normalized_answer = []
-        #             for stt in s2_answer:
-        #                 if isinstance(stt, dict):
-        #                     normalized_stt = {k.lower(): v for k, v in stt.items()}
-        #                     normalized_answer.append(normalized_stt)
-                    
-        #             if all('name' in stt and 'description' in stt for stt in normalized_answer):
-        #                 possible_stts = [{'class': s1_class, 'name': stt['name'], 'description': stt['description']} for stt in normalized_answer]
-                        
-        #         if not possible_stts:
-        #             logger.error(f"Invalid classification from step 2 for {solution_name}: {s2_answer}")
-        #             raise ValueError(f"Invalid classification from step 2: {s2_answer}")
-                
-        #     except Exception as e:
-        #         logger.error(f"Classification failed in Step 2 for {solution_name}: {e}")
-        #         raise RuntimeError(f"Classification failed in Step 2: {e}")
-        # else:
-        #     possible_stts = [{'class': s1_class, 'name': solution_name, 'description': solution_description}]
-
-        # # 3. Step 3. For each possible STT run the classification prompt            
-        # try:
-            
-        #     for possible_stt in possible_stts:
-        #         logger.info(f" Possible STT identified: {possible_stt['name']}")
-                
-        #         s3_prompt = self._build_prompt(
-        #             self.step_3_prompt,
-        #             possible_stt['name'],
-        #             possible_stt['description']
-        #         )
-        #         s3_answer = self.model.send_prompt(s3_prompt, self.system_prompt)
-                
-        #         # 4. Extract and return the classification result
-        #         result = self._extract_output_step_3(s3_answer, output_format)
-                
-        #         logger.info(f" Classification result: {result}")
-                
-        #         results.append(result)
-            
-        #     # logger.info(f"Classification completed for: {solution_name}")
-            
-        #     return possible_stts, results, trace_id
-            
-        # except Exception as e:
-        #     logger.error(f"Classification failed in Step 3 for {solution_name}: {e}")
-        #     raise RuntimeError(f"Classification failed in Step 3: {e}")
-    
+       
     

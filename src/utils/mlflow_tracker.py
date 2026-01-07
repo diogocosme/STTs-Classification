@@ -106,21 +106,35 @@ class MLflowTracker:
             os.remove(tmp_img_path)
             
         
-    def start_run(self, step_config: dict, tags: Optional[Dict[str, str]]) -> str:
+    def start_run(self, step_config: dict, tags: Optional[Dict[str, str]], include_timestamp: bool = True) -> str:
         """Start a new MLflow run"""
         # Build run name from step models
         model_name = step_config['model_config']['name']
-
-        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-        run_name = f"{model_name}_{timestamp}"
         
-        run = mlflow.start_run(run_name=run_name, tags=tags)
+        if mlflow.active_run() is not None:
+            logger.warning("An MLflow run is already active. Ending the current run before starting a new one.")
+            mlflow.end_run()
+
+        if include_timestamp:
+            timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+            run_name = f"{model_name}_{timestamp}"
+            run = mlflow.start_run(run_name=run_name, tags=tags)
+        else:
+            run_name = model_name
+            search_results = mlflow.search_runs(filter_string=f"run_name='{run_name}'")
+        
+            if search_results.empty:
+                logger.warning(f"No existing run found with name '{run_name}'. Creating new run.")
+                run = mlflow.start_run(run_name=run_name, tags=tags)
+            else:
+                run_id = search_results['run_id'].iloc[0]  # Get first result as Series
+                run = mlflow.start_run(run_id=run_id, tags=tags)
+        
         self.current_run_id = run.info.run_id
         self.traces = [] # Reset traces for new run
         
         # logger.info(f"Started MLflow run: {run_name} (ID: {self.current_run_id})")
-        return self.current_run_id
-    
+        return self.current_run_id  
     
     def log_model_config(
         self,
@@ -555,3 +569,7 @@ class MLflowTracker:
     def set_active_run(self, run_id: str):
         """Set the active MLflow run by ID"""
         mlflow.start_run(run_id=run_id)
+        
+    def set_trace_tag(self, trace_id, key, value):
+        """Set the tag to the specific trace"""
+        mlflow.set_trace_tag(trace_id=trace_id, key=key, value=value)

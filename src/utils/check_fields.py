@@ -122,3 +122,16 @@ def check_if_prompts_exist(mlflow_tracker: MLflowTracker, step_confing):
         
     return prompt, prompt_uri, None, None
 
+def check_api_config_fields(api_config):
+    _check_field_exists(api_config, 'description', 'API')
+    _check_field_exists(api_config, 'steps', 'API')
+    
+    for step_num in api_config['steps']:
+        step_config = api_config['steps'][step_num]
+        _check_field_exists(step_config, 'experiment', f'API Step {step_num}')
+        _check_field_exists(step_config, 'prompt_path', f'API Step {step_num}')
+        _check_field_exists(step_config, 'prompt_version', f'API Step {step_num}')
+        _check_field_exists(step_config, 'output_format', f'API Step {step_num}')
+        _check_field_exists(step_config, 'model_config', f'API Step {step_num}')
+        check_model_config_fields(step_config['model_config'])
+

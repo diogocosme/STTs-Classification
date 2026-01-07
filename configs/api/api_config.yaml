@@ -1,0 +1,43 @@
+description: "Experiment with endpoint deployment" 
+
+steps:
+  step_1: 
+    experiment: "STT_Classification_Step1_Deployment"
+    prompt_path: "src/prompts/step_1_prompt.md" 
+    prompt_version: "1.0.0" 
+    output_format: "json_array"
+    model_config:
+      name: "meta-llama/llama-3.2-3b-instruct"
+      provider: "openrouter" 
+      parameters:
+        temperature: 0.000001 
+        model_size: "tiny"
+  step_2:
+    experiment: "STT_Classification_Step2_Deployment"
+    prompt_path: "src/prompts/step_2_prompt.md"
+    prompt_version: "1.0.0" 
+    output_format: "json_array"
+    model_config:
+      name: "meta-llama/llama-3.1-8b-instruct"
+      provider: "openrouter" 
+      parameters:
+        temperature: 0.000001 
+        model_size: "small"
+  step_3:
+    experiment: "STT_Classification_Step3_Deployment"
+    prompt_path: "src/prompts/classification_template.md" 
+    prompt_version: "1.0.0" 
+    system_prompt_path: "src/prompts/system_prompt.md" 
+    system_prompt_version: "1.0.0" 
+    output_format: "json_array"
+    model_config:
+      name: "meta-llama/llama-3.1-8b-instruct"
+      provider: "openrouter" 
+      parameters:
+        temperature: 0.000001 
+        model_size: "small"
+
+metrics:
+  similarity_threshold: 0.6 # Minimum similarity to consider a match (0-1)
+  name_weight: 0.4 # Weight for name similarity in combined score
+  description_weight: 0.6 # Weight for description similarity in combined score

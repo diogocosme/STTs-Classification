@@ -413,13 +413,21 @@ def main():
                 print(f"❌ Skipping {step_num} run because of error: {e}")
                 continue
             
+            """
+                SAVE THE ARTIFACTS GENERATED
+            """
+            
             try:
                 mlflow_tracker.log_artifact(results_df, artifact_path="results", artifact_name=f"results_{step_num}_run_{run_id}.csv")
             except Exception as e:
                 mlflow_tracker.end_run()
                 print(f"❌ Error logging artifacts to MLflow for run {run_id}: {e}")
                 continue
-                
+            
+        
+            """
+                PROCEED WITH EVALUATION
+            """ 
             evaluation_successful = True
             try:
                 
