@@ -16,3 +16,5 @@ wheels/
 notebooks/tests/
 mlruns/.trash/
 /src/results/
+/src/mongodb/
+/src/data/catalogs/
