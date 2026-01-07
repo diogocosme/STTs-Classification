@@ -11,3 +11,8 @@ wheels/
 
 # Keys and credentials
 .env
+
+# Others files
+notebooks/tests/
+mlruns/.trash/
+/src/results/

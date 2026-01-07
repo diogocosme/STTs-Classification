@@ -1,4 +1,4 @@
 [core]
-    remote = dvc-remote
-['remote "dvc-remote"']
-    url = C:\Users\Diogo Cosme\Documents\_ISCTE\PhD\EUROSTIT\STTs-Classification\tmp\dvc-storage
+    remote = dvc-storage
+['remote "dvc-storage"']
+    url = ../tmp/dvc-storage

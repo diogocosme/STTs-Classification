@@ -1,5 +1,3 @@
-# The Experiment name will follow the template `STT_Classification_{dataset_version}_{prompt_major_version}`
-# Defines the name of the MLflow Experiment
 prompt_major_version: "1.x.x"
 
 # Defines the dataset for all runs in this experiment
@@ -9,3 +7,14 @@ dataset_config: "<YAML_FILE_WITH_DATASET_CONFIG>" # e.g., "configs/datasets/base
 runs_directory: "<DIRECTORY_WITH_RUN_CONFIGS>" # e.g., "configs/runs/dataset_v1/"
 
 description: "<DESCRIPTION_OF_EXPERIMENT>" # e.g., "Experiment to evaluate models on dataset version 1 with prompt version 2"
+
+# Define experiment names for each step
+experiments:
+  step_1: "STT_Classification_Step1_dataset-<VERSION>"
+  step_2: "STT_Classification_Step2_dataset-<VERSION>"
+  step_3: "STT_Classification_Step3_dataset-<VERSION>"
+
+metrics:
+  similarity_threshold: 0.6 # Minimum similarity to consider a match (0-1)
+  name_weight: 0.4 # Weight for name similarity in combined score
+  description_weight: 0.6 # Weight for description similarity in combined score

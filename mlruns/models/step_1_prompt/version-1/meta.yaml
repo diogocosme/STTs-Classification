@@ -1,0 +1,15 @@
+creation_timestamp: 1766428429514
+current_stage: None
+deployment_job_state: null
+description: First version of the step 1 prompt
+last_updated_timestamp: 1766428429514
+model_id: ''
+name: step_1_prompt
+run_id: ''
+run_link: ''
+source: dummy-source
+status: READY
+status_message: null
+storage_location: dummy-source
+user_id: null
+version: 1

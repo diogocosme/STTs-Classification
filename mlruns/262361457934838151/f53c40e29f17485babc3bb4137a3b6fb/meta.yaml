@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/262361457934838151/f53c40e29f17485babc3bb4137a3b6fb/artifacts
+deleted_time: 1766503402471
+end_time: null
+entry_point_name: ''
+experiment_id: '262361457934838151'
+lifecycle_stage: deleted
+run_id: f53c40e29f17485babc3bb4137a3b6fb
+run_name: traveling-cat-468
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1766503192903
+status: 1
+tags: []
+user_id: Diogo Cosme

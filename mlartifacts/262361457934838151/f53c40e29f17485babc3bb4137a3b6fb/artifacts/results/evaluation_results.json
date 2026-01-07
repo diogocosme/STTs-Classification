@@ -1,0 +1,346 @@
+{
+  "hamming_loss": 0.1388888888888889,
+  "exact_match_accuracy": 0.1111111111111111,
+  "classification_report": {
+    "Consultant Service": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "Consumption": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "Deployment": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "Fully Digital Experience": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "Maintenance/Evolution": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "Operation": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "Partial Digital Experience": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "Post Consumption": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "Pre Consumption": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "consumption": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "deployment": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "design": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "fully digital experience": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "maintenance/evolution": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "operation": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 6.0
+    },
+    "partial digital experience": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 5.0
+    },
+    "post consumption": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "pre consumption": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "micro avg": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 19.0
+    },
+    "macro avg": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 19.0
+    },
+    "weighted avg": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 19.0
+    },
+    "samples avg": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 19.0
+    }
+  },
+  "detailed_predictions": [
+    {
+      "product_name": "TOWN APP",
+      "ground_truth": [],
+      "predicted": [
+        "Consultant Service"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "MEASURING CO",
+      "ground_truth": [
+        "operation"
+      ],
+      "predicted": [
+        "Operation"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "MONITOR OF TOURISM SUSTAINABILITY IN DESTINATIONS",
+      "ground_truth": [
+        "maintenance/evolution",
+        "post consumption"
+      ],
+      "predicted": [],
+      "exact_match": false
+    },
+    {
+      "product_name": "TOURISMATIC",
+      "ground_truth": [
+        "deployment"
+      ],
+      "predicted": [
+        "Pre Consumption",
+        "Consumption",
+        "Partial Digital Experience"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "DEVELOPMENT OF VIRTUAL IMMERSIVE CONTENT",
+      "ground_truth": [
+        "fully digital experience"
+      ],
+      "predicted": [
+        "Fully Digital Experience"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "TECHNICAL ASSISTANCE FOR DEVELOPING A TOURIST DESTINATION SUSTAINABILITY PLAN",
+      "ground_truth": [],
+      "predicted": [
+        "Consultant Service"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "APP&TOWN INDOORNAV",
+      "ground_truth": [
+        "partial digital experience"
+      ],
+      "predicted": [
+        "Operation"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "TOURISM CONSULTANCY",
+      "ground_truth": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "product_name": "DESIGN OF THE TOURIST DESTINATION DATA STRATEGY",
+      "ground_truth": [],
+      "predicted": [
+        "Maintenance/Evolution",
+        "Consultant Service"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "CYBERSAFE DESTINATION",
+      "ground_truth": [],
+      "predicted": [
+        "Operation",
+        "Maintenance/Evolution"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "ECOCOMPOSTAJE",
+      "ground_truth": [
+        "deployment",
+        "operation",
+        "maintenance/evolution"
+      ],
+      "predicted": [
+        "Partial Digital Experience"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "CONTROL OF CAPACITY IN TOURIST SPACES THROUGH ARTIFICIAL VISION",
+      "ground_truth": [
+        "operation"
+      ],
+      "predicted": [
+        "Operation"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "SMART TOURISM DESTINATION MANAGEMENT SYSTEMS AND SMART DESTINATION MASTER PLAN",
+      "ground_truth": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "product_name": "IMMERSIVE 3D VIDEOS IN 180\u00b0 FOR VR GLASSES",
+      "ground_truth": [
+        "pre consumption",
+        "fully digital experience",
+        "partial digital experience"
+      ],
+      "predicted": [
+        "Pre Consumption",
+        "Fully Digital Experience"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "Digital Tourist Office Assistants",
+      "ground_truth": [
+        "partial digital experience"
+      ],
+      "predicted": [
+        "Operation",
+        "Partial Digital Experience"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "Digital Group Radio Guides",
+      "ground_truth": [
+        "operation",
+        "partial digital experience"
+      ],
+      "predicted": [
+        "Deployment",
+        "Operation",
+        "Partial Digital Experience"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "Access, Flow, and Capacity Control Platform",
+      "ground_truth": [
+        "operation",
+        "partial digital experience"
+      ],
+      "predicted": [],
+      "exact_match": false
+    },
+    {
+      "product_name": "Destination Apps / PWA (Progressive Web Apps)",
+      "ground_truth": [
+        "operation"
+      ],
+      "predicted": [
+        "Maintenance/Evolution",
+        "Consumption",
+        "Pre Consumption",
+        "Post Consumption",
+        "Partial Digital Experience"
+      ],
+      "exact_match": false
+    }
+  ],
+  "categories": [
+    "Consultant Service",
+    "Consumption",
+    "Deployment",
+    "Fully Digital Experience",
+    "Maintenance/Evolution",
+    "Operation",
+    "Partial Digital Experience",
+    "Post Consumption",
+    "Pre Consumption",
+    "consumption",
+    "deployment",
+    "design",
+    "fully digital experience",
+    "maintenance/evolution",
+    "operation",
+    "partial digital experience",
+    "post consumption",
+    "pre consumption"
+  ],
+  "num_products": 18,
+  "format_compliance": {
+    "total": 18,
+    "compliant": 18,
+    "non_compliant": 0,
+    "errors": []
+  }
+}

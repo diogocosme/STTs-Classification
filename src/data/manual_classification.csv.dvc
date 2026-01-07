@@ -1,5 +1,0 @@
-outs:
-- md5: ca102bdeb2323ebb1672b72db0e4328f
-  size: 1203
-  hash: md5
-  path: manual_classification.csv

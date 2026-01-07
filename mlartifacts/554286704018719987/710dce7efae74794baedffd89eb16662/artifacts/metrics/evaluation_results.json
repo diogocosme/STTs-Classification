@@ -1,0 +1,89 @@
+{
+  "num_solutions": 1,
+  "total_gt_stts": 4,
+  "total_pred_stts": 5,
+  "total_matches": 2,
+  "total_fn": 2,
+  "total_fp": 3,
+  "overall_precision": 0.4,
+  "overall_recall": 0.5,
+  "overall_f1": 0.4444444444444445,
+  "avg_similarity": 0.6780171513557434,
+  "solution_details": [
+    {
+      "base_id": "6",
+      "solution_name": "DESTINATION MANAGEMENT TOOLS",
+      "num_gt": 4,
+      "num_pred": 5,
+      "num_matches": 2,
+      "num_fn": 2,
+      "num_fp": 3,
+      "precision": 0.4,
+      "recall": 0.5,
+      "f1": 0.4444444444444445,
+      "avg_similarity": 0.6780171513557434,
+      "matches": [
+        {
+          "gt_stt": {
+            "name": "Digital Tourist Office Assistants",
+            "description": "A tablet-based interface that allows tourist office staff or visitors to create personalized itineraries using a drag-and-drop system. It processes visitor profiles and preferences to generate interactive maps and lists of activities. These custom routes can then be saved directly to the visitor's personal device for use during their stay."
+          },
+          "pred_stt": {
+            "name": "Digital Tourist Office Assistant",
+            "description": "Tablet-based application with a drag-and-drop interface for creating customizable digital route planners. It generates itineraries as lists or interactive maps based on visitor profiles and preferences, allowing users to save itineraries to their devices"
+          },
+          "similarity": 0.6618210792541503,
+          "gt_index": 0,
+          "pred_index": 0
+        },
+        {
+          "gt_stt": {
+            "name": "Access, Flow, and Capacity Control Platform",
+            "description": "This platform monitors visitor movement and density in real time. It automates public information updates regarding parking availability or occupancy levels in restricted areas. It also manages the booking process and triggers automatic alerts or notifications if visitor thresholds are exceeded."
+          },
+          "pred_stt": {
+            "name": "Access, Flow, and Capacity Control Platform",
+            "description": "Real-time visitor monitoring platform automating front-end information about parking status, capacity-limited spaces, and booking processes. Sends alerts/notifications when predefined thresholds are exceeded in specific areas"
+          },
+          "similarity": 0.6942132234573364,
+          "gt_index": 2,
+          "pred_index": 2
+        }
+      ],
+      "false_negatives": [
+        {
+          "name": "Digital Group Radio Guides",
+          "description": "Integrated directly into the destination\u2019s mobile app, this technology turns smartphones into transmitter-receiver units for group tours. In addition to standard voice transmission, it allows the guide to share their screen with participants, providing a multimedia layer to guided visits."
+        },
+        {
+          "name": "Destination Apps / PWA (Progressive Web Apps)",
+          "description": "GVAM produces customized applications that serve as the primary interface for the \"digital transition.\" These apps host various tools including digital marketing, AI features, and data collection capabilities, aiming to make the destination more accessible and competitive while promoting local consumption."
+        }
+      ],
+      "false_positives": [
+        {
+          "name": "Digital Group Radio Guide System",
+          "description": "Mobile application enabling group audio guides with transmitter-receiver functionality. Supports voice messaging and screen sharing among group participants"
+        },
+        {
+          "name": "Destination Application Development Framework",
+          "description": "Customizable platform for creating Progressive Web Apps (PWAs) and mobile applications, supporting digitalization of heritage resources and enabling scalable tourism solutions"
+        },
+        {
+          "name": "AI-Powered Destination Analytics and Customization Tools",
+          "description": "Artificial intelligence tools for standardizing digital transitions, providing data analytics, customization, and digital marketing capabilities for destinations"
+        }
+      ]
+    }
+  ],
+  "similarity_method": "BERTScore",
+  "similarity_threshold": 0.6,
+  "name_weight": 0.4,
+  "description_weight": 0.6,
+  "format_compliance": {
+    "total": 1,
+    "compliant": 1,
+    "non_compliant": 0,
+    "errors": []
+  }
+}

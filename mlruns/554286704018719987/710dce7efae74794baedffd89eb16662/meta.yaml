@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/554286704018719987/710dce7efae74794baedffd89eb16662/artifacts
+end_time: 1767629049640
+entry_point_name: ''
+experiment_id: '554286704018719987'
+lifecycle_stage: active
+run_id: 710dce7efae74794baedffd89eb16662
+run_name: mistralai/ministral-8b-2512_20260105_160334
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767629015389
+status: 3
+tags: []
+user_id: Diogo Cosme

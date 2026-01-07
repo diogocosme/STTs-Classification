@@ -1,0 +1,18 @@
+execution_duration_ms: 872
+request_preview: '{"solution_name": "TECHNICAL ASSISTANCE FOR DEVELOPING A TOURIST
+  DESTINATION SUSTAINABILITY PLAN", "solution_description": "The strategic purpose
+  of the call for proposals is to enable and promote the recovery, modernisation,
+  reactivation and revitalisation of the tourist destination, with a view to creating
+  a more responsible and sustainable model that facilitates development and focusing
+  efforts on achieving a smart, sustainable and safe tourist destination.\r\n\r\nInteligencia
+  Turística provides technical assistance for the participation in Tourist Destination
+  Sustainability Plans being called by the Ministry of Industry, Trade and Tourism
+  throughout the bidding process.", "output_format": "json_array"}'
+request_time: '2025-12-24T10:52:48.075Z'
+response_preview: '["STI", "tr-9d5b6b35237265dbc222ea9c7b63fcb9"]'
+state: OK
+trace_id: tr-9d5b6b35237265dbc222ea9c7b63fcb9
+trace_location:
+  mlflow_experiment:
+    experiment_id: '685732925134824836'
+  type: MLFLOW_EXPERIMENT

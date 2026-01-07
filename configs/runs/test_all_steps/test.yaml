@@ -1,0 +1,26 @@
+description: "Run example different models in each step"
+
+steps:
+  # step_1:
+  #   model: "configs/models/mistral_ministral_3_3b.yaml"
+  #   prompt_path: "src/prompts/step_1_prompt.md"
+  #   prompt_version: "1.0.0" # e.g., "1.0.0
+  #   output_format: "json_array" # e.g., "json_array", "toon", "vsc"
+
+  step_2:
+    model: "configs/models/mistral_ministral_3_8b.yaml" 
+    prompt_path: "src/prompts/step_2_prompt.md"
+    prompt_version: "1.0.0" # e.g., "1.2.0"
+    output_format: "json_array" # e.g., "json_array", "toon", "vsc"
+  
+  # step_3:
+  #   model: "configs/models/mistral_ministral_3_8b.yaml" 
+  #   prompt_path: "src/prompts/classification_template.md"
+  #   prompt_version: "1.0.0" # e.g., "1.0.0"
+  #   system_prompt_path: "src/prompts/system_prompt.md" # e.g., "src/prompts/system_prompt.md. Contains the context of the taxonomy.
+  #   system_prompt_version: "1.0.0" # e.g., "1.0.0"
+  #   output_format: "json_array" # e.g., "json_array", "toon", "vsc"
+
+tags:
+  author: "Diogo Cosme" # e.g., "Diogo Cosme"
+  # More tags as needed can be added here.

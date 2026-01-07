@@ -1,0 +1,290 @@
+{
+  "hamming_loss": 0.16111111111111112,
+  "exact_match_accuracy": 0.2777777777777778,
+  "classification_report": {
+    "consultant service": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "consumption": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "deployment": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "design": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "fully digital experience": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "maintenance/evolution": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "operation": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1-score": 0.5,
+      "support": 6.0
+    },
+    "partial digital experience": {
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1-score": 0.4,
+      "support": 5.0
+    },
+    "post consumption": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "pre consumption": {
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "f1-score": 0.5,
+      "support": 1.0
+    },
+    "micro avg": {
+      "precision": 0.3076923076923077,
+      "recall": 0.42105263157894735,
+      "f1-score": 0.35555555555555557,
+      "support": 19.0
+    },
+    "macro avg": {
+      "precision": 0.22333333333333333,
+      "recall": 0.29,
+      "f1-score": 0.24,
+      "support": 19.0
+    },
+    "weighted avg": {
+      "precision": 0.38596491228070173,
+      "recall": 0.42105263157894735,
+      "f1-score": 0.39473684210526316,
+      "support": 19.0
+    },
+    "samples avg": {
+      "precision": 0.287037037037037,
+      "recall": 0.31481481481481477,
+      "f1-score": 0.29259259259259257,
+      "support": 19.0
+    }
+  },
+  "detailed_predictions": [
+    {
+      "product_name": "TOWN APP",
+      "ground_truth": [],
+      "predicted": [
+        "consultant service"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "MEASURING CO",
+      "ground_truth": [
+        "operation"
+      ],
+      "predicted": [
+        "operation"
+      ],
+      "exact_match": true
+    },
+    {
+      "product_name": "MONITOR OF TOURISM SUSTAINABILITY IN DESTINATIONS",
+      "ground_truth": [
+        "maintenance/evolution",
+        "post consumption"
+      ],
+      "predicted": [],
+      "exact_match": false
+    },
+    {
+      "product_name": "TOURISMATIC",
+      "ground_truth": [
+        "deployment"
+      ],
+      "predicted": [
+        "pre consumption",
+        "consumption",
+        "partial digital experience"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "DEVELOPMENT OF VIRTUAL IMMERSIVE CONTENT",
+      "ground_truth": [
+        "fully digital experience"
+      ],
+      "predicted": [
+        "fully digital experience"
+      ],
+      "exact_match": true
+    },
+    {
+      "product_name": "TECHNICAL ASSISTANCE FOR DEVELOPING A TOURIST DESTINATION SUSTAINABILITY PLAN",
+      "ground_truth": [],
+      "predicted": [
+        "consultant service"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "APP&TOWN INDOORNAV",
+      "ground_truth": [
+        "partial digital experience"
+      ],
+      "predicted": [
+        "operation"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "TOURISM CONSULTANCY",
+      "ground_truth": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "product_name": "DESIGN OF THE TOURIST DESTINATION DATA STRATEGY",
+      "ground_truth": [],
+      "predicted": [
+        "maintenance/evolution",
+        "consultant service"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "CYBERSAFE DESTINATION",
+      "ground_truth": [],
+      "predicted": [
+        "operation",
+        "maintenance/evolution"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "ECOCOMPOSTAJE",
+      "ground_truth": [
+        "deployment",
+        "operation",
+        "maintenance/evolution"
+      ],
+      "predicted": [
+        "partial digital experience"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "CONTROL OF CAPACITY IN TOURIST SPACES THROUGH ARTIFICIAL VISION",
+      "ground_truth": [
+        "operation"
+      ],
+      "predicted": [
+        "operation"
+      ],
+      "exact_match": true
+    },
+    {
+      "product_name": "SMART TOURISM DESTINATION MANAGEMENT SYSTEMS AND SMART DESTINATION MASTER PLAN",
+      "ground_truth": [],
+      "predicted": [],
+      "exact_match": true
+    },
+    {
+      "product_name": "IMMERSIVE 3D VIDEOS IN 180\u00b0 FOR VR GLASSES",
+      "ground_truth": [
+        "pre consumption",
+        "fully digital experience",
+        "partial digital experience"
+      ],
+      "predicted": [
+        "pre consumption",
+        "fully digital experience"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "Digital Tourist Office Assistants",
+      "ground_truth": [
+        "partial digital experience"
+      ],
+      "predicted": [
+        "operation",
+        "partial digital experience"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "Digital Group Radio Guides",
+      "ground_truth": [
+        "operation",
+        "partial digital experience"
+      ],
+      "predicted": [
+        "deployment",
+        "operation",
+        "partial digital experience"
+      ],
+      "exact_match": false
+    },
+    {
+      "product_name": "Access, Flow, and Capacity Control Platform",
+      "ground_truth": [
+        "operation",
+        "partial digital experience"
+      ],
+      "predicted": [],
+      "exact_match": false
+    },
+    {
+      "product_name": "Destination Apps / PWA (Progressive Web Apps)",
+      "ground_truth": [
+        "operation"
+      ],
+      "predicted": [
+        "maintenance/evolution",
+        "consumption",
+        "pre consumption",
+        "post consumption",
+        "partial digital experience"
+      ],
+      "exact_match": false
+    }
+  ],
+  "categories": [
+    "consultant service",
+    "consumption",
+    "deployment",
+    "design",
+    "fully digital experience",
+    "maintenance/evolution",
+    "operation",
+    "partial digital experience",
+    "post consumption",
+    "pre consumption"
+  ],
+  "num_products": 18,
+  "format_compliance": {
+    "total": 18,
+    "compliant": 18,
+    "non_compliant": 0,
+    "errors": []
+  }
+}

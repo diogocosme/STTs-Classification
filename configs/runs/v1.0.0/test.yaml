@@ -1,0 +1,26 @@
+description: "Run example with identifier prompt version 1.2.0, classifier prompt version 1.0.0, and system prompt version 1.0.0" # e.g., "Baseline run using LLaMA 3 8B model"
+
+steps:
+  step_1:
+    model: "configs/models/test_step_1.yaml" # e.g., "configs/models/baseline.yaml"
+    prompt_path: "src/prompts/step_1_prompt.md" # e.g., "src/prompts/step_1_template.md"
+    prompt_version: "1.0.0" # e.g., "1.0.0
+    output_format: "json_array" # e.g., "json_array", "toon", "vsc"
+
+  step_2:
+    model: "configs/models/test_step_2.yaml" # e.g., "configs/models/baseline.yaml"
+    prompt_path: "src/prompts/step_2_prompt.md" # e.g., "src/prompts/identifier_prompt.md"
+    prompt_version: "1.0.0" # e.g., "1.2.0"
+    output_format: "json_array" # e.g., "json_array", "toon", "vsc"
+  
+  step_3:
+    model: "configs/models/test_step_3.yaml" # e.g., "configs/models/baseline.yaml"
+    prompt_path: "src/prompts/classification_template.md" # e.g., "src/prompts/classification_template.md"
+    prompt_version: "1.0.0" # e.g., "1.0.0"
+    system_prompt_path: "src/prompts/system_prompt.md" # e.g., "src/prompts/system_prompt.md. Contains the context of the taxonomy.
+    system_prompt_version: "1.0.0" # e.g., "1.0.0"
+    output_format: "json_array" # e.g., "json_array", "toon", "vsc"
+
+tags:
+  author: "Diogo Cosme" # e.g., "Diogo Cosme"
+  # More tags as needed can be added here.

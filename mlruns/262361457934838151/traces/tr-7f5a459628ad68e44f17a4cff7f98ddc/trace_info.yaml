@@ -1,0 +1,22 @@
+execution_duration_ms: 9754
+request_preview: '{"solution_name": "TOWN APP", "solution_description": "Application
+  so that citizens can communicate with the council, learn about all the services
+  and procedures, submit requests and access all municipal information.\r\n\r\nResidents
+  can find out the news or events; have the entire catalogue of services offered by
+  the council with one click; or subscribe to notifications. You will be able to answer
+  questions such as, What is the nearest open pharmacy? or Where can I find a bin
+  for used oil?\r\n\r\nThis solution establishes a two-way communication channel between
+  residents and the council. Citizens can communicate digitally and remotely and avoid
+  unnecessary trips and calls. They receive guided assistance for requests and procedures
+  that must be carried out. It is a very simple process that residents can carry out
+  in a few simple clicks. Also, they can access all the requests they have made and
+  find their status, and receive push notifications.\r\n\r\nThis assistant is implemented
+  wi...'
+request_time: '2025-12-23T14:18:38.217Z'
+response_preview: '[{"categories": ["Consultant Service"]}, "tr-7f5a459628ad68e44f17a4cff7f98ddc"]'
+state: OK
+trace_id: tr-7f5a459628ad68e44f17a4cff7f98ddc
+trace_location:
+  mlflow_experiment:
+    experiment_id: '262361457934838151'
+  type: MLFLOW_EXPERIMENT

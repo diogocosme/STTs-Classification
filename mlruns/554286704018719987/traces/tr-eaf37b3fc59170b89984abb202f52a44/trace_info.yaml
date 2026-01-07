@@ -1,0 +1,28 @@
+execution_duration_ms: 2472
+request_preview: '{"solution_name": "DESTINATION MANAGEMENT TOOLS", "solution_description":
+  "GVAM is an expert partner in the implementation of bespoke technological solutions
+  for tourist destinations and a leading company in the production of destination
+  applications, with more than 100 apps/PWA produced, thousands of heritage resources
+  digitalised and more than two million unique users a year.\r\n\r\nGVAM solutions
+  provide destinations with reliable tools for addressing the reinvention of the tourist
+  model and the challenges that this presents, making the most of the opportunities
+  available:\r\n\r\n* Prioritise the protection of cultural heritage and natural resources.\r\n*
+  Make energy efficiency and green transportation more widespread.\r\n* Standardise
+  the digital transition by providing data, customisation, digital marketing and AI
+  tools.\r\n* Make the destination more competitive, digital and accessible, and boost
+  short consumption cycles.\r\n\r\nThe destination management tools developed by GV...'
+request_time: '2025-12-23T10:50:54.619Z'
+response_preview: '[[{"name": "Digital Tourist Office Assistant", "description": "Digital
+  route planners on tablet-like devices providing destination activities, allowing
+  visitors to save itineraries to their own devices"}, {"name": "Group Radio Guide",
+  "description": "Digitalised group radio guides allowing visitors to share the screen
+  with other participants and send voice messages"}, {"name": "Access, Flow and Capacity
+  Control Platform", "description": "Real-time monitoring of visitors at the destination,
+  automating front-end information on car park or space status, and sending notices
+  and alerts when capacity thresholds are exceeded"}], "tr-eaf37b3fc59170b89984abb202f52a44"]'
+state: OK
+trace_id: tr-eaf37b3fc59170b89984abb202f52a44
+trace_location:
+  mlflow_experiment:
+    experiment_id: '554286704018719987'
+  type: MLFLOW_EXPERIMENT

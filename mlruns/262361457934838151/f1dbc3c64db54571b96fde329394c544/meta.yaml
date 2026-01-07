@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/262361457934838151/f1dbc3c64db54571b96fde329394c544/artifacts
+deleted_time: 1767629565542
+end_time: null
+entry_point_name: ''
+experiment_id: '262361457934838151'
+lifecycle_stage: deleted
+run_id: f1dbc3c64db54571b96fde329394c544
+run_name: adventurous-rook-900
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767629541139
+status: 1
+tags: []
+user_id: Diogo Cosme

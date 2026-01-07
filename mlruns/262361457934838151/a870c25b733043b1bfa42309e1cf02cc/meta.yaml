@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/262361457934838151/a870c25b733043b1bfa42309e1cf02cc/artifacts
+deleted_time: 1766485357957
+end_time: 1766485228141
+entry_point_name: ''
+experiment_id: '262361457934838151'
+lifecycle_stage: deleted
+run_id: a870c25b733043b1bfa42309e1cf02cc
+run_name: llama3.18b_20251223_102027
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1766485227851
+status: 3
+tags: []
+user_id: Diogo Cosme

@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/685732925134824836/a3bb71d7068c4936bde1852e5e444765/artifacts
+deleted_time: 1766573826794
+end_time: null
+entry_point_name: ''
+experiment_id: '685732925134824836'
+lifecycle_stage: deleted
+run_id: a3bb71d7068c4936bde1852e5e444765
+run_name: bright-deer-86
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1766573768185
+status: 1
+tags: []
+user_id: Diogo Cosme

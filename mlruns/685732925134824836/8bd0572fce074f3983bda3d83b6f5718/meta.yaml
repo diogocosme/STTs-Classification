@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/685732925134824836/8bd0572fce074f3983bda3d83b6f5718/artifacts
+deleted_time: 1766574405788
+end_time: null
+entry_point_name: ''
+experiment_id: '685732925134824836'
+lifecycle_stage: deleted
+run_id: 8bd0572fce074f3983bda3d83b6f5718
+run_name: selective-worm-758
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1766574378199
+status: 1
+tags: []
+user_id: Diogo Cosme
