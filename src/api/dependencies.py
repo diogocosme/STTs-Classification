@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 import os
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, Tuple
 import yaml
 
 # Add project root to path
@@ -9,7 +9,7 @@ import sys
 project_root = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(project_root / "src"))
 
-from utils.model import OpenRouterModel
+from utils.model import Model, OpenRouterModel
 from utils import MLflowTracker
 from utils.check_fields import (
     check_mlflow_tracking_uri, 
@@ -66,6 +66,7 @@ class MLflowPromptLoader:
         self.settings = settings
         self._mlflow_trackers: Dict[str, MLflowTracker] = {}
         self._loaded_prompts: Dict[str, Dict[str, Any]] = {}
+        self._loaded_models: Dict[str, Model] = {}
         
     def get_tracker(self, step_num: str) -> MLflowTracker:
         """Get or create MLflow tracker for a step"""
@@ -77,6 +78,21 @@ class MLflowPromptLoader:
                 tracking_uri=self.settings.tracking_uri
             )
         return self._mlflow_trackers[step_num]
+    
+    def get_model(self, step_num: str) -> Tuple[str, Model]:
+        """Get an initialized model instance"""
+        model_config = self.settings.get_model_step_config(step_num)
+        if step_num not in self._loaded_models:
+            provider = model_config.get('provider', 'openrouter').lower()
+        
+            if provider != 'openrouter':
+                raise ValueError(f"Unsupported model provider: {provider}")
+            
+            self._loaded_models[step_num] = OpenRouterModel(
+                model_name=model_config['name'],
+                temperature=float(model_config.get('parameters', {}).get('temperature', 0.0))
+            )
+        return model_config['name'], self._loaded_models[step_num] 
 
     def load_prompts_for_step(self, step_num: str) -> Dict[str, Any]:
         """
@@ -124,15 +140,3 @@ def get_prompt_loader() -> MLflowPromptLoader:
     if _prompt_loader is None:
         _prompt_loader = MLflowPromptLoader(get_settings())
     return _prompt_loader
-
-def get_model(model_config: Optional[Dict[str, Any]] = None) -> OpenRouterModel:
-    """Get an initialized model instance"""
-    provider = model_config.get('provider', 'openrouter').lower()
-    
-    if provider != 'openrouter':
-        raise ValueError(f"Unsupported model provider: {provider}")
-    
-    return OpenRouterModel(
-        model_name=model_config['name'],
-        temperature=float(model_config.get('parameters', {}).get('temperature', 0.0))
-    )

@@ -10,7 +10,6 @@ from ..schemas import (
 )
 from ..dependencies import (
     get_settings, 
-    get_model, 
     get_prompt_loader,
     Settings,
     MLflowPromptLoader
@@ -29,7 +28,6 @@ router = APIRouter(prefix="/classify", tags=["classification"])
 @router.post("/step_1", response_model=Step1Response)
 async def classify_step_1(
     request: ClassificationRequest,
-    settings: Settings = Depends(get_settings),
     prompt_loader: MLflowPromptLoader = Depends(get_prompt_loader)
 ):
     """
@@ -41,8 +39,7 @@ async def classify_step_1(
         # Load prompts from MLflow registry
         prompt_config = prompt_loader.load_prompts_for_step('step_1')
         
-        model_config = settings.get_model_step_config('step_1')
-        model = get_model(model_config)
+        model_name, model = prompt_loader.get_model('step_1')
         
         # print("Preparing STT CLassification")
         classifier = STTClassification(
@@ -66,7 +63,7 @@ async def classify_step_1(
             predicted_label=output,
             raw_response=str(output),
             trace_id=trace_id,
-            model_used=model_config['name']
+            model_used=model_name
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -75,7 +72,6 @@ async def classify_step_1(
 @router.post("/step_2", response_model=Step2Response)
 async def classify_step_2(
     request: ClassificationRequest,
-    settings: Settings = Depends(get_settings),
     prompt_loader: MLflowPromptLoader = Depends(get_prompt_loader)
 ):
     """
@@ -86,8 +82,7 @@ async def classify_step_2(
         # Load prompts from MLflow registry
         prompt_config = prompt_loader.load_prompts_for_step('step_2')
         
-        model_config = settings.get_model_step_config('step_2')
-        model = get_model(model_config)
+        model_name, model = prompt_loader.get_model('step_2')
         
         classifier = STTClassification(
             model=model,
@@ -109,7 +104,7 @@ async def classify_step_2(
             possible_stts=output,
             raw_response=str(output),
             trace_id=trace_id,
-            model_used=model_config['name']
+            model_used=model_name
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -129,8 +124,7 @@ async def classify_step_3(
         # Load prompts from MLflow registry
         prompt_config = prompt_loader.load_prompts_for_step('step_3')
         
-        model_config = settings.get_model_step_config('step_3')
-        model = get_model(model_config)
+        model_name, model = prompt_loader.get_model('step_3')
         
         classifier = STTClassification(
             model=model,
@@ -153,7 +147,7 @@ async def classify_step_3(
             predicted_classes=output,
             raw_response=str(output),
             trace_id=trace_id,
-            model_used=model_config['name']
+            model_used=model_name
         )
         
     except Exception as e:
@@ -174,7 +168,6 @@ async def classify_full_pipeline(
     step3 = await classify_step_3(request, settings, prompt_loader)
     
     return ClassificationResponse(
-        solution_name=request.solution_name,
         step_1=step1,
         step_2=step2,
         step_3=step3
