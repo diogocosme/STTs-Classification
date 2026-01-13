@@ -4,10 +4,10 @@ steps:
   step_1: 
     experiment: "STT_Classification_Step1_Deployment"
     prompt_path: "src/prompts/step_1_prompt.md" 
-    prompt_version: "1.0.0" 
+    prompt_version: "3.0.0" 
     output_format: "json_array"
     model_config:
-      name: "meta-llama/llama-3.2-3b-instruct"
+      name: "meta-llama/llama-3.1-8b-instruct"
       provider: "openrouter" 
       parameters:
         temperature: 0.000001 
