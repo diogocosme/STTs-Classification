@@ -2,5 +2,5 @@ name: "meta-llama/llama-3.1-8b-instruct" # e.g., "meta-llama/Meta-Llama-3.1-8B-I
 provider: "openrouter" # e.g., "huggingface", "openrouter". This is important to know which Model sub class to instantiate.
 parameters:
   temperature: 0.000001 # This shouldn't be updated. Higher temperature means more randomness.
-  model_size: "small"
+  model_size: "tiny"
   # For open-source models, more parameters can be added here.

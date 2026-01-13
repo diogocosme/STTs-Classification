@@ -1,10 +1,10 @@
-description: "Run example with step 1 only, prompt version 2.0.0" # e.g., "Baseline run using LLaMA 3 8B model"
+description: "Run example with step 1 only, prompt version 3.0.0" # e.g., "Baseline run using LLaMA 3 8B model"
 
 steps:
   step_1:
-    model: "configs/models/test_step_1.yaml" # e.g., "configs/models/baseline.yaml"
+    model: "configs/models/meta-llama_llama-3.1-8b-instruct.yaml" 
     prompt_path: "src/prompts/step_1_prompt.md" # e.g., "src/prompts/step_1_template.md"
-    prompt_version: "2.0.0" # e.g., "1.0.0
+    prompt_version: "3.0.0" # e.g., "1.0.0
     output_format: "json_array" # e.g., "json_array", "toon", "vsc"
 
 tags:
