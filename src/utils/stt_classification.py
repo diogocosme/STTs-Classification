@@ -151,18 +151,17 @@ class STTClassification:
     
     @mlflow.trace
     def _extract_output_step_1(self, answer: str, solution_name: str) -> str:
-        if "```json" not in answer:
+        try:    
+            s1_class = json.loads(answer.replace("```json", "").replace("```", "").strip())
+            print(s1_class)
+            
+            if not (s1_class and isinstance(s1_class, list) and s1_class[0] in ['STI', 'STT', 'STTs', 'Unknown', 'Consulting Service']):
+                logger.error(f"Invalid classification from step 1 for {solution_name}: {answer}")
+                s1_class = ['error']
+            return s1_class[0]
+        except Exception as e:    
             logger.error(f"Invalid classification format from step 1 for {solution_name}: {answer}")
             return f'error: Invalid classification format from step 1 for {solution_name}: {answer}'
-            
-        s1_class = json.loads(answer.replace("```json", "").replace("```", "").strip())
-        print(s1_class)
-            
-        if not (s1_class and isinstance(s1_class, list) and s1_class[0] in ['STI', 'STT', 'STTs', 'Unknown']):
-            logger.error(f"Invalid classification from step 1 for {solution_name}: {answer}")
-            s1_class = ['error']
-        
-        return s1_class[0]
     
     def _check_output_format(self, format_str: str) -> OutputFormat:
         format_str = format_str.lower()
