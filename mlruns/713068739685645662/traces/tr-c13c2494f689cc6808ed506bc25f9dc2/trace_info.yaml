@@ -1,0 +1,22 @@
+execution_duration_ms: 1470
+request_preview: '{"solution_name": "BALANCING TOURIST CAPACITY  VIA BLOCKCHAIN",
+  "solution_description": "<div>AIR Institute, winner of the Tourism Sector Challenge
+  set  by Alastria/TDDS during the T2020 Transfiere Forum in  collaboration with the
+  Consell of Formentera, has come  up with a solution for managing tourist capacity.
+  The aim  of AIR Institute''s proposal is to balance tourist flows and  to promote
+  the sustainable use of natural resources. The  solution is based on a <b>decentralised
+  system that encourages  residents and tourists to visit the least-visited areas</b>
+  by using  blockchain and smart contracts.</div><div>The system works by employing
+  oracles (a service by which  a blockchain or smart contract feeds on external data
+  outside  the blockchain on which it runs) to obtain information from the  Consell
+  de Formentera''s Tourism Intelligence System (TIS),  where the pilot project is
+  being carried out, and rolled out over  the Alastria Network. The system is able
+  to detect users who  hav...'
+request_time: '2026-01-13T18:53:34.396Z'
+response_preview: '["STT", "tr-c13c2494f689cc6808ed506bc25f9dc2"]'
+state: OK
+trace_id: tr-c13c2494f689cc6808ed506bc25f9dc2
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

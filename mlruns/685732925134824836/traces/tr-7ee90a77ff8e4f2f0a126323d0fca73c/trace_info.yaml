@@ -1,0 +1,23 @@
+execution_duration_ms: 872
+request_preview: '{"solution_name": "ECOCOMPOSTAJE", "solution_description": "**Technology
+  solution that provides public administrations real-time information about citizen
+  participation in home and community composting programmes.**\r\n\r\nWeb application
+  and app to organise and manage the composting system for homes, communities or large
+  producers of organic waste.\r\n\r\n**Features:**\r\n\r\n* Georeferenced information
+  on the compost bins installed (location, owner, type, amount of composted waste,
+  etc).\r\n* Real-time monitoring of participation in home and community composting
+  programmes.\r\n* Preparation of reports and dashboards with service information.\r\n*
+  Promotion of initiatives and awareness campaigns.\r\n* Establishment of a two-way
+  communication channel between citizens and service managers to manage doubts and
+  incidents, with the possibility of including images that facilitate the communication.\r\n*
+  Simple and intuitive management for citizens, through an app.", "output_format":
+  "jso...'
+request_time: '2026-01-13T18:21:50.586Z'
+response_preview: '["error: Invalid classification format from step 1 for ECOCOMPOSTAJE:
+  [\"STT\"]", "tr-7ee90a77ff8e4f2f0a126323d0fca73c"]'
+state: OK
+trace_id: tr-7ee90a77ff8e4f2f0a126323d0fca73c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '685732925134824836'
+  type: MLFLOW_EXPERIMENT

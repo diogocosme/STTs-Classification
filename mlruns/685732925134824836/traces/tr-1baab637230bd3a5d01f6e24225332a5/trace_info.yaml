@@ -1,0 +1,17 @@
+execution_duration_ms: 564
+request_preview: '{"solution_name": "CYBERSAFE DESTINATION", "solution_description":
+  "The audit analyses security requirements and privacy needs, and their level of
+  compliance. It also evaluates the readiness level of the smart infrastructure and
+  identifies its critical points in order to adapt to the strategy.\r\n\r\nThe audit
+  involves a test of the technologies'' security (communications, administration,
+  sensor maintenance, potential danger of physical handling) and assesses suppliers''
+  management of devices to ensure they are free from vulnerabilities from the manufacturing
+  stage to the installation stage.", "output_format": "json_array"}'
+request_time: '2026-01-13T18:37:30.865Z'
+response_preview: '["STI", "tr-1baab637230bd3a5d01f6e24225332a5"]'
+state: OK
+trace_id: tr-1baab637230bd3a5d01f6e24225332a5
+trace_location:
+  mlflow_experiment:
+    experiment_id: '685732925134824836'
+  type: MLFLOW_EXPERIMENT

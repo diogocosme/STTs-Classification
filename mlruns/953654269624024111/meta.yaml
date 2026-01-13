@@ -1,0 +1,6 @@
+artifact_location: mlflow-artifacts:/953654269624024111
+creation_time: 1767803634740
+experiment_id: '953654269624024111'
+last_update_time: 1767803634740
+lifecycle_stage: active
+name: STT_Classification_Step3_Deployment
