@@ -90,7 +90,8 @@ def get_solution_by_id(solution_id: str) -> Optional[Dict[str, Any]]:
 def update_solution_classification(
     solution_id: str,
     classification_data: Dict[str, Any],
-    classified_by: str = "manual"
+    revised_by: str,
+    classified_by: str = "manual",
 ) -> bool:
     """
     Updates the classification for a solution.
@@ -109,6 +110,13 @@ def update_solution_classification(
     
     try:
         object_id = ObjectId(solution_id)
+        
+        if classified_by == "manual":
+            manual_revision = {
+                "revised_by": revised_by,
+                "timestamp": datetime.utcnow()
+                
+            }
         
         update_data = {
             "$set": {
