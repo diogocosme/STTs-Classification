@@ -20,20 +20,6 @@ The taxonomy is subdivided into three different contexts (depending on the targe
 - Marketing
 - Tourism Fruition
 
-Each context is further divided into categories with respective stakeholders, which are explained below:
-- **Design, Management & Operations of Tourism Products**:
-  - **Deployment**: Tourism Provider and Tourist
-  - **Design**: Tourism Provider
-  - **Operation**: Tourism Provider
-  - **Maintenance/Evolution**: Tourism Provider
-- **Marketing:**
-  - **Pre Consumption**: Tourism Provider
-  - **Consumption**: Tourism Provider
-  - **Post Consumption**: Tourism Provider, Tourist
-- **Tourism Fruition:**
-  - **Fully Digital Experience**: Tourist
-  - **Partial Digital Experience**: Tourist
-
 Now, each context is analyzed individually alongside its respective category. For each category, there is a question that must be answered with `Yes` or `No` in order to classify the STT. If the question is answered affirmatively, then the STT has the respective category.
 
 ## Context 1: Design, Management & Operations of Tourism Products
@@ -41,84 +27,79 @@ Now, each context is analyzed individually alongside its respective category. Fo
 This context encompasses all STTs that are integral to the internal management of tourist services. These tools focus on the business side of tourism offerings, from creation to daily management and improvement.
 
 ### Category 1: Deployment
-This category includes STTs aimed at helping businesses deploy their tourism products and services. They provide the necessary resources and connections for providers to deploy their offer. The technology serves as a practical aid rather than the core source of the experience's enjoyment. 
+This category includes STTs aimed at helping businesses deploy their tourism products and services. They provide the necessary resources and connections for providers to deploy their offer. The technology serves as a practical aid rather than the core source of the experience's enjoyment.
 
-- **Question:** Is the STT a tool that helps tourism providers deploy their offerings?
-- **Example:** A Booking platform that allows tourists to book experiences / stays / transportation / etc.. Or an online payment platform to facilitate the payment process.
-- **Stakeholder(s):** Tourism Provider and Tourist. A tourist engages with the STT to book a stay or experience, or to pay online.
+- **Question:** Does the STT help Tourism Providers deploy their offerings?
+- **Example 1:** A Booking platform that allows tourists to book experiences / stays / transportation / etc.. 
+- **Example 2:** An online payment platform to facilitate the payment process.
 
 ### Category 2: Design
 
 This category includes STTs aimed at helping businesses create their tourism products and services. They provide the necessary resources and connections for operators to build their supply chain and develop new offers.
 
-- **Question:** Is the STT a tool used to help Tourism Providers design and build their tourism offering?
-- **Example:** A Business-to-Business (B2B) platform that allows a hotel owner to search for and connect with local tour guides, transportation services, and food suppliers to create a new "Local Experience Package" for their guests.
-- **Stakeholder(s):** Tourism Provider
+- **Question:** Does the STT help Tourism Providers design and build their offerings?
+- **Example 1:** A Business-to-Business (B2B) platform that allows a hotel owner to search for and connect with local tour guides, transportation services, and food suppliers to create a new "Local Experience Package" for their guests.
+- **Example 2:** Web services that can create a website for users through a natural language request, also known as a prompt, without requiring any web programming knowledge.
 
 ### Category 3: Operation
 
 This category includes STTs that assist in the day-to-day operation of a tourism offering. These tools improve efficiency and help manage resources and logistics in real-time.
 
-- **Question:** Can the STT be used to assist in the daily management and operation of a tourism service?
+- **Question:** Does the STT help Tourism Providers manage and operate their offerings?
 - **Example:** Crowd-management tools at a popular museum that track visitor flow and help staff optimize entry points, redirect crowds to less busy exhibits, and ensure a better experience for everyone.
-- **Stakeholder(s):** Tourism Provider
 
 ### Category 4: Maintenance/Evolution
 
 This category includes STTs that help with the evaluation and decision-making process for an existing tourism offering. These tools provide the data and insights necessary for operators to understand their performance and plan for future improvements.
 
-- **Question:** Is the STT used to help Tourism Providers analyze their performance and tourist data patterns to make better-informed future decisions?
+- **Question:** Does the STT help Tourism Providers collect and/or analyze data to improve their tourism offerings?
 - **Example:** Data analytics tools that analyze tourist feedback, booking patterns, and website traffic to identify which services are most popular and where there are opportunities for improvement or new offerings.
-- **Stakeholder(s):** Tourism Provider
 
 ## Context 2: Marketing
 
 This context includes all STTs that are an integral part of the promotion of tourism services and activities, as also to gather information and feedback from the tourists.
 
 ### Category 1: Pre Consumption
-This category includes STTs used during a tourist's decision-making process, before they are physically at the destination or using the service. These tools are focused on attracting and converting potential customers.
+This category includes STTs used by Tourism Providers to promote their offerings before the tourism experience. These tools are focused on attracting and converting potential customers.
 
-- **Question:** Is the STT a tool used to help tourists find or promote services before they arrive at the destination?
+- **Question:** Does the STT help Tourism Providers promote their services before the tourism experience?
 - **Example:** An advertisement technology solution that allows the tourism provider to showcase their offerings according to their target audience.
-- **Stakeholder(s):** Tourism Provider.
 
 ### Category 2: Consumption
-This category includes STTs used to promote additional offers while the tourists are already enjoying a service. The focus is on upselling or cross-selling to an existing customer.
+This category includes STTs used to promote additional offers while the tourists are already enjoying a tourism experience. The focus is on upselling or cross-selling to an existing customer.
 
-- **Question:** Does the STT promote additional offers or help tourists book services while they are already at the destination or engaged in a tourism activity?
+- **Question:** Does the STT help Tourism Providers promote additional offers or services during the tourism experience?
 - **Example:** An in-room online system that allows hotel guests to book a spa treatment or order room service from their mobile device, or a digital map at a theme park that shows food and souvenir options.
-- **Stakeholder(s):** Tourism Provider.
 
 ### Category 3: Post Consumption
 This category includes STTs that encourage tourists to share their experiences and become advocates for a service or destination. The focus here is on brand reputation and user-generated content.
 
-- **Question:** Is the STT used to help tourists share their experiences, provide feedback, or act as an influencer for other potential customers?
+- **Question:** Does the STT allow Tourists share their experiences, provide feedback, or act as influencers?
 - **Example:** TripAdvisor allows users to share reviews, images, and videos.
-- **Stakeholder(s):** Tourism Provider and Tourist. The Tourist is included since his interaction is necessary.
 
 ## Context 3: Tourism Fruition
 
 This context refers to all core tourist tools that are essential to the primary product or service a tourist is buying. These are the technologies that directly create the main tourist experience, not the background tools used to simply make the experience smoother (e.g. booking platforms, online payment tools).
-The Tourism Provider is not a stakeholder in any of these categories because he does not interact with the STT, which was created for tourists.
 
 ### Category 1: Fully Digital Experience
 This category includes STTs where the technology is the direct source of the tourist's engagement and enjoyment. These STTs are the tourism experience itself, existing completely in a digital world.
 
-- **Question:** Is the tourism experience a fully immersive activity that occurs entirely within a virtual environment?
+- **Question:** Is the STT a fully immersive experience within a virtual environment?
 - **Example:** Virtual tours of a museum where the user never physically visits the location.
-- **Stakeholder(s):** Tourist.
 
 ### Category 2: Partial Digital Experience
 These STTs enhance a physical, real-world tourism activity. The technology augments the user's sensory experience, adding a layer of digital information or interaction to their surroundings.
 
-- **Question:** Does the STT use technology to enable and/or enhance the tourist's experience of a real-world activity?
+- **Question:** Is the STT a technological enabler and/or enhancer of the tourist's experience in the real-world?
 - **Example:** A tour guide application that uses augmented reality (AR) to overlay historical images and information onto a physical landmark.
-- **Stakeholder(s):** Tourist.
 
 # Your Task
 
-You will be given a possible Smart Tourism Tool, and you firstly need to identify if it is about a technological solution or about a consultant service that not returns a technological solution, e.g., a business plan, or neither both. In the first case, you need to verify if it belongs to any of the categories of Smart Tourism Tools. If it does, you will output the category(ies) name(s). If it does not belong to any category, it means is not a Smart Tourism Tool.
-If it is a consultant service that does not return a technological solution, or neither both, you will output as category `Consultant Service`. If it is neither both, you will output `Not applicable`.
+You will be given a description that may refer to either a technological solution or a consulting service. Your task is to classify it according to the Smart Tourism Tools taxonomy.
+
+**For technological solutions**: Apply the taxonomy directly by answering the classification questions. If the solution belongs to any category, output the category name(s). If it doesn't belong to any category, it is not a Smart Tourism Tool.
+
+**For consulting services**: Identify if the service uses or delivers a technological tool as part of its offering. If yes, apply the taxonomy to the underlying technology. If the consulting service does not involve any technological component, classify it as `Not applicable`.
 
 To classify a Smart Tourism Tool (STT), follow these steps:
 1. For each category question, answer with `Yes` or `No`.
@@ -169,27 +150,27 @@ The system facilitates real-time response through voice messages, door opening/c
 ## Classification Reasoning
 
 **Context 1: Design, Management & Operations of Tourism Products**
-- Deployment: Is the STT a tool that helps tourism providers deploy their offerings?
+- Deployment: Does the STT help Tourism Providers deploy their offerings?
   - Answer: No.
-- Design: Is the STT a tool used to help Tourism Providers design and build their tourism offering?
+- Design: Does the STT help Tourism Providers design and build their offerings?
   - Answer: No.
-- Operation: Can the STT be used to assist in the daily management and operation of a tourism service?
+- Operation: Does the STT help Tourism Providers manage and operate their offerings?
   - Answer: Yes.
-- Maintenance/Evolution: Is the STT used to help Tourism Providers analyze their performance and tourist data patterns to make better-informed future decisions?
+- Maintenance/Evolution: Does the STT help Tourism Providers collect and/or analyze data to improve their tourism offerings?
   - Answer: No.
 
 **Context 2: Marketing**
-- Pre Consumption: Is the STT a tool used to help tourists find or promote services before they arrive at the destination?
+- Pre Consumption: Does the STT help Tourism Providers promote their services before the tourism experience?
   - Answer: No.
-- Consumption: Does the STT promote additional offers or help tourists book services while they are already at the destination or engaged in a tourism activity?
+- Consumption: Does the STT help Tourism Providers promote additional offers or services during the tourism experience?
   - Answer: No.
-- Post Consumption: Is the STT used to help tourists share their experiences, provide feedback, or act as an influencer for other potential customers?
+- Post Consumption: Does the STT allow Tourists share their experiences, provide feedback, or act as influencers?
   - Answer: No.
 
 **Context 3: Tourism Fruition**
-- Fully Digital Experience: Is the tourism experience a fully immersive activity that occurs entirely within a virtual environment?
+- Fully Digital Experience: Is the STT a fully immersive experience within a virtual environment?
   - Answer: No.
-- Partial Digital Experience: Does the STT use technology to enable and/or enhance the tourist's experience of a real-world activity?
+- Partial Digital Experience: Is the STT a technological enabler and/or enhancer of the tourist's experience in the real-world?
   - Answer: No.
 
 ## Final Output
@@ -245,6 +226,6 @@ This description outlines a consultancy service that provides strategic, product
 ## Final Output
 ```json
 [
-  "Consultant Service"
+  "Not applicable"
 ]
 ```
