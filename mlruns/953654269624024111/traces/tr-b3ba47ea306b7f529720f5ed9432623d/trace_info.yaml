@@ -1,0 +1,15 @@
+execution_duration_ms: 13616
+request_preview: '{"solution_name": "WiFi network infrastructure", "solution_description":
+  "<p>Analysis of your Wi-Fi network to know its weak points and possible improvements
+  to subsequently design, implement and maintain an optimal and secure network infrastructure,
+  allowing the hotelier to offer, through it, numerous digital services to its guests
+  and incorporate new technologies that will enhance the efficiency and automation
+  of hotel processes.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T10:53:53.644Z'
+response_preview: '[{"categories": ["Consultant Service"]}, "tr-b3ba47ea306b7f529720f5ed9432623d"]'
+state: OK
+trace_id: tr-b3ba47ea306b7f529720f5ed9432623d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

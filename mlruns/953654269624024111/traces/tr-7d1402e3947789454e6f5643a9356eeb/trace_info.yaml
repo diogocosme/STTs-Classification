@@ -1,0 +1,14 @@
+execution_duration_ms: 6238
+request_preview: '{"solution_name": "PPC / Social Ads", "solution_description": "<p>These
+  campaigns are highly effective because they allow the audience to be segmented and
+  personalized messages that have a great impact on the target audience.</p>\n<p></p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T10:53:06.635Z'
+response_preview: '[{"categories": ["Pre Consumption, Consumption, Post Consumption,
+  Partial Digital Experience"]}, "tr-7d1402e3947789454e6f5643a9356eeb"]'
+state: OK
+trace_id: tr-7d1402e3947789454e6f5643a9356eeb
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

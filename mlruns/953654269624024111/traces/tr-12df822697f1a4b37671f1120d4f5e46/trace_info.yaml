@@ -1,0 +1,23 @@
+execution_duration_ms: 28127
+request_preview: '{"solution_name": "TOURISM INTELLIGENCE PLATFORM", "solution_description":
+  "<p>Tool that collects, filters, analyses and represents all the tourist information
+  captured from online tourist media and portals (Big Data), market research in the
+  Tourism area, information from sensors and totem displays used to determine the
+  tourist flow of a specific tourist destination, among other aspects.</p>\n<p>The
+  methodology used in this platform is Big Data for processing large volumes of data,
+  automated models based on machine learning mathematical algorithms, such as regression
+  algorithms, based on neural networks, cluster analysis, decision tree, on Bayesian
+  networks and on PCA (Principal Component Analysis) – for a structural analysis and
+  various predictions.</p>\n<p>Finally, the design of Dynamic Reports in Microsoft
+  Power BI, to show all the data from both the media specified and the algorithms
+  used.</p>\n<p>All the functionalities are in real time:</p>\n<ul>\n<li>Analysis
+  of the tourist o...'
+request_time: '2026-01-15T10:50:40.076Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Partial
+  Digital Experience"]}, "tr-12df822697f1a4b37671f1120d4f5e46"]'
+state: OK
+trace_id: tr-12df822697f1a4b37671f1120d4f5e46
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

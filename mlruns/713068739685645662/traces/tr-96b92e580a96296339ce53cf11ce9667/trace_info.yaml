@@ -1,0 +1,21 @@
+execution_duration_ms: 285
+request_preview: '{"solution_name": "CREATING AND SHARING CONTENT FOR TOURIST DESTINATIONS",
+  "solution_description": "<div>The <b>creation of web content and implementation
+  of digital  actions</b>, including the following services: writing articles,  section
+  sponsorship, audiovisual content creation, recording  podcasts, producing newsletters
+  and translation services.</div><div>These are shared across various formats on significant
+  digital  channels. They make use of use España Fascinante, and  that organisation’s
+  objective, which is none other than to  bring visibility to Spain''s tangible and
+  intangible heritage,  in a way that is always based on their values, and is always  entertaining.
+  The company’s digital channels are segmented  into thematic, language-based and
+  territorial communities.</div><div>They have 11 years'' experience in creating digital
+  content  about cultural tourism in Spain, and are present on some of  the main Spanish
+  social network communities (Facebook,  Instagram, YouTube), suc...'
+request_time: '2026-01-15T10:26:31.075Z'
+response_preview: '["STT", "tr-96b92e580a96296339ce53cf11ce9667"]'
+state: OK
+trace_id: tr-96b92e580a96296339ce53cf11ce9667
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

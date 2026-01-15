@@ -1,0 +1,16 @@
+execution_duration_ms: 734
+request_preview: '{"solution_name": "SMART OFFICE DTI", "solution_description": "<p>The
+  functions of this solution are to raise funds and subsidies for tourism sustainability
+  plans at the destination, to have an environmental and socioeconomic observatory,
+  to encourage the participation of public and private agents by responding to their
+  needs, to establish and adapt the indicator dashboards according to UNE 178502 standard
+  and integrate different sources, such as a destination data operations center.</p>\n<p></p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T10:26:46.943Z'
+response_preview: '["STI", "tr-49201599490fd1a7764a5f4442594504"]'
+state: OK
+trace_id: tr-49201599490fd1a7764a5f4442594504
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

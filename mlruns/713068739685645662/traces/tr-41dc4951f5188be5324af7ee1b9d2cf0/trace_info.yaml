@@ -1,0 +1,12 @@
+execution_duration_ms: 481
+request_preview: '{"solution_name": "Governance", "solution_description": "<p> Assistance
+  in the management and implementation of intelligent solutions and creation of tourism
+  governance models.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T10:26:53.189Z'
+response_preview: '["Consulting Service", "tr-41dc4951f5188be5324af7ee1b9d2cf0"]'
+state: OK
+trace_id: tr-41dc4951f5188be5324af7ee1b9d2cf0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

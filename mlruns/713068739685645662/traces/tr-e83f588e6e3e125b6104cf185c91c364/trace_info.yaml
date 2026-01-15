@@ -1,0 +1,16 @@
+execution_duration_ms: 523
+request_preview: '{"solution_name": "SEO Positioning", "solution_description": "<p>
+  If they don''t see you, you don''t exist and especially on the internet, where 80%
+  of users don''t go past the first page of results.</p>\n<p> SEO positioning allows
+  companies to place their website in the top positions of search engines such as
+  Google, providing them with maximum quality visibility based on keywords related
+  to their project or business. In this way, quality organic traffic is increased,
+  multiplying conversion opportunities.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T10:26:52.517Z'
+response_preview: '["STT", "tr-e83f588e6e3e125b6104cf185c91c364"]'
+state: OK
+trace_id: tr-e83f588e6e3e125b6104cf185c91c364
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

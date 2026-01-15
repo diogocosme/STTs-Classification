@@ -1,0 +1,22 @@
+execution_duration_ms: 623
+request_preview: '{"solution_name": "SMART TOURISM DESTINATION MANAGEMENT SYSTEMS
+  AND SMART DESTINATION MASTER PLAN", "solution_description": "<p>Technical assistance
+  for the development and implementation of management systems for Smart Destinations
+  according to the UNE 178501 standard. The following activities are carried out:</p>\n<ul>\n<li>Initial
+  diagnostic. Assessment of the destination''s compliance with requirements of the
+  UNE 178501 standard, establishing the bases for the development of the corresponding
+  Smart Destination Master Plan.</li>\n<li>Creation of documentation. Preparation
+  of the documentation required by the UNE 178501 standard. In this phase, the Smart
+  Destination strategy is defined in the 5 axes: Governance, Innovation, Technology,
+  Sustainability and Accessibility.</li>\n<li>Technical assistance in implementing
+  the requirements of the UNE 178501 standard at the destination.</li>\n<li>Internal
+  audit to assess the destination''s degree of adaptation to the requirements of the
+  UNE ...'
+request_time: '2026-01-15T10:26:37Z'
+response_preview: '["STI", "tr-c38929ebd95d203c0ea7a1810bb7a63a"]'
+state: OK
+trace_id: tr-c38929ebd95d203c0ea7a1810bb7a63a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

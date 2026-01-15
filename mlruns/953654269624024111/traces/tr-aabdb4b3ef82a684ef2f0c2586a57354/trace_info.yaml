@@ -1,0 +1,18 @@
+execution_duration_ms: 7043
+request_preview: '{"solution_name": "360º TOURISM PRODUCTS", "solution_description":
+  "<div>A <b>VR video reports channel</b> on YouTube called Amazing  Spain 360. These
+  point-of-view videos travel through different  destinations presenting topics such
+  as how regional dishes  are prepared, how nougat or wine is produced, how olive
+  oil  is extracted, sports activities, etc.</div><div>They generally focus on the
+  most important tourist resources  in each destination through a report with a presenter,
+  but  they are <b>filmed entirely in 360º VR</b> with augmented reality  content
+  and point-of-view perspectives of the people doing  the activities - for example,
+  a chef in a restaurant.</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T10:46:20.672Z'
+response_preview: '[{"categories": [], "error": "No JSON array found"}, "tr-aabdb4b3ef82a684ef2f0c2586a57354"]'
+state: OK
+trace_id: tr-aabdb4b3ef82a684ef2f0c2586a57354
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

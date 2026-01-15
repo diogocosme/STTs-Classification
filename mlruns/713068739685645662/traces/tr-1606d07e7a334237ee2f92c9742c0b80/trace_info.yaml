@@ -1,0 +1,18 @@
+execution_duration_ms: 226
+request_preview: '{"solution_name": "DIGITALISATION OF PROMOTIONAL TOURIST MATERIAL",
+  "solution_description": "<p>AcciónMK takes over digitalising the main information
+  brochures of the tourist destinations used to inform potential tourists. The main
+  action is the design and application of new covers and back covers for informative
+  brochures, etc.</p>\n<p>Their goals are to:</p>\n<ul>\n<li>Redesign each of the
+  elements in order to create a unified, coherent graphic style linked to the destination''s
+  graphic line.</li>\n<li>Digitalise each of the media, faithfully maintaining the
+  design, layout and content of each one to facilitate and optimise their use.</li>\n</ul>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T10:26:37.747Z'
+response_preview: '["STT", "tr-1606d07e7a334237ee2f92c9742c0b80"]'
+state: OK
+trace_id: tr-1606d07e7a334237ee2f92c9742c0b80
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,16 @@
+execution_duration_ms: 1004
+request_preview: '{"solution_name": "CLORIAN", "solution_description": "<div>Clorian
+  is a versatile and flexible technological platform that  allows <b>ticket sales</b>
+  to be effectively managed.</div><div>It consists of a set of modules. Each module
+  is a vertical  solution designed to cover customer needs:</div><div><br>•  Online
+  sales<br>•  Ticket windows<br>•  Distributors<br>•  Customer service and booking
+  centre<br>•  Self-service terminal<br>•  Management<br>•  Reporting<br>•  Access
+  control<br>•  API</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T10:26:31.472Z'
+response_preview: '["STTs", "tr-28a635eb9a875d29cf0a6cd95d55d2de"]'
+state: OK
+trace_id: tr-28a635eb9a875d29cf0a6cd95d55d2de
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,14 @@
+execution_duration_ms: 505
+request_preview: '{"solution_name": "Infotourist Office", "solution_description":
+  "<ul>\n<li>Content and database manager.</li>\n<li>CMS web page.</li>\n<li>Survey
+  system.</li>\n<li>Product and warehouse manager.</li>\n<li>Visitor registration.</li>\n<li>Statistics
+  system.</li>\n<li>Survey system.</li>\n<li>Opinometer.</li>\n<li>TV Channel</li>\n<li>Management
+  of routes and points of interest.</li>\n</ul>", "output_format": "json_array"}'
+request_time: '2026-01-15T10:26:46.306Z'
+response_preview: '["STTs", "tr-3a19c5beeae56424c9a7da1d94d9b7e9"]'
+state: OK
+trace_id: tr-3a19c5beeae56424c9a7da1d94d9b7e9
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

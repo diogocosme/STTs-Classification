@@ -1,0 +1,17 @@
+execution_duration_ms: 3620
+request_preview: '{"solution_name": "Dispongo", "solution_description": "<p> Dispongo
+  is a tourism reservation sales and management software that provides clients with
+  the option to charge their own FIT rates, perform XML integrations with bed banks
+  and channel managers and manage the sale to the end customer + B2B.</ p>\n<p> In
+  addition, this technological solution offers companies full control over the booking
+  engine and allows them to issue vouchers and invoices automatically</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T10:52:54.933Z'
+response_preview: '[{"categories": [], "error": "Expecting value: line 1 column 2
+  (char 1)"}, "tr-86b424a7f7f6128b9da870fd791d3ee2"]'
+state: OK
+trace_id: tr-86b424a7f7f6128b9da870fd791d3ee2
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

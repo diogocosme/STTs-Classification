@@ -1,0 +1,21 @@
+execution_duration_ms: 6621
+request_preview: '{"solution_name": "AVISA APPLICATION: MOBILE APP FOR CITIZEN PARTICIPATION
+  FOR REPORTING URBAN ISSUES", "solution_description": "<div>Anova IT Consulting has
+  developed Avisa, a mobile app that <b>helps citizens participate in communicating
+  incidents to the  town council</b>.</div><div><br>•  Avisa is an app that facilitates
+  citizen participation in  reporting issues to the City Council via their smartphone.<br>•  It
+  allows them to easily report issues such as broken street  lights, potholes or full
+  litter bins.<br>•  In less than one minute, users can indicate the type of issue  and
+  add a photo of the incident, which is registered and  geolocated.<br>•  Avisa automatically
+  locates the incident on the city map,  automatically transferring it directly to
+  the corresponding  councillors and departments in the town council so it can  be
+  resolved.<br>•  Avisa thereby provides a single channel for reporting  issues, which
+  reduces the costs associated with their  management.</div><div>Objec...'
+request_time: '2026-01-15T10:46:29.855Z'
+response_preview: '[{"categories": [], "error": "No JSON array found"}, "tr-ceb2cf0b5c4ae24f5d8e72d3e790d179"]'
+state: OK
+trace_id: tr-ceb2cf0b5c4ae24f5d8e72d3e790d179
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

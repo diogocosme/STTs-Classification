@@ -1,0 +1,18 @@
+execution_duration_ms: 6742
+request_preview: '{"solution_name": "Digitization of resources and facilities (Virtual
+  Visits/360º tours)", "solution_description": "<p>Virtual visits/360º tours, museumization,
+  digitalized interactive routes, commercial digitalization campaigns and digitalized
+  viewpoints are generated.</p>\n<p> They are mainly oriented towards tourism, providing
+  accessibility to tourist attractions. For its creation, Dielmo 3D has a department
+  specializing in panoramic images, a team made up of graduates in Geomatic Engineering-Topography,
+  a specialist in heritage virtualization and professionals in photography and graphic
+  design.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T10:52:46.022Z'
+response_preview: '[{"categories": ["Design", "Pre Consumption", "Fully Digital Experience"]},
+  "tr-d172fa095c6d9613ca58c7eb3eeaf05c"]'
+state: OK
+trace_id: tr-d172fa095c6d9613ca58c7eb3eeaf05c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

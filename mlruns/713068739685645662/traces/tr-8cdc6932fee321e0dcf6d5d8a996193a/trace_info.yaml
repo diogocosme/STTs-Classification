@@ -1,0 +1,17 @@
+execution_duration_ms: 826
+request_preview: '{"solution_name": "Cybersecurity", "solution_description": "<p>
+  With the firm purpose of “democratizing” and bringing cybersecurity closer to users,
+  Cerium makes available to the sector a suite of selected applications and services
+  to implement in each hotel and make cybersecurity available to everyone.</p >\n<p>
+  In addition, they have training plans, cyber-risk policies, cybersecurity audits
+  and a team of highly qualified engineers with extensive experience to design and
+  implement customized cybersecurity projects with guarantees of success.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T10:26:54.503Z'
+response_preview: '["Consulting Service", "tr-8cdc6932fee321e0dcf6d5d8a996193a"]'
+state: OK
+trace_id: tr-8cdc6932fee321e0dcf6d5d8a996193a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

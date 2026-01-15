@@ -1,0 +1,18 @@
+execution_duration_ms: 5417
+request_preview: '{"solution_name": "Virtual Showcase", "solution_description": "<p>
+  Show your products, services or brand in the most current way possible.</p>\n<p>
+  An authentic user experience for your clients and potential clients. Highly recommended
+  for events. To do this, a reception avatar or NPC will be created with an appearance
+  similar to the people in the company. It helps with positioning, before, during
+  and after the event. Offer immersive experiences when communicating your value proposition,
+  products/services. Interact with company representatives in innovative ways. It
+  captures the attention of fair visitors and provides an interactive and enriching
+  experience.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T10:54:38.730Z'
+response_preview: '[{"categories": ["Fully Digital Experience"]}, "tr-81a8cd952e25e98644b303bafe1c30af"]'
+state: OK
+trace_id: tr-81a8cd952e25e98644b303bafe1c30af
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,14 @@
+execution_duration_ms: 6136
+request_preview: '{"solution_name": "Resource Optimization", "solution_description":
+  "<p> Deepsense offers companies services for developing predictive models for the
+  optimization of energy consumption, water consumption, waste collection and mobility
+  analysis.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T10:53:32.431Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Partial
+  Digital Experience"]}, "tr-1e0aac525e582ff20132599c8100a571"]'
+state: OK
+trace_id: tr-1e0aac525e582ff20132599c8100a571
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

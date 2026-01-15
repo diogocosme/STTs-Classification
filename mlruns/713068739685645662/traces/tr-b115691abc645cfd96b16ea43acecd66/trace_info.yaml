@@ -1,0 +1,12 @@
+execution_duration_ms: 455
+request_preview: '{"solution_name": "Destiny Journey Cycle", "solution_description":
+  "<p>Have a 360º vision of what they think and think about your destination and tourist
+  offer.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T10:26:50.100Z'
+response_preview: '["STI", "tr-b115691abc645cfd96b16ea43acecd66"]'
+state: OK
+trace_id: tr-b115691abc645cfd96b16ea43acecd66
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

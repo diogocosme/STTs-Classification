@@ -1,0 +1,19 @@
+execution_duration_ms: 49235
+request_preview: '{"solution_name": "MARKET RESEARCH IN TOURIST DESTINATIONS", "solution_description":
+  "<p>In order to learn more about the market of each tourist destination,<b> AcciónMK
+  </b>carries out <b>market research</b> so that tourist destinations know their market
+  perfectly: Identify the profile of each current and potential customer, find out
+  what their needs are, how much they are willing to pay, how they see the product
+  or service, and analyse what differentiates the product/service from the competition.</p>\n<p>AcciónMK
+  intends to carry out a promotional campaign for any destination, before <b>carrying
+  out market research</b> to identify a  better location, the customer''s profile
+  or their expectations. <b>The chances of success are thus greater.</b></p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T10:49:48.645Z'
+response_preview: '[{"categories": ["Consultant Service"]}, "tr-a82b5a2d61a77af5966ebff7c4f37ed0"]'
+state: OK
+trace_id: tr-a82b5a2d61a77af5966ebff7c4f37ed0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

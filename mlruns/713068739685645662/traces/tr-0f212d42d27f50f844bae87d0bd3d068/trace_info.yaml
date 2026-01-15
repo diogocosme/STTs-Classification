@@ -1,0 +1,14 @@
+execution_duration_ms: 391
+request_preview: '{"solution_name": "Y Ticketing", "solution_description": "<p>In-house
+  ticketing software, which has been approved for high-volume tours.</p>\n<p> Comprehensive
+  support is offered throughout the ticket sales process, including the creation of
+  the Landing, integration with payment systems, customer service, dissemination of
+  the event and the creation of social networks.</p >", "output_format": "json_array"}'
+request_time: '2026-01-15T10:26:58.088Z'
+response_preview: '["STT", "tr-0f212d42d27f50f844bae87d0bd3d068"]'
+state: OK
+trace_id: tr-0f212d42d27f50f844bae87d0bd3d068
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

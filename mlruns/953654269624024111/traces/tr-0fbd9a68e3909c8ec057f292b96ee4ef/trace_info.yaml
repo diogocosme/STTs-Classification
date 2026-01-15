@@ -1,0 +1,23 @@
+execution_duration_ms: 6931
+request_preview: '{"solution_name": "URBAN ACCESSIBILITY MANAGER", "solution_description":
+  "<div>The <b>Urban Accessibility Manager</b> is a series of apps based  on GIS (Geographic
+  Information Systems) technology that  allow the accessibility of urban public spaces
+  to be verified,  analysed and managed.</div><div>By using these apps, managers and
+  local representatives are  able to plan actions to improve accessibility which are
+  based  on comparing and contrasting data and analysis rather  than on intuition.
+  This leads to interventions that are more  accurate, exact and effective.</div><div>The
+  apps rely on an <b>exhaustive, thorough data collection  process</b>, supported
+  by technology and based on their own  method. This method was developed using the
+  most relevant  regulatory documents on accessibility in urban public spaces  and
+  checked with accessibility experts, technicians and  associations.</div><div>The
+  Urban Accessibility Manager allows consultation  and analysis of the main parameters
+  that...'
+request_time: '2026-01-15T10:47:00.823Z'
+response_preview: '[{"categories": ["Deployment", "Operation", "Maintenance/Evolution",
+  "Partial Digital Experience"]}, "tr-0fbd9a68e3909c8ec057f292b96ee4ef"]'
+state: OK
+trace_id: tr-0fbd9a68e3909c8ec057f292b96ee4ef
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

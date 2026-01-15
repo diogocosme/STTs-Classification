@@ -1,0 +1,22 @@
+execution_duration_ms: 93712
+request_preview: '{"solution_name": "VIRTUAL TOURISM ASSISTANT", "solution_description":
+  "<div>AVT. The <b>Virtual Tourism Assistant</b> is an advanced ecosystem  of progressive
+  web apps (PWA) for responsive behaviour and  continuous browsing. Modular, scalable
+  and affordable, it is  custom designed and installed on the tourist destination''s  web
+  servers, guaranteeing total control of the data generated  by the VTA.</div><div>The
+  VTA provides:</div><div><b>To the destination: </b><br>1. Promotion of the permanent
+  use of all the assets in its  territory by providing a visitor service before, during
+  and  after their visit.<br>2. Improved destination promotion Visitor services during
+  the  visit Relationships with the visitor after the visit.<br>3. Tool for maintaining
+  social distancing. Contactless  transmission. Familiarises the visitor with the
+  destination.<br>4. Provides the territory''s management systems with  geolocation
+  data on what visitors have searched for,  downloaded, visited and remembered.<...'
+request_time: '2026-01-15T10:47:53.504Z'
+response_preview: '[{"categories": ["Design", "Operation", "Pre Consumption", "Consumption",
+  "Post Consumption", "Partial Digital Experience"]}, "tr-a2f9e5e929707c128e558b29c08c4340"]'
+state: OK
+trace_id: tr-a2f9e5e929707c128e558b29c08c4340
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,22 @@
+execution_duration_ms: 14132
+request_preview: '{"solution_name": "AMADEUS DIGITAL ADVERTISING", "solution_description":
+  "<p>Amadeus media is the leading data-based digital advertising platform, with extraordinary
+  experience in programmatic advertising, and in managing campaigns in all its phases
+  (end- to-end solution).</p>\n<p>Amadeus media helps tourist destinations to successfully
+  reach and convert millions of travellers, and is supported by Amadeus experts, specialists
+  in the online agencies market, airlines, metasearch specialists, and the entire
+  chain of value of the trip.</p>\n<p>There are different advertising channels through
+  which Amadeus media can impact what we call the ideal traveller, the one that the
+  destination wants to attract:</p>\n<ul>\n<li>Display campaigns: thanks to the vast
+  network of Premium Publishers and private advertising agreements, they make sure
+  that content is shown only to relevant users, according to the established segmentation
+  criteria.</li>\n<li>Social media campaigns: campaigns on social medi...'
+request_time: '2026-01-15T10:51:53.144Z'
+response_preview: '[{"categories": ["Pre Consumption", "Partial Digital Experience"]},
+  "tr-4b2cba517def75a6d27da163c099f9ff"]'
+state: OK
+trace_id: tr-4b2cba517def75a6d27da163c099f9ff
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

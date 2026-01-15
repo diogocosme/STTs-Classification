@@ -1,0 +1,17 @@
+execution_duration_ms: 336
+request_preview: '{"solution_name": "DF CAPACITY CONTROL", "solution_description":
+  "<div>The company measures the <b>real-time capacity of any area  or open or closed
+  setting</b>, scheduling alerts for public bodies  and thus helping to increase the
+  security and efficiency of  the event.</div><div>Each Black Box can cover some 15,000
+  m<sup>2</sup> in open spaces  without walls. Even when there are walls, its scope
+  is very  broad and its limits must be set and parametrised in line with  the requirements
+  of the customer or cultural manager of the  area covered.</div>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T10:26:34.803Z'
+response_preview: '["STT", "tr-cbb83d308a3b4f7b58c725fbae3b0187"]'
+state: OK
+trace_id: tr-cbb83d308a3b4f7b58c725fbae3b0187
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

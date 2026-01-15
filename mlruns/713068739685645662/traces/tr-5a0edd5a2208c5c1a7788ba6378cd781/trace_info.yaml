@@ -1,0 +1,21 @@
+execution_duration_ms: 264
+request_preview: '{"solution_name": "PERSONALISED GEOPOSITIONED VIDEO GAME", "solution_description":
+  "<div><b>Progressive web app</b>. Developed for the Cider Region.  Only used<b>
+  to promote visitor loyalty during stays in the  destination</b>.</div><div>Through
+  the use of an avatar (Sidrina), the app offers  geopositioned content for various
+  elements, which is  activated when the user passes close by.</div><div>The app is
+  accessed <b>through the destination''s website</b>.</div><div>It begins by introducing
+  itself and explaining how it works via  the avatar, Sidrina. At the end of the explanation
+  the avatar  invites the user to introduce themselves by registering.</div><div>Once
+  the user is geolocated on the map, the game begins.  They are then invited to create
+  an itinerary that will allow them  to earn points offered by avatar.</div><div><br>1.
+  Different locations (Pomaradas).<br>2. Answering questions based on the explanations
+  the avatar  provides as they pass through key places on the route.</di...'
+request_time: '2026-01-15T10:26:36.610Z'
+response_preview: '["STT", "tr-5a0edd5a2208c5c1a7788ba6378cd781"]'
+state: OK
+trace_id: tr-5a0edd5a2208c5c1a7788ba6378cd781
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT
