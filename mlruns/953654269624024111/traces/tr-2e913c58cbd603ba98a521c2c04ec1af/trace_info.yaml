@@ -1,0 +1,14 @@
+execution_duration_ms: 10767
+request_preview: '{"solution_name": "SMART WATER MEASUREMENT", "solution_description":
+  "<div>The LoRaWAN-based sensors used in the smart water  measuring solution gather
+  and share data from water meters  to precisely track and monitor water consumption.</div><div>The
+  solution can be implemented on an existing LoRaWAN  network, or there is also the
+  option of deploying a private or  public network.</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:21:22.182Z'
+response_preview: '[{"categories": ["Not applicable"]}, "tr-2e913c58cbd603ba98a521c2c04ec1af"]'
+state: OK
+trace_id: tr-2e913c58cbd603ba98a521c2c04ec1af
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

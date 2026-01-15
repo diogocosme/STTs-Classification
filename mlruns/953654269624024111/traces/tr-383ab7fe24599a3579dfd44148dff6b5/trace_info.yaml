@@ -1,0 +1,15 @@
+execution_duration_ms: 4093
+request_preview: '{"solution_name": "Management for spaces and cities", "solution_description":
+  "<p>Through a unique user ID, unBlock provides public and private spaces with access
+  control, capacity and notification management services, in order to provide space
+  managers with greater timely communication capacity. real with visitors to a space
+  or city.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:17:44.244Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Partial
+  Digital Experience"]}, "tr-383ab7fe24599a3579dfd44148dff6b5"]'
+state: OK
+trace_id: tr-383ab7fe24599a3579dfd44148dff6b5
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,21 @@
+execution_duration_ms: 10548
+request_preview: '{"solution_name": "PHYGI Totem VR", "solution_description": "<p>Immerse
+  yourself in a world of immersive experiences that will transport your visitors to
+  surprising places.</p>\n<p> With its advanced virtual reality technology and artificial
+  intelligence algorithms, PHYGI not only captivates the senses, but also captures
+  valuable information to enhance your tourism proposal. It also collects strategic
+  data in real time. From analyzing people flows to measuring emotional responses
+  and identifying demographic profiles, PHYGI gives you a complete view of your visitors
+  and helps you understand their preferences. Learn and adapt. Thanks to its artificial
+  intelligence algorithm, it recommends content adapted to each user, becoming an
+  unrivaled prescriber available 24 hours a day, 7 days a week. Your visitors will
+  get a unique and personalized experience.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:16:00.930Z'
+response_preview: '[{"categories": ["Maintenance/Evolution", "Fully Digital Experience"]},
+  "tr-92dcb84ef630ffed4fc71b053badbb7f"]'
+state: OK
+trace_id: tr-92dcb84ef630ffed4fc71b053badbb7f
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,21 @@
+execution_duration_ms: 580
+request_preview: '{"solution_name": "DINYPARK", "solution_description": "<div><b>System
+  for counting, tracking and classifying vehicles and  information on free parking
+  spaces.</b><br>Through the use of different technologies (vehicle registration  reading,
+  Wi-Fi, Bluetooth, RFID), DinyPARK offers accurate  and real time information on
+  the number of vehicles in  a particular area, both inside and outside, to be able
+  to  optimally manage the use of infrastructures. The data are  registered in a cloud-based
+  server and saved for later  consultation and for obtaining historical reports.</div><div>For
+  this, and depending on the particular needs of each  customer, different versions
+  of the same product are offered:</div><div><b>DINYPARK - City</b><br>The objective
+  is to find a solution to the problem of locating  free parking spaces in the city.
+  This is done by centralising  the information on free spaces available in the different  parking
+  areas (rotation, blue zone and park and ride), and it is  shown to...'
+request_time: '2026-01-15T17:49:59.246Z'
+response_preview: '["STTs", "tr-6665558f7d88be90ac57716ff2aadb7d"]'
+state: OK
+trace_id: tr-6665558f7d88be90ac57716ff2aadb7d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

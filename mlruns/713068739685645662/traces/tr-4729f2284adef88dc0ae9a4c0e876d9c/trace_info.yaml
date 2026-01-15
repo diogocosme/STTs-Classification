@@ -1,0 +1,19 @@
+execution_duration_ms: 466
+request_preview: '{"solution_name": "Transforming Experiences, Adapting to a New Reality",
+  "solution_description": "<p>What will you get?</p>\n<ul>\n<li>You will transform
+  the experience of your users, clients, collaborators and partners, providing them
+  with a unique and innovative experience.</li>\n<li>You will create memorable and
+  distinctive experiences that will allow users to experience the value proposition
+  in an effective and meaningful way, adapted to reality.</li>\n<li>You will generate
+  a greater brand impact by effectively transmitting the values ​​and attributes of
+  your company.</li>\n<li>You will communicate and position new products and projects
+  strategically, allowing users to experience them from the right perspective and
+  generate greater interest and participation.</li>\n</ul>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:09:02.001Z'
+response_preview: '["STI", "tr-4729f2284adef88dc0ae9a4c0e876d9c"]'
+state: OK
+trace_id: tr-4729f2284adef88dc0ae9a4c0e876d9c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

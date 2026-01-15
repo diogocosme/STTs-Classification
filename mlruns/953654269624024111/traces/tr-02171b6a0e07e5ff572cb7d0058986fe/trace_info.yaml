@@ -1,0 +1,14 @@
+execution_duration_ms: 582
+request_preview: '{"solution_name": "TECHNOLOGICAL SOLUTION Digital tourist gymkhana",
+  "solution_description": "<p> to each municipality and/or destination resources.</p>\n<p></p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:37:50.023Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-02171b6a0e07e5ff572cb7d0058986fe"]'
+state: OK
+trace_id: tr-02171b6a0e07e5ff572cb7d0058986fe
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

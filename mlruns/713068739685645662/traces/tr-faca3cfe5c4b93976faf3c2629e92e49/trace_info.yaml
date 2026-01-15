@@ -1,0 +1,18 @@
+execution_duration_ms: 287
+request_preview: '{"solution_name": "Q FOR TOURISM QUALITY", "solution_description":
+  "<div>The Q Mark is the <b>only official recognition of tourism quality</b>  in
+  the Spanish tourism sector. It is owned by the Spanish  State, and managed by the
+  Institute for Spanish Tourism  Quality.  It is common among the different tourism
+  subsectors and  its certification by audit guarantees the compliance of  a management
+  system based on quality in the delivery  of tourism products and services, providing
+  prestige,  differentiation, reliability and rigour to the establishments  that hold
+  it. In addition, it is the Mark that can also be used to  certify Smart Tourist
+  Destinations. </div>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:07:48.730Z'
+response_preview: '["STI", "tr-faca3cfe5c4b93976faf3c2629e92e49"]'
+state: OK
+trace_id: tr-faca3cfe5c4b93976faf3c2629e92e49
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

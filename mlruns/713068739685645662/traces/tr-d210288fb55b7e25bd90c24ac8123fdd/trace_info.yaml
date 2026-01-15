@@ -1,0 +1,16 @@
+execution_duration_ms: 566
+request_preview: '{"solution_name": "CORPORATE AND INSTITUTIONAL VIDEOS", "solution_description":
+  "<p>They produce promotional videos for institutions and businesses.</p>\n<p>They
+  intersperse beautiful images taken with a drone with images taken with a fixed camera
+  to give more agility to the videos.</p>\n<p>They record in 4K, with the latest equipment
+  and qualified pilots.</p>\n<p>Videos with music and header.</p>\n<p>Voiced by professionals.</p>\n<p>With
+  the images of the promotional video, they create specific short videos for promotion
+  on social media.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T14:20:02.143Z'
+response_preview: '["Consulting Service", "tr-d210288fb55b7e25bd90c24ac8123fdd"]'
+state: OK
+trace_id: tr-d210288fb55b7e25bd90c24ac8123fdd
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

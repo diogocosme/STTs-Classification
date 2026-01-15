@@ -1,0 +1,18 @@
+execution_duration_ms: 21290
+request_preview: '{"solution_name": "Customized Intelligent Software Project Developments",
+  "solution_description": "<p>Custom development of software projects for the tourism
+  sector, with extensive technological capacity, thanks to the combination of artificial
+  intelligence (AI), Business Intelligence (BI) solutions, and the cutting-edge technologies
+  and methodologies adopted from Tyris .</p>\n<p> Its developments are at the technological
+  forefront of efficiency, standardization and scalability.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T18:17:20.646Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-2e2c25f0d93b5c500a81798eb35cd99a"]'
+state: OK
+trace_id: tr-2e2c25f0d93b5c500a81798eb35cd99a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

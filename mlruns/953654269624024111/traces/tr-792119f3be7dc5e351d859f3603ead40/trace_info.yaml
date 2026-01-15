@@ -1,0 +1,15 @@
+execution_duration_ms: 17486
+request_preview: '{"solution_name": "Online Events Platform", "solution_description":
+  "<p>Customizable platform for the organization of events in the MICE sector, both
+  conferences and corporate events as well as webinars and online courses.</p>\n<p>
+  From this software you can control attendance, interaction, surveys and much more.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:32:39.661Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Partial Digital Experience"]}, "tr-792119f3be7dc5e351d859f3603ead40"]'
+state: OK
+trace_id: tr-792119f3be7dc5e351d859f3603ead40
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

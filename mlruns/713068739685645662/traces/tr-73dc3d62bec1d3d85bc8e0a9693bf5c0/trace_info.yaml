@@ -1,0 +1,15 @@
+execution_duration_ms: 229
+request_preview: '{"solution_name": "Omnichannel customer service platform", "solution_description":
+  "<p> Conversational AI solution designed for the automation of processes, such as
+  customer service and management through natural language recognition, offering immediate,
+  personalized and effective responses.</p>\n<p> This tool is easily integrated into
+  different conversational channels: Web, WhatsApp and social networks, allowing an
+  omnichannel model to optimize the user experience.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:37.173Z'
+response_preview: '["STT", "tr-73dc3d62bec1d3d85bc8e0a9693bf5c0"]'
+state: OK
+trace_id: tr-73dc3d62bec1d3d85bc8e0a9693bf5c0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

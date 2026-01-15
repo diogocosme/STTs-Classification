@@ -1,0 +1,22 @@
+execution_duration_ms: 3956
+request_preview: '{"solution_name": "TOURISM CONSULTANCY AND TRAINING", "solution_description":
+  "<div><b>Tourism consultancy services</b><br>These help the sector reach its targets
+  in a sustainable  manner:<br>•  Interpreting the trends and changes in the sector<br>•  Fostering
+  joint and participatory reflection<br>•  Helping to do, instead of saying what to
+  do<br>•  Understanding tourist needs, behaviour and next steps<br>•  Putting customers
+  at the centre of everything.</div><div><b>Tourism sector training services</b><br>In
+  addition to bespoke training, the workshops and courses  aimed at professionals
+  that they deliver include:<br>•  Definition of the mission or purpose of a company
+  and/or  project<br>•  Workshop on creating and marketing experiential tourism  products<br>•  Innovative
+  destination management<br>•  Storytelling for tourism companies<br>•  Co-creation
+  in the tourism sector: when customers help  design the strategy<br>•  Segmentation
+  and buyer personas.</div>", "output_format": "jso...'
+request_time: '2026-01-15T17:56:25.325Z'
+response_preview: '[{"categories": ["Deployment, Design, Operation, Maintenance/Evolution,
+  Pre Consumption, Consumption, Post Consumption"]}, "tr-b6866655c41683df7859fc2f25198f9f"]'
+state: OK
+trace_id: tr-b6866655c41683df7859fc2f25198f9f
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

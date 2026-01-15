@@ -1,0 +1,16 @@
+execution_duration_ms: 879
+request_preview: '{"solution_name": "AI Transformation Strategy", "solution_description":
+  "<p> We assist the organizations with which we collaborate in the development of
+  a transformation strategy in artificial intelligence.</p>\n<p> Starting from a joint
+  effort to identify opportunities for the application of this technology, Sciling
+  prepares a roadmap that allows organizations to begin their process towards the
+  adoption of artificial intelligence in an organized and strategic manner.</ p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:09:09.874Z'
+response_preview: '["Consulting Service", "tr-52e11f957507263d55d60fb5b693c286"]'
+state: OK
+trace_id: tr-52e11f957507263d55d60fb5b693c286
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

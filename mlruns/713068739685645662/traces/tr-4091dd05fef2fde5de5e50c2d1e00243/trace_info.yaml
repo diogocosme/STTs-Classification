@@ -1,0 +1,20 @@
+execution_duration_ms: 574
+request_preview: '{"solution_name": "CREATION OF A BRAND FOR A TOURIST DESTINATION",
+  "solution_description": "<p>More than 20 years working in the graphic design and
+  communication sector.</p>\n<p>AcciónMK renders a wide variety of services focused
+  on adding value to the destination in communication and brand positioning.</p>\n<p>They
+  offer consulting on the positioning of the brand and corporate identity. They have
+  a global vision of the needs of companies and organisations and, as a result, offer
+  tailored solutions based on experience, proactivity, multifunctionality and versatility.</p>\n<p>Their
+  objective is to promote a brand identity that conveys the destination''s values,
+  connecting it with the tourist; through its own identity, building a promise and
+  a distinctive, relevant and sustainable brand tourism experience over time.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:12.847Z'
+response_preview: '["Consulting Service", "tr-4091dd05fef2fde5de5e50c2d1e00243"]'
+state: OK
+trace_id: tr-4091dd05fef2fde5de5e50c2d1e00243
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

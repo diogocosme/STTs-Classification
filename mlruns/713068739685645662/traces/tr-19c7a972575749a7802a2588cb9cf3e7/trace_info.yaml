@@ -1,0 +1,13 @@
+execution_duration_ms: 329
+request_preview: '{"solution_name": "Fintech Lab", "solution_description": "<p>Fintech
+  for Companies and SMEs.</p>\n<p>Tailored Fintech solutions for companies and SMEs.
+  Complex projects where technology plays a fundamental role in the financial sector.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:40.106Z'
+response_preview: '["Consulting Service", "tr-19c7a972575749a7802a2588cb9cf3e7"]'
+state: OK
+trace_id: tr-19c7a972575749a7802a2588cb9cf3e7
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

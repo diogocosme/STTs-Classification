@@ -1,0 +1,13 @@
+execution_duration_ms: 5239
+request_preview: '{"solution_name": "Lora WAN Networks", "solution_description": "<p>
+  Networks aimed at providing IOT connectivity to the different sensors to be installed
+  in a municipality, saving communications costs.</p>\n<p></p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:35:50.182Z'
+response_preview: '[{"categories": ["Not applicable"]}, "tr-22c702955145f2b5d495db3dda437248"]'
+state: OK
+trace_id: tr-22c702955145f2b5d495db3dda437248
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,13 @@
+execution_duration_ms: 5221
+request_preview: '{"solution_name": "Orbis Booking", "solution_description": "<p>
+  Orbis Booking generates quota reports, entries by supplier or borrower and reports
+  on items quoted by season to prepare the printing brochure, among other documents.</p>\n<p></p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:37:34.259Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution"]}, "tr-2c76020375fa58afa022d9d092f30ead"]'
+state: OK
+trace_id: tr-2c76020375fa58afa022d9d092f30ead
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

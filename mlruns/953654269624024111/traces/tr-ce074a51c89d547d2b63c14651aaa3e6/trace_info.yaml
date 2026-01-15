@@ -1,0 +1,13 @@
+execution_duration_ms: 15571
+request_preview: '{"solution_name": "LORAWAN NETWORKS", "solution_description": "<div><b>Deployment
+  of public/private IoT networks based on  LoRaWAN technology</b>, coverage analysis
+  and network  optimisation.</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:21:35.230Z'
+response_preview: '[{"categories": ["Deployment", "Operation", "Maintenance/Evolution",
+  "Partial Digital Experience"]}, "tr-ce074a51c89d547d2b63c14651aaa3e6"]'
+state: OK
+trace_id: tr-ce074a51c89d547d2b63c14651aaa3e6
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

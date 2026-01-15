@@ -1,0 +1,15 @@
+execution_duration_ms: 12760
+request_preview: '{"solution_name": "Booking Softme", "solution_description": "<p>Booking
+  Softme provides establishments with a tool to manage online sales with its own booking
+  engine, without intermediaries or commissions.</p>\n<p> This application integrates
+  with Hestia, which allows discrimination by IP and time, and is developed in collaboration
+  with real hoteliers.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:08:08.467Z'
+response_preview: '[{"categories": ["Deployment", "Operation", "Maintenance/Evolution",
+  "Partial Digital Experience"]}, "tr-b07343cd0524b084e7c531e7f3fed118"]'
+state: OK
+trace_id: tr-b07343cd0524b084e7c531e7f3fed118
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

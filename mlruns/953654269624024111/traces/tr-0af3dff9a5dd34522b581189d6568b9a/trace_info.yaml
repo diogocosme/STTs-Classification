@@ -1,0 +1,18 @@
+execution_duration_ms: 10921
+request_preview: '{"solution_name": "APPS FOR TOTEMS", "solution_description": "<p>App
+  for totem displays, native apps for Android with all the information on the municipality,
+  heritage assets, shops, restaurants, accommodation, etc.</p>\n<p>From the content
+  manager, the council can modify, register or cancel the data in the app.</p>\n<p>They
+  can also post news so that all citizens and visitors can be up- to-date with all
+  the local activities.</p>\n<p>Screens can be provided. These are touchscreen devices
+  for both interior and exterior use, with anti-vandalism systems.</p>\n<p>Totem displays
+  are monitored to prevent possible system misuse.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:03:14.813Z'
+response_preview: '[{"categories": ["Operation", "Pre Consumption", "Partial Digital
+  Experience"]}, "tr-0af3dff9a5dd34522b581189d6568b9a"]'
+state: OK
+trace_id: tr-0af3dff9a5dd34522b581189d6568b9a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

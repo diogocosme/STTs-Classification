@@ -1,0 +1,16 @@
+execution_duration_ms: 9681
+request_preview: '{"solution_name": "Tracking and Digital Antigen Test", "solution_description":
+  "<p> Rastreocio is a customizable computer application based on QR technology that
+  guarantees tracking and traceability for leisure and other establishments.</p>\n<p>
+  In addition, to guarantee the celebration of safe events and minimize the health
+  risk due to contagion, a system has been created to perform “on-site” antigen testing
+  for macro events.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:38:00.635Z'
+response_preview: '[{"categories": ["Deployment", "Operation", "Maintenance/Evolution",
+  "Partial Digital Experience"]}, "tr-7f4259fcb2c93eca17ad1c24c43a3532"]'
+state: OK
+trace_id: tr-7f4259fcb2c93eca17ad1c24c43a3532
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

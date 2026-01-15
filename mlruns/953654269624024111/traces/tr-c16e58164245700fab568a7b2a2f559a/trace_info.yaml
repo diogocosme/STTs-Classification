@@ -1,0 +1,17 @@
+execution_duration_ms: 5656
+request_preview: '{"solution_name": "Tourist Profile", "solution_description": "<p>
+  We help you identify them by gender, age, place of origin, language, interests and
+  social networks, both current and potential tourists.</p>\n<p> In addition, it allows
+  us to know the perception of tourists of different nationalities about the experience
+  in the destination visited, relative to different types of indexes.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:33:13.697Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-c16e58164245700fab568a7b2a2f559a"]'
+state: OK
+trace_id: tr-c16e58164245700fab568a7b2a2f559a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

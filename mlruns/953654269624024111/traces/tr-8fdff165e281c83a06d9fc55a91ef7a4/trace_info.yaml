@@ -1,0 +1,16 @@
+execution_duration_ms: 4695
+request_preview: '{"solution_name": "Proof of Concept and Artificial Intelligence
+  Solutions", "solution_description": "<p>We develop proofs of concept that allow
+  the organizations we work with to understand the business potential of technology
+  with minimal risk.</p>\n<p> Once this proof of concept can be considered successful,
+  Sciling also works on the development of the complete solution until the final deployment
+  is reached.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:16:54.655Z'
+response_preview: '[{"categories": ["Maintenance/Evolution", "Partial Digital Experience"]},
+  "tr-8fdff165e281c83a06d9fc55a91ef7a4"]'
+state: OK
+trace_id: tr-8fdff165e281c83a06d9fc55a91ef7a4
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

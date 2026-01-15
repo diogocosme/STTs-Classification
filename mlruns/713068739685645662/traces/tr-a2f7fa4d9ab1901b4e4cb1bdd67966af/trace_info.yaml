@@ -1,0 +1,21 @@
+execution_duration_ms: 468
+request_preview: '{"solution_name": "SAFE VISITOR MANAGEMENT", "solution_description":
+  "<div>This solution incorporates <b>digitalisation and monitoring  to improve the
+  management of visitor safety, including  capacity and crowd management, integrating
+  blockchain as  an element for certifying the safety measures implemented  by destinations</b>.</div><div>The
+  electronic system for controlling capacity and crowd  levels enables safe visitor
+  management in accordance with  the relevant health and safety recommendations, using  interactive
+  display panels and informing the staff responsible,  to avoid overcrowding or risky
+  situations. The tool also  incorporates a specific indicator system for studying
+  the  history, behaviour, characteristics and impact of tourism  on heritage assets
+  and their management, to be able to  subsequently act accordingly. The system can
+  provide the  following information:</div><div><br>• <b>Measurement and control of
+  visitor capacity and flow</b>, as a  whole or by room, in a h...'
+request_time: '2026-01-15T17:50:02.358Z'
+response_preview: '["STT", "tr-a2f7fa4d9ab1901b4e4cb1bdd67966af"]'
+state: OK
+trace_id: tr-a2f7fa4d9ab1901b4e4cb1bdd67966af
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

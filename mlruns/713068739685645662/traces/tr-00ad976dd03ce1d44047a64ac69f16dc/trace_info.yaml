@@ -1,0 +1,22 @@
+execution_duration_ms: 811
+request_preview: '{"solution_name": "QRED NOMENCLATOR SMART POSTERS", "solution_description":
+  "<p>The QRed Nomenclator system provides city councils, museums, tourism routes,
+  etc. with all kinds of <b>smart posters</b>. These posters are printed on different
+  materials (aluminium, dibond, tile, PVC, vinyl) and feature embedded dynamic QR
+  codes that give tourists access to information both about what they are looking
+  at and about anything else the city council, museum, etc. wants to share with the
+  tourist. It provides simple, intuitive access to explanatory spoken messages in
+  Spanish, English, French, German, Portuguese and Russian.</p>\n<p>Moreover, the
+  system is <b>adapted for people with hearing difficulties</b>, providing a visual
+  display with a sign language interpreter. Every six months, clients are sent a visits
+  report about each one of the installed posters which indicate scans, unique users
+  and the place of origin of the visitor, whether within or outside Spain. Monuments
+  the tourist is unable...'
+request_time: '2026-01-15T17:50:31.700Z'
+response_preview: '["STT", "tr-00ad976dd03ce1d44047a64ac69f16dc"]'
+state: OK
+trace_id: tr-00ad976dd03ce1d44047a64ac69f16dc
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

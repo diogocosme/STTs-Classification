@@ -1,0 +1,23 @@
+execution_duration_ms: 1287
+request_preview: '{"solution_name": "NODOS SEEKETING WEOBSERVE, MASS FLOW ANALYSIS",
+  "solution_description": "<div>Seeketing WeObserve is based on small plug and play  device
+  (called Seeketing nodes) that connect to any power  source/plug and <b>allow the
+  analysis of people area by area</b>,  thanks to the mass and anonymous (legal) detection
+  of  mobile phones. Seeketing nodes greatly surpass the detection capability of  other
+  already obsolete systems such as:<br>• Ibeacon Bluetooth combined with apps, due
+  to the  requirements for the public''s smartphones, the number  of people who can
+  detect or interact by proximity will  always be less than 0.01% of the population.
+  <br>• Wi-Fi tracking systems are based on listening to the  MAC signal addresses
+  to identify phones, but for the  past four years all phones have transmitted multiple
+  MAC  addresses when they are not connected to the Wi-Fi  access point (almost no
+  one is looking for free internet  access outside of home or work). Therefore, they
+  do not  ...'
+request_time: '2026-01-15T17:54:47.915Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Partial Digital Experience"]}, "tr-e1c4b125dcbcaba52e0b775af3672467"]'
+state: OK
+trace_id: tr-e1c4b125dcbcaba52e0b775af3672467
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

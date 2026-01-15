@@ -1,0 +1,22 @@
+execution_duration_ms: 770
+request_preview: '{"solution_name": "SENSATUR", "solution_description": "<p>SENSATUR
+  is an advanced system for analysing the experience in tourist facilities. Through
+  Artificial Intelligence (AI) tools, the potential of using new empirical data sources
+  is explored during the configuration of tourist spaces and the adaptation of the
+  visitor experience. SENSATUR combines technology and neurological science to objectify
+  the modifications in space and their impact on visitor perception.</p>\n<p>Specifically,
+  the project assesses the use of systems based on computer vision algorithms and
+  explores the feasibility of installing them without disrupting normal operations
+  in the management of tourist centres.</p>\n<p>SENSATUR combines the capabilities
+  of AI with the working principles of neurodesign and neuroarchitecture to objectively
+  and empirically measure the influence that interior design exerts on changes in
+  perception, emotion, and the behaviours of people who experience a space.</p>",
+  "output_format": ...'
+request_time: '2026-01-15T17:50:28.452Z'
+response_preview: '["STT", "tr-d8444f5718cb7f205da14badc74b3342"]'
+state: OK
+trace_id: tr-d8444f5718cb7f205da14badc74b3342
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

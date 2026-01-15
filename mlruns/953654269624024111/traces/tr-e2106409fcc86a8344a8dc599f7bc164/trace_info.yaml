@@ -1,0 +1,16 @@
+execution_duration_ms: 15767
+request_preview: '{"solution_name": "Platform Digital Bioscore", "solution_description":
+  "<p>Its platform, 100% online, is a technological tool to develop and manage the
+  sustainability plan and efficiently report ESG (Environmental, Social and Government)
+  information.</p>\n<p> It is a unique space that allows data to be collected, measured
+  and shared. In addition, it allows for the preparation of sustainability reports
+  and reports, essential documents for building CSR and communicating it to interest
+  groups.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:38:12.528Z'
+response_preview: '[{"categories": ["Maintenance/Evolution"]}, "tr-e2106409fcc86a8344a8dc599f7bc164"]'
+state: OK
+trace_id: tr-e2106409fcc86a8344a8dc599f7bc164
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

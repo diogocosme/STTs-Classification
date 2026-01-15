@@ -1,0 +1,1 @@
+{'experiment': 'STT_Classification_Step1_Deployment', 'prompt_path': 'src/prompts/step_1_prompt.md', 'prompt_version': '3.0.0', 'output_format': 'json_array', 'model_config': {'name': 'meta-llama/llama-3.1-8b-instruct', 'provider': 'openrouter', 'parameters': {'temperature': 1e-06, 'model_size': 'tiny'}}}

@@ -1,0 +1,16 @@
+execution_duration_ms: 820
+request_preview: '{"solution_name": "Implementation of Tourism Standards, Advice and
+  Support in the Implementation of Certifications", "solution_description": "<p> Certifications
+  are a distinctive feature for destinations, so with this solution they will opt
+  for advice and implementation Q Tourism Quality; advice and implementation of standard
+  UNE 166006_2018 (R&D&I Management: Surveillance and intelligence system), as well
+  as standard UNE 178501:2018 Management System for Smart Tourist Destinations, through
+  advice and implementation. </p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:59.170Z'
+response_preview: '["STI", "tr-77c1aa6a4321f8a5870e573cf755f696"]'
+state: OK
+trace_id: tr-77c1aa6a4321f8a5870e573cf755f696
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

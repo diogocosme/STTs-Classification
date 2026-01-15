@@ -1,0 +1,22 @@
+execution_duration_ms: 41653
+request_preview: '{"solution_name": "ECOTOTEM", "solution_description": "<div>Ecototem
+  is a <b>vertical modular structure</b> where various racks  are inserted to filter
+  the air in cities or particularly polluted  spaces which produce a high level of
+  NOx, SOx, COVs and  PPM particulates, and that are exposed to bacteriological  threats.</div><div>The
+  project combines, for the first time, different technologies  according to a proprietary
+  design that incorporates several  patents and applications. There is no other project
+  on the  market with these characteristics for decontaminating cities  and offering
+  spaces where the air is free from viruses and  bacteria.</div><div>It can also be
+  equipped with an <b>air quality meter integrated</b>  into a web platform, enabling
+  remote management and  preventative maintenance. At the same time, it offers statistics  on
+  these air quality readings in a very accessible and easy- to-use way, with an information
+  interface that is extremely  understandable and can be a...'
+request_time: '2026-01-15T17:58:40.589Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Partial
+  Digital Experience"]}, "tr-a18cc60979c7d73ccb9e46d722a9de37"]'
+state: OK
+trace_id: tr-a18cc60979c7d73ccb9e46d722a9de37
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

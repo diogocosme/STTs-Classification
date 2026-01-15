@@ -1,0 +1,20 @@
+execution_duration_ms: 21048
+request_preview: '{"solution_name": "DESTINATION VIDEO, AUDIOVISUAL PRODUCTION", "solution_description":
+  "<p>Allard Producciones produces effective videos, and advises clients on how to
+  choose the most appropriate video, by thoroughly analysing their audiovisual communication
+  needs.</p>\n<p>The internet is full of videos; the company helps to disseminate
+  a town''s professional video using the right tools to get the highest number of
+  visits.</p>\n<p>With original music, professional speakers, project storage service.</p>\n<p>They
+  are specialists in:</p>\n<ul>\n<li>Drone recording.</li>\n<li>Creation of documentaries.</li>\n<li>Destination
+  videos (tourism, gastronomy, sports, routes, underwater routes, culture, etc.)</li>\n<li>New
+  communication formats: Trips with production equipment, nautical material, influencers,
+  restaurants, beaches.</li>\n</ul>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:28:49.520Z'
+response_preview: '[{"categories": ["Pre Consumption", "Partial Digital Experience"]},
+  "tr-fa181c6966e2607d12c71ec9bdfdf4dd"]'
+state: OK
+trace_id: tr-fa181c6966e2607d12c71ec9bdfdf4dd
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

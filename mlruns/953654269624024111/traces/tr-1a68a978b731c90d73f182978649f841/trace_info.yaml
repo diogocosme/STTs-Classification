@@ -1,0 +1,22 @@
+execution_duration_ms: 33979
+request_preview: '{"solution_name": "DYNAMIC HOTEL & DESTINATION EMAIL MARKETING MANAGER",
+  "solution_description": "<div>A destination’s accommodation offering tends to lack  attractive
+  content (images, event information and resources),  but it does have data about
+  visitors and their status with  respect to their trip. Destination managers, meanwhile,
+  have  and generate attractive content, but don''t know much about  their visitors
+  (those arriving, those currently in the destination,  those who have left).</div><div>The
+  <b>dynamic hotel & destination email marketing manager</b> is  a system that connects
+  destination marketing organisations  with local accommodation, meaning that:</div><div><br>•  The
+  destination edits content to share information about  the accommodation in that
+  location<br>•  Accommodation establishments share their  communications securely
+  and confidentially. It provides a  PMS connection to update the database automatically,
+  in  addition to manual uploading.</div><div>The following...'
+request_time: '2026-01-15T16:22:20.986Z'
+response_preview: '[{"categories": ["Operation", "Pre Consumption", "Consumption",
+  "Maintenance/Evolution"]}, "tr-1a68a978b731c90d73f182978649f841"]'
+state: OK
+trace_id: tr-1a68a978b731c90d73f182978649f841
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

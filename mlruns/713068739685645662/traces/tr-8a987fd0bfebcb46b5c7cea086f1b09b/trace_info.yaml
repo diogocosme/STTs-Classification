@@ -1,0 +1,21 @@
+execution_duration_ms: 290
+request_preview: '{"solution_name": "REAL WEB", "solution_description": "<div>If we
+  live life in 3D, why is web browsing still 2D? Ideanto has  changed the way of understanding
+  a web page, creating  spaces in 360º or in interactive 3D to change the user''s  browsing
+  experience.</div><div>In more than six years of development, the company has  managed
+  to create <b>the only website in the world with a 360º  environment based and managed
+  from WordPress</b>, where  users can navigate both in a traditional way (through
+  menus)  as well as interact with the elements of the environment  (videos, digital
+  signage, PDFs, 360º videos, etc.). Naturally,  both the static and dynamic content
+  can be changed easily.  All with versions developed specifically for mobile, for
+  that  work perfectly on any device.</div><div>Real Web is <b>perfect for adding
+  value to any space</b> (tourist  attractions, hotels, restaurants, golf courses,
+  beach clubs, etc.). </div>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:05.271Z'
+response_preview: '["STT", "tr-8a987fd0bfebcb46b5c7cea086f1b09b"]'
+state: OK
+trace_id: tr-8a987fd0bfebcb46b5c7cea086f1b09b
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,17 @@
+execution_duration_ms: 1714
+request_preview: '{"solution_name": "CYCLOPS DTI", "solution_description": "<p> Among
+  the most relevant advantages of this software are the alignment with the Network
+  of smart tourist destinations at the national level and the DTI CV Network, the
+  implementation of the UNE 178501 standard DTI comprehensive management system and
+  its indicators, the integration of all areas of the destination with an impact on
+  tourism and the alignment of all layers of digital transformation of both the destination,
+  the companies and their tourism intelligence</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:34:41.792Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Partial
+  Digital Experience"]}, "tr-d0c39e4ca766213dc43da8bf7cae12c0"]'
+state: OK
+trace_id: tr-d0c39e4ca766213dc43da8bf7cae12c0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,23 @@
+execution_duration_ms: 4252
+request_preview: '{"solution_name": "MANAGEMENT PLATFORM FOR PARTICIPATORY PROCESSES
+  IN THE PLANNING OF SMART DESTINATIONS", "solution_description": "<div>InnConsul
+  is a <b>citizen participation platform from which any  destination can implement
+  and manage its participatory  processes</b>. The design is based on developments
+  on Consul,  free software that is built and sustained by improvements  introduced
+  by companies and institutions.</div><div>It enables compliance with various principals
+  of civil  governance: participation, transparency, collaboration and  citizen empowerment,
+  boosting electronic participation.</div><div>It is a space for reflection, dialogue
+  and collaboration between  interest groups and allows new perspectives on the object
+  of  study to be incorporated into projects, while at the same time  promoting learning
+  through debate between participants.</div><div>It can become a project management
+  tool shared by different  organisations, companies and institutions with their respective
+  ...'
+request_time: '2026-01-15T17:59:49.443Z'
+response_preview: '[{"categories": ["Operation, Maintenance/Evolution, Partial Digital
+  Experience"]}, "tr-ec184315deff593afaeb1433a7b8205e"]'
+state: OK
+trace_id: tr-ec184315deff593afaeb1433a7b8205e
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

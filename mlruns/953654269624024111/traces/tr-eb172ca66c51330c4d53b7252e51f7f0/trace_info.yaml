@@ -1,0 +1,17 @@
+execution_duration_ms: 4773
+request_preview: '{"solution_name": "Gulp", "solution_description": "<p> Glop is a
+  management software for hospitality that unifies the management of sales, purchases,
+  delivery, reservations, cooking, costs, employees and customers in a single tool.</p>\n<p>
+  This software has more than 13,000 licenses sold and is expandable through specific
+  modules so that the entrepreneur pays only for what he needs: Taking orders, take
+  away, kitchen order monitor, self-ordering kiosk, link with Glovo , Deliveroo, Just
+  Eat, etc.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:32:17.501Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution"]},
+  "tr-eb172ca66c51330c4d53b7252e51f7f0"]'
+state: OK
+trace_id: tr-eb172ca66c51330c4d53b7252e51f7f0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

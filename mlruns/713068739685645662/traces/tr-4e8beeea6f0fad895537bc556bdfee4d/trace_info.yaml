@@ -1,0 +1,15 @@
+execution_duration_ms: 527
+request_preview: '{"solution_name": "Paylands", "solution_description": "<p>Online
+  payment gateway.</p>\n<p>Comprehensive and omnichannel payment gateway with an adaptable,
+  secure and fast interface. It guarantees an agile and intuitive user experience
+  so that the payment process is simple and fast from any device: computer, tablet
+  or smartphone. From a small company to a multinational, PaynoPain has the appropriate
+  structures to manage the payment services you need.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:38.928Z'
+response_preview: '["STT", "tr-4e8beeea6f0fad895537bc556bdfee4d"]'
+state: OK
+trace_id: tr-4e8beeea6f0fad895537bc556bdfee4d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,15 @@
+execution_duration_ms: 904
+request_preview: '{"solution_name": "Virtual, Augmented and Extended Reality Projects",
+  "solution_description": "<p>They are responsible for developing technological applications
+  of virtual, augmented and mixed reality to promote tourist spaces and create gamified
+  experiences.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:19:25.938Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Fully Digital Experience",
+  "Partial Digital Experience"]}, "tr-67e92c99abd6f73606cd7a2c4c6118b3"]'
+state: OK
+trace_id: tr-67e92c99abd6f73606cd7a2c4c6118b3
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

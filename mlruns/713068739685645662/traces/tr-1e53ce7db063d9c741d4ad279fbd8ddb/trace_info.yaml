@@ -1,0 +1,21 @@
+execution_duration_ms: 958
+request_preview: '{"solution_name": "TOURIST SUSTAINABILITY PLANS IN DESTINATIONS",
+  "solution_description": "<p>The Programme of Tourism Sustainability Plans in Destinations
+  is the Spanish tourism administration''s main instrument to help with the sector''s
+  transformation. It emanates from the strategic axis of \"Collaborative Governance\"
+  in the General Guidelines for the Spanish Sustainable Tourism Strategy 2030, in
+  line with the Sustainable Development Goals (SDGs) of the United Nations 2030 Agenda.</p>\n<p>Provision
+  of services to local entities to design and execute the PSTD Tourism Sustainability
+  Plan, taking into account the local needs to improve the competitiveness and sustainability
+  of the tourism model. Technical assistance is provided for the reporting and documentation
+  required for submission to the national calls for Tourism Sustainability Plans in
+  Destinations.</p>\n<ul>\n<li>Proposal designs.</li>\n<li>Drafting of supporting
+  report.</li>\n<li>Development of dynamics of participation for...'
+request_time: '2026-01-15T16:08:11.616Z'
+response_preview: '["STI", "tr-1e53ce7db063d9c741d4ad279fbd8ddb"]'
+state: OK
+trace_id: tr-1e53ce7db063d9c741d4ad279fbd8ddb
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

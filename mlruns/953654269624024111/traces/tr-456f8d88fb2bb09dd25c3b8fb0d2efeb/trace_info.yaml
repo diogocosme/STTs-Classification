@@ -1,0 +1,14 @@
+execution_duration_ms: 2488
+request_preview: '{"solution_name": "YAforo", "solution_description": "<p>The entity
+  has its own technology and a team of experts specialized in the planning, development
+  and execution of capacity control at events and places of various kinds.</p>\n<p></p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:36:45.753Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Partial
+  Digital Experience"]}, "tr-456f8d88fb2bb09dd25c3b8fb0d2efeb"]'
+state: OK
+trace_id: tr-456f8d88fb2bb09dd25c3b8fb0d2efeb
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

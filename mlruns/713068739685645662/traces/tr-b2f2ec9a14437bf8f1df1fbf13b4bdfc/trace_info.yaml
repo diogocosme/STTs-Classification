@@ -1,0 +1,21 @@
+execution_duration_ms: 5497
+request_preview: '{"solution_name": "INTERACTIVE GUIDED TOURISM APP", "solution_description":
+  "<div>The <b>Interactive Guided Tourism App</b> is a technological  solution that
+  can be applied to any cultural or tourist spot. It  is an app based on VR, AR, 4K
+  audiovisual content and 3D  reconstructions</div><div>The app is both <b>immersive
+  and interactive</b>. It features <b>virtual  reality</b> spaces, and allows visitors
+  to move around in these  environments. Certain places will be virtually reconstructed  exactly
+  as they were in the past and integrated into a virtual  environment developed on
+  UNITY. Visitors can thus explore  the virtual world as they walk through the real
+  one.</div><div>The <b>augmented reality</b> also provides them with further  information,
+  and allows them to interact with objects using  both physical and geopositioned
+  signs.</div><div>Moreover, videos and 3D reconstructions give the visitor a  guided
+  tour full of experiences.</div><div>There is also a <b>real-time guidance sys...'
+request_time: '2026-01-15T17:49:45.245Z'
+response_preview: '["STT", "tr-b2f2ec9a14437bf8f1df1fbf13b4bdfc"]'
+state: OK
+trace_id: tr-b2f2ec9a14437bf8f1df1fbf13b4bdfc
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

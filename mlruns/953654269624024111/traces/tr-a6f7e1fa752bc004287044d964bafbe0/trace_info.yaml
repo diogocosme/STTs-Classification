@@ -1,0 +1,19 @@
+execution_duration_ms: 50613
+request_preview: '{"solution_name": "APP&TOWN COMPAGNON", "solution_description":
+  "<p>Innovative door-to-door navigation system that allows people with reduced mobility
+  to use public transport independently. The system includes: route planner, guidance,
+  monitoring and assistance.</p>\n<ul>\n<li>Route planner: finds transport, lines,
+  stops, interchanges, pavements and pedestrian crossings.</li>\n<li>Guidance: from
+  a mobile app, the user receives instructions adapted to their personal abilities.</li>\n<li>Monitoring:
+  the system proactively informs about incidents that may occur during the journey.</li>\n<li>Assistance:
+  the user can request help simply by pressing a button.</li>\n</ul>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T18:01:32.765Z'
+response_preview: '[{"categories": ["Deployment, Design, Operation, Maintenance/Evolution,
+  Partial Digital Experience"]}, "tr-a6f7e1fa752bc004287044d964bafbe0"]'
+state: OK
+trace_id: tr-a6f7e1fa752bc004287044d964bafbe0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

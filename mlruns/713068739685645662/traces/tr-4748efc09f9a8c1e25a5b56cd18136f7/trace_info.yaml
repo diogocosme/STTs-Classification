@@ -1,0 +1,16 @@
+execution_duration_ms: 385
+request_preview: '{"solution_name": "X-ray of Destiny", "solution_description": "<p>Know
+  the different types of tourism in the tourist destination, which will help you offer
+  more appropriate tourist services and products, optimized experiences and guide
+  the communication strategy.</p>\n<p> Furthermore, knowing the perception of competing
+  destinations allows you to compare the indicators with those of your main competition,
+  which will allow you to react proactively and improve the strategies applied in
+  the tourist destination.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:36.637Z'
+response_preview: '["STI", "tr-4748efc09f9a8c1e25a5b56cd18136f7"]'
+state: OK
+trace_id: tr-4748efc09f9a8c1e25a5b56cd18136f7
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

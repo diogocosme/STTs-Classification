@@ -1,0 +1,21 @@
+execution_duration_ms: 17064
+request_preview: '{"solution_name": "TOURISM CHATBOT", "solution_description": "<p><b>Chatbot
+  design and development</b></p>\n<p>Study of dialogue and natural language processing:</p>\n<ul>\n<li>Study
+  of the process to be automated and design of the conversation schema.</li>\n<li>Design
+  of the Natural Language Processing that will govern communications between bot and
+  human.</li>\n<li>Design of the rules and regulations that define the behaviour of
+  the chatbot.</li>\n<li>Design of the dialogue semantics and tone of message according
+  to the platform.</li>\n</ul>\n<p><b>Bot coaching</b></p>\n<p>Learning and improvement
+  of the AI:</p>\n<ul>\n<li>Recurring analysis of dialogue between bot and human.</li>\n<li>Study
+  of specific answers.</li>\n<li>Optimisation and improvement of the system through
+  new rules and vocabulary.</li>\n<li>Continuous improvement of the customer experience.</li>\n</ul>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:27:19.928Z'
+response_preview: '[{"categories": ["Pre Consumption", "Consumption", "Post Consumption",
+  "Maintenance/Evolution", "Partial Digital Experience"]}, "tr-07c603ed1b865b68405116b9b48ed2af"]'
+state: OK
+trace_id: tr-07c603ed1b865b68405116b9b48ed2af
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

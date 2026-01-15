@@ -1,0 +1,14 @@
+execution_duration_ms: 1674
+request_preview: '{"solution_name": "Yadmin", "solution_description": "<p> Specialist
+  in appointment systems, ticket sales, capacity control and access management for
+  the administration.</p>\n<p> In addition, it offers services for creating a web
+  portal or cultural agenda for the efficient management of events organized by the
+  administration.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:09:08.010Z'
+response_preview: '["STT", "tr-2c0b8851252a0630cf7c9daee5dee5cc"]'
+state: OK
+trace_id: tr-2c0b8851252a0630cf7c9daee5dee5cc
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

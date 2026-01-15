@@ -1,0 +1,15 @@
+execution_duration_ms: 946
+request_preview: '{"solution_name": "Tourist Traceability Sensor", "solution_description":
+  "<p>Sensors for detecting mobile devices using Wifi, Bluetooth and BLE interfaces.</p>\n<p>
+  With these sensors it is possible to know the resident and visitor tourist flow
+  at the points of interest in a specific area, a technology that has applications
+  such as capacity control or obtaining information to adapt the resources of those
+  more visited.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:59.346Z'
+response_preview: '["STT", "tr-0bd1f85236ec31c435f93700a7cff484"]'
+state: OK
+trace_id: tr-0bd1f85236ec31c435f93700a7cff484
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

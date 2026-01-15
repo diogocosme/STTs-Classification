@@ -1,0 +1,16 @@
+execution_duration_ms: 814
+request_preview: '{"solution_name": "DTI Diagnostics, Development of DTI Master Plans,
+  Tourism Strategic Plans, Destination Sustainability Plans and PSTD Technical Management
+  Offices", "solution_description": "<p>We accompany destinations in carrying out
+  the diagnoses of the national DTI Network and DTI CV Network, as well as in the
+  drafting of DTI master plans and Strategic Tourism Plans, we prepare PSTD aid and
+  manage the technical management offices for the PSTDs of the destinations.</p>\n<p></p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:51.478Z'
+response_preview: '["STI", "tr-eec18ae41ca797f0f99bd440d272e33d"]'
+state: OK
+trace_id: tr-eec18ae41ca797f0f99bd440d272e33d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

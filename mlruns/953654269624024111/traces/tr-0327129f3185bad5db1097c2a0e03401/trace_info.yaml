@@ -1,0 +1,20 @@
+execution_duration_ms: 10832
+request_preview: '{"solution_name": "Immersive Contents (virtual visits/360º tours).
+  Digitization of Spaces, Resources and Facilities.", "solution_description": "<p>Creation
+  of immersive content through the development of virtual tours using high-resolution
+  360º photography.</p>\n<p> Its approach focuses on digitalization and free access
+  through navigation to various heritage sites, establishments, events, routes, museums
+  and viewpoints, both natural and urban. In addition, it has the ability to apply
+  augmented reality content, generating enriching experiences that allow interaction
+  with avatars in 2D/3D format. Likewise, gamification is incorporated into the project
+  to provide a playful and attractive experience to users.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:42:21.588Z'
+response_preview: '[{"categories": ["Design", "Operation", "Pre Consumption", "Consumption",
+  "Fully Digital Experience"]}, "tr-0327129f3185bad5db1097c2a0e03401"]'
+state: OK
+trace_id: tr-0327129f3185bad5db1097c2a0e03401
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

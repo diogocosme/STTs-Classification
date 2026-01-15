@@ -1,0 +1,15 @@
+execution_duration_ms: 35861
+request_preview: '{"solution_name": "Planning Softme", "solution_description": "<p>
+  This tool offers establishments the possibility of managing reservations, as well
+  as setting sales objectives and other KPIs.</p>\n<p> Added to the previous functions
+  are those of preparing work reports, establishing objectives and controlling notices.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T18:18:30.956Z'
+response_preview: '[{"categories": ["Deployment", "Operation", "Maintenance/Evolution",
+  "Partial Digital Experience"]}, "tr-6416c38c033eb4ca9042029888363cd8"]'
+state: OK
+trace_id: tr-6416c38c033eb4ca9042029888363cd8
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,21 @@
+execution_duration_ms: 522
+request_preview: '{"solution_name": "WANDO EXPERIENCES", "solution_description": "<p>Wando
+  is a <b>tourism intermediation platform for destination leisure experiences</b>
+  which aims to ensure that all the information generated on the platform, combined
+  with that which can be obtained from other public and private sources, can add value
+  to this knowledge through data analysis processes. It is also a tourist-oriented
+  marketing platform, promoting multimedia communication.</p>\n<p>The digital commercialisation
+  of experiences means that destinations have access to extremely valuable information,
+  covering topics such as consumer patterns, the geolocations of these experiences,
+  and when experiences are, or will be, taking place. This information can be <b>viewed
+  through business dashboards</b>, used with <b>artificial intelligence </b>to create
+  virtual assistants or systems that provide recommendations, with <b>machine learning</b>
+  for systems that predict demand based on season or pricing, or with blockch...'
+request_time: '2026-01-15T16:08:17.872Z'
+response_preview: '["STTs", "tr-c52ebfdecedd6ecffbde4493160f9bfe"]'
+state: OK
+trace_id: tr-c52ebfdecedd6ecffbde4493160f9bfe
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

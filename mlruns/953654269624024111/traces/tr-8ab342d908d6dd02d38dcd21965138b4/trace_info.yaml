@@ -1,0 +1,18 @@
+execution_duration_ms: 13071
+request_preview: '{"solution_name": "PHYGI Audience", "solution_description": "<p>It
+  is a solution designed to obtain anonymous data on human traffic in specific locations
+  and provide detailed information on audience profiles (gender, age, emotional response,
+  among others).</p>\n<p> This innovative system is developed for implementation in
+  indoor establishments, offering valuable metrics and analysis that will help you
+  with space management and optimize your strategies, which will improve the experience
+  of your visitors. With our API you can integrate data into external platforms.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:40:52.165Z'
+response_preview: '[{"categories": ["Maintenance/Evolution", "Partial Digital Experience"]},
+  "tr-8ab342d908d6dd02d38dcd21965138b4"]'
+state: OK
+trace_id: tr-8ab342d908d6dd02d38dcd21965138b4
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,23 @@
+execution_duration_ms: 40093
+request_preview: '{"solution_name": "TOURISM GEOPORTAL AND GEOGRAPHIC INFORMATION
+  MANAGEMENT PLATFORM", "solution_description": "<p>GvSIG Online, municipal platform
+  for geographic information management. Tourist geoportals and much more.</p>\n<p>All
+  the studies show that more than 80% of the information handled by a municipality
+  has a geographical component. The municipal reality is manifested in the territory.
+  Therefore, tools for geographic information management will result in optimised
+  management in any municipality.</p>\n<p>gvSIG Online is the ideal solution for territory
+  management, a solution that can be applied to practically all the areas of local
+  government: tourism, town planning, environment, etc.</p>\n<p>The platform makes
+  it possible to easily catalogue, locate and share information through web map viewers
+  (called geoportals), both internally (restricted access information) and with citizens.
+  Thanks to its licence to use it has no limitations, so you can generate as many
+  geoportals as y...'
+request_time: '2026-01-15T16:24:41.894Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Pre Consumption",
+  "Consumption", "Partial Digital Experience"]}, "tr-506546a9225c671d74ee5789268bb0ac"]'
+state: OK
+trace_id: tr-506546a9225c671d74ee5789268bb0ac
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

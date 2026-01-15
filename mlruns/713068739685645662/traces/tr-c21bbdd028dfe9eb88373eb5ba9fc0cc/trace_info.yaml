@@ -1,0 +1,12 @@
+execution_duration_ms: 1067
+request_preview: '{"solution_name": "Communication and Digital Promotion", "solution_description":
+  "<p>Development of online communication strategies based on audience segmentation,
+  content strategy, analysis and monitoring.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:09:14.115Z'
+response_preview: '["Consulting Service", "tr-c21bbdd028dfe9eb88373eb5ba9fc0cc"]'
+state: OK
+trace_id: tr-c21bbdd028dfe9eb88373eb5ba9fc0cc
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,21 @@
+execution_duration_ms: 797
+request_preview: '{"solution_name": "TOURISM INTELLIGENCE TO OPTIMISE THE MODEL",
+  "solution_description": "<div>The company <b>helps measure data and turn it into
+  smart  information to better manage new models of tourism</b>,  providing information
+  to facilitate the implementation  of different actions, and generating a thorough,
+  useful  knowledge of the reality and opportunities in a given  destination, making
+  all local residents participants in the  model.</div><div>They boost collaborative
+  models that help promote the  circular economy and local industry/activity, always
+  with a  focus on residents, and their relationship with tourists.</div><div>They
+  define and implement smart, high-quality tourism  procedures to assist with decision-making:</div><div><b>Optimising
+  the tourism model</b><br>•  Studies on coexistence and residents'' opinions<br>•  Research
+  into co-governance and public-private  participation<br>•  Analysis of new post-Covid
+  traveller trends<br>•  Studies on the consumer habits of tra...'
+request_time: '2026-01-15T17:49:54.061Z'
+response_preview: '["STI", "tr-3808b54ca38a5e4fe8ad58e1df996153"]'
+state: OK
+trace_id: tr-3808b54ca38a5e4fe8ad58e1df996153
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

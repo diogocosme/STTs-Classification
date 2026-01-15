@@ -1,0 +1,20 @@
+execution_duration_ms: 366
+request_preview: '{"solution_name": "NADIA DTI", "solution_description": "<p>Data
+  is a key element in speeding up the transformation of cities as it improves decision-making.
+  It also allows the status of a destination to be checked in real time, as well as
+  making predictions and running simulations based on historic data.</p>\n<p>The Smart
+  Destinations strategy is based on the acquisition and analysis of data that allows
+  for intelligent decision-making based on an action plan defined by a complex set
+  of indicators. The information needed often either doesn''t exist, is incomplete,
+  or depends on lots of different departments, and there is no system or method to
+  gather and store the data. Smart Destination management goes through three stages:</p>\n<ul>\n<li><b>Diagnosis</b>.</li>\n<li><b>Implementation</b>.</li>\n<li><b>Follow-up</b>.</li>\n</ul>\n<p>NADIA
+  DTI is a <b>tool aimed at the managers</b> of Smart Destinations; a central point
+  for the collection of all the information needed to develop indica...'
+request_time: '2026-01-15T17:50:31.123Z'
+response_preview: '["STT", "tr-d1abcab6633caf1452533750a02f0eaf"]'
+state: OK
+trace_id: tr-d1abcab6633caf1452533750a02f0eaf
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

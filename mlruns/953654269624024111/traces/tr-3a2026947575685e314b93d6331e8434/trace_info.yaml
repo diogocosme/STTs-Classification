@@ -1,0 +1,23 @@
+execution_duration_ms: 3358
+request_preview: '{"solution_name": "VIRTUAL TOURISM ASSISTANTS (CHATBOTS) BASED ON
+  ARTIFICIAL INTELLIGENCE", "solution_description": "<div><b>Chatbots</b> are a key
+  tool for assisting tourists, providing them  with useful information and capturing
+  data on their needs.  They are a tool that interacts with the Tourism Intelligence  Systems
+  by bringing predictions closer through natural  language while also serving as a
+  further indicator for data  capture.</div><div>Each project is designed creatively
+  and innovatively, and is  based on the needs of each organisation. No two assistants  are
+  the same; each has its own unique personality developed  between the client and
+  the 1MillionBot team.  A project with  a 90% hit rate can be launched within an
+  average of eight  weeks. </div><div>Understanding what people, especially tourists,
+  need and  providing them with a stay and a shopping experience that  exceed their
+  expectations is the goal. </div><div><b>Universities</b>. World leaders with over
+  20 success s...'
+request_time: '2026-01-15T16:22:57.176Z'
+response_preview: '[{"categories": ["Maintenance/Evolution", "Pre Consumption", "Consumption",
+  "Post Consumption", "Partial Digital Experience"]}, "tr-3a2026947575685e314b93d6331e8434"]'
+state: OK
+trace_id: tr-3a2026947575685e314b93d6331e8434
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

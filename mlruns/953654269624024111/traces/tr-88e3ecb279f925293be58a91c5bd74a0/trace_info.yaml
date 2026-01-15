@@ -1,0 +1,16 @@
+execution_duration_ms: 790
+request_preview: '{"solution_name": "Tixalia Providers", "solution_description": "<p>
+  Solution that allows all products from all suppliers, with or without integration,
+  to be integrated into the Tixalia API so that they can be consumed by the different
+  distribution channels: Travel Agencies, OTAs, online sales, online sales destination.</p>\n<p>...</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T18:12:23.657Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-88e3ecb279f925293be58a91c5bd74a0"]'
+state: OK
+trace_id: tr-88e3ecb279f925293be58a91c5bd74a0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,21 @@
+execution_duration_ms: 18919
+request_preview: '{"solution_name": "RELAY BOX - REMOTE CONTROL VIA LORAWAN NETWORKS",
+  "solution_description": "<div>Relay Box is a LoRaWAN smart load control system.</div><div><b>Areas
+  of application: </b><br>•  Control of fountains, showers, engines<br>•  Ventilation
+  control (opening and closing of windows, etc.)  operated in closed loop with a CO<sub>2</sub>
+  meter<br>•  Any type of industrial and domestic automation (doors,  windows, blinds,
+  lighting control, swimming pools, etc.)</div><div>It is compatible with LoRaWAN
+  and stands out for the following <b>characteristics</b>:<br>•  Wider activation
+  range: the remote panel controls up to  480Vac of switching supply<br>•  Two devices
+  for better performance:<br>&nbsp;▪  Relay Box – ready to be deployed inside the
+  panel or  near the load, to avoid electrical hazards Two inputs to be  connected
+  to the control unit: <br>&nbsp;▪  Two NO relay outputs<br>&nbsp;▪  Maximum switching
+  voltage of up to 480Vac <br>&nbsp;▪  Output protected against overvoltage (...'
+request_time: '2026-01-15T17:59:53.936Z'
+response_preview: '[{"categories": ["Not applicable"]}, "tr-b636d4000f3f66b889ea8fdc13f2c4c3"]'
+state: OK
+trace_id: tr-b636d4000f3f66b889ea8fdc13f2c4c3
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

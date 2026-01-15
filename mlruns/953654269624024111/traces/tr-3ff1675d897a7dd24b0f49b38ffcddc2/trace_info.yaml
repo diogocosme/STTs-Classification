@@ -1,0 +1,20 @@
+execution_duration_ms: 11722
+request_preview: '{"solution_name": "CHATBOT TARO", "solution_description": "<p>Taro
+  was the winner of The Chatbot Tourism Awards 2020, organised by SEGITTUR together
+  with Planeta Chatbot, in the Tourist Destination category.</p>\n<p>The system uses
+  <b>artificial intelligence to assist tourists both before and during their stay</b>
+  in Lanzarote. Being an innovative and sustainable tool, it offers reliable and verified
+  information on the work of César Manrique, and on the island in general, in a  friendly
+  and interactive way, as a means of improving the visitor''s experience. It is available
+  on Facebook Messenger via the CACT Lanzarote official web page, and will also be
+  available on the destination''s website and app as soon as the developmental work
+  currently underway is complete.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:04:16.289Z'
+response_preview: '[{"categories": ["Pre Consumption", "Consumption", "Partial Digital
+  Experience"]}, "tr-3ff1675d897a7dd24b0f49b38ffcddc2"]'
+state: OK
+trace_id: tr-3ff1675d897a7dd24b0f49b38ffcddc2
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

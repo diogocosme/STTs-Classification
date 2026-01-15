@@ -1,0 +1,14 @@
+execution_duration_ms: 23547
+request_preview: '{"solution_name": "Internet of Tourism", "solution_description":
+  "<p>Implementation of sensors and smart city systems through Internet of Things
+  technology.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:19:27.126Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-019c6b41d998c597b8daf78ad5aa597f"]'
+state: OK
+trace_id: tr-019c6b41d998c597b8daf78ad5aa597f
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

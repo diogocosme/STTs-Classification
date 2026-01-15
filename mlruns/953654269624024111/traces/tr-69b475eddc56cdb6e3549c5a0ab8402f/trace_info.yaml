@@ -1,0 +1,16 @@
+execution_duration_ms: 24180
+request_preview: '{"solution_name": "Recommender systems and dynamic pricing", "solution_description":
+  "<p>Development of intelligent recommender systems to maximize sales and personalize
+  the offer both in online stores and in physical stores.</p>\n<p> In this way, it
+  is intended that customers can find the services and products that best suit their
+  respective profiles quickly and efficiently.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:33:32.161Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-69b475eddc56cdb6e3549c5a0ab8402f"]'
+state: OK
+trace_id: tr-69b475eddc56cdb6e3549c5a0ab8402f
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,17 @@
+execution_duration_ms: 5989
+request_preview: '{"solution_name": "Technical support for the structuring of tourist
+  experiences and their subsequent communication and marketing", "solution_description":
+  "<p> Assistance to companies and tourist destinations in the processes of structuring
+  product arguments and the conceptualization of tourist experiences capable of facilitating
+  the marketing process.</p>\n<p> In addition, support tasks are offered for the development
+  of communication and marketing strategies for these experiences.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T18:08:26.770Z'
+response_preview: '[{"categories": ["Design", "Pre Consumption", "Partial Digital
+  Experience"]}, "tr-4681948f7ad78d7bfce4702b89cfd0bd"]'
+state: OK
+trace_id: tr-4681948f7ad78d7bfce4702b89cfd0bd
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

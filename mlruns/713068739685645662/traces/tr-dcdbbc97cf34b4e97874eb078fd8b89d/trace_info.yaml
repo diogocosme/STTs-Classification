@@ -1,0 +1,17 @@
+execution_duration_ms: 331
+request_preview: '{"solution_name": "Orbis Travel Agency Management", "solution_description":
+  "<p> Orbis is a Commercial Management application for Travel Agencies that has more
+  than 4,500 installations nationwide.</p>\n<p> A solution that is easy to use, efficient,
+  widely implemented and with excellent after-sales service that allows travel agencies
+  absolute control of all individual and group files in process, manages the control
+  of passengers and tickets and issues receipts , delivery notes and invoices automatically
+  while maintaining exhaustive monitoring of collections and payments. The best option
+  for the mechanization of your agency.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:55.214Z'
+response_preview: '["STT", "tr-dcdbbc97cf34b4e97874eb078fd8b89d"]'
+state: OK
+trace_id: tr-dcdbbc97cf34b4e97874eb078fd8b89d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,21 @@
+execution_duration_ms: 15648
+request_preview: '{"solution_name": "Woztell Platform: SaaS & PaaS", "solution_description":
+  "<p>The company offers WhatsApp marketing campaign services, using audiences generated
+  from the behavior of tourists.</p>\n<p> In addition, it provides secure customer
+  service across all conversational channels, such as WhatsApp, Instagram, Facebook
+  Messenger and the web, from a single platform. This can be done through live agents
+  or by activating pre-configured virtual assistants. Likewise, the possibility of
+  building new personalized assistants or improving their skills is provided through
+  extensions available in the Marketplace, which include payment options, integrations
+  with CRM, ChatGPT, Bard, among others. The ability to create your own functionalities
+  on the platform is also offered, both for internal use and to share with other WOZTELL
+  users.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:17:48.597Z'
+response_preview: '[{"categories": ["Pre Consumption", "Partial Digital Experience"]},
+  "tr-156794e8836d56cf9ef117818ebe4207"]'
+state: OK
+trace_id: tr-156794e8836d56cf9ef117818ebe4207
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

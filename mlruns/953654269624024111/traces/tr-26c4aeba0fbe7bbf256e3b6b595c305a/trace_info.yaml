@@ -1,0 +1,19 @@
+execution_duration_ms: 2524
+request_preview: '{"solution_name": "DTI management software: CICLOPS DTI®, SMART
+  OFFICE DTI®", "solution_description": "<p> The work team of a DTI needs tools to
+  monitor and manage its transformation into a DTI, which is why CICLOPS DTI® allows
+  control of both the strategy, indicators and processes according to the national
+  DTI Network, DTI Network CV, UNE 178501, UNE 178502.</p>\n<p> In addition, it serves
+  as a tool for the technical offices of management of the PSTD-Sustainability Plans
+  at the destination. With the Smart Office DTI® it is possible to have a physical
+  space for DTI managers, where they can manage DTI cyclops, tourist intelligence
+  units and federated platforms implemented in the destination.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:39:27.056Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution"]}, "tr-26c4aeba0fbe7bbf256e3b6b595c305a"]'
+state: OK
+trace_id: tr-26c4aeba0fbe7bbf256e3b6b595c305a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

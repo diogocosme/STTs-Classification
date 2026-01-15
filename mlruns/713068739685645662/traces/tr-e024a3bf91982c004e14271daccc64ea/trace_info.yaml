@@ -1,0 +1,16 @@
+execution_duration_ms: 321
+request_preview: '{"solution_name": "Orbis Portal", "solution_description": "<p>Orbis
+  Portal allows advanced B2B and B2C marketing of any type of tourism product, also
+  integrating a charging system and advanced options such as its own widgets or distribution
+  lists.</p>\n<p> This platform presents high web usability and intuitive and fast
+  navigation systems. In addition, it has an advanced statistics, analysis and segmentation
+  system that allows you to get the most out of any action.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:08:50.830Z'
+response_preview: '["STT", "tr-e024a3bf91982c004e14271daccc64ea"]'
+state: OK
+trace_id: tr-e024a3bf91982c004e14271daccc64ea
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

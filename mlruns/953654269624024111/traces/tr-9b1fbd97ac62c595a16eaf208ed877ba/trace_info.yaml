@@ -1,0 +1,16 @@
+execution_duration_ms: 27071
+request_preview: '{"solution_name": "ICT and Sustainability Improvement Plans", "solution_description":
+  "<p>Assistance to companies in the tourism sector to analyze their situation and
+  carry out a comprehensive diagnosis in terms of ICT and sustainability, facilitating
+  the process of creating improvement plans that help them solve their deficiencies
+  or spaces in their technological and sustainable management. </p>\n<p></p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T18:11:40.625Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Partial
+  Digital Experience"]}, "tr-9b1fbd97ac62c595a16eaf208ed877ba"]'
+state: OK
+trace_id: tr-9b1fbd97ac62c595a16eaf208ed877ba
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,15 @@
+execution_duration_ms: 842
+request_preview: '{"solution_name": "Technology Consulting", "solution_description":
+  "<p>Technological consulting service for the organization of events, offering companies
+  and tourist destinations digital solutions for event management.</p>\n<p> Accompanying
+  clients throughout the organization process, from administrative to the most technical
+  aspects to offer registration management, scenographic advice and other series of
+  services.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:44.082Z'
+response_preview: '["Consulting Service", "tr-21cb9b200bd6512d67f635ff09a679d8"]'
+state: OK
+trace_id: tr-21cb9b200bd6512d67f635ff09a679d8
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

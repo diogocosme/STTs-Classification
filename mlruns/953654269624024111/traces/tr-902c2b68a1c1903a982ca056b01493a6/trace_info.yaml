@@ -1,0 +1,22 @@
+execution_duration_ms: 9561
+request_preview: '{"solution_name": "DIGITAL TOURISM REPUTATION MONITOR", "solution_description":
+  "<div>The Tourism Reputation Monitor developed by Nethodology  offers different
+  tourist destinations an <b>overview of their  destination thanks to competitive
+  analysis</b>, both quantitative  and qualitative, of the destination as a tourist
+  brand.</div><div>Through the monitoring and analysis of the huge amount of  data
+  available in the digital environment and social networks,  they supply destinations
+  with fundamental insights about  their digital reputation, such as visibility, attributes,
+  customer  experiences, stakeholders, market share, positioning with  respect to
+  competitors, etc.</div><div>This information is essential to learning about tourists''  opinions
+  and views, both current and potential, and provides  destinations with fundamental
+  data for making strategic and  operational decisions (marketing campaigns, communication  initiatives,
+  evaluation of sponsorship, etc.).</div><div>The Reputatio...'
+request_time: '2026-01-15T16:22:00.300Z'
+response_preview: '[{"categories": ["Pre Consumption", "Post Consumption", "Maintenance/Evolution"]},
+  "tr-902c2b68a1c1903a982ca056b01493a6"]'
+state: OK
+trace_id: tr-902c2b68a1c1903a982ca056b01493a6
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

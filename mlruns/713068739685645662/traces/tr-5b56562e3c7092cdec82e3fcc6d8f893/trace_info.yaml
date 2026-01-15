@@ -1,0 +1,11 @@
+execution_duration_ms: 1035
+request_preview: '{"solution_name": "Standardized Tourist Intelligence System", "solution_description":
+  "<p>museums, tourist offices, etc.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T14:20:13.633Z'
+response_preview: '["STT", "tr-5b56562e3c7092cdec82e3fcc6d8f893"]'
+state: OK
+trace_id: tr-5b56562e3c7092cdec82e3fcc6d8f893
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

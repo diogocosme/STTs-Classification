@@ -1,0 +1,17 @@
+execution_duration_ms: 946
+request_preview: '{"solution_name": "Renting of electric car chargers", "solution_description":
+  "<p>It offers a service for those accommodations that wish to have electric vehicle
+  charging points for their clients or employees.</p>\n<p> With a minimum monthly
+  subscription they take care of the entire process: from project planning, installation
+  and user support, to maintenance, insurance, charger replacement and management
+  through APPs. No fine print and no extra costs guaranteed; You will only have to
+  choose the type of recharge (free or paid) that you prefer to offer and they will
+  take care of everything.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T14:46:12.255Z'
+response_preview: '["STT", "tr-be39e507f197d494c9e589777fe9f3cc"]'
+state: OK
+trace_id: tr-be39e507f197d494c9e589777fe9f3cc
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,15 @@
+execution_duration_ms: 18920
+request_preview: '{"solution_name": "Transvia Business Chat", "solution_description":
+  "<p>Instant messaging system for companies, public organizations and MICE through
+  Web Chat, WhatsApp and Telegram with the aim of managing customer demands immediately
+  and answering questions and queries by offering a prompt response.</p>\n<p> </p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:35:57.649Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Pre Consumption",
+  "Consumption", "Post Consumption", "Partial Digital Experience"]}, "tr-b78c370037360c7ca032003d28274c63"]'
+state: OK
+trace_id: tr-b78c370037360c7ca032003d28274c63
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

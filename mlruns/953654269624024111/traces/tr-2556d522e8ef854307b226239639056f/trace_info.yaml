@@ -1,0 +1,18 @@
+execution_duration_ms: 1381
+request_preview: '{"solution_name": "VIRTUAL TOURS WITH 360° PHOTOGRAPHY", "solution_description":
+  "<p>AT Mobilidad carries out two types of virtual tours.</p>\n<p>For locations,
+  where based on an overhead image with a drone, they include marks of the different
+  locations in 360º, as if it were a virtual map. Each mark leads to a new 360 photograph
+  showing each location in detail.</p>\n<p>For closed spaces. Through calls, they
+  move from room to room, in 360º.</p>\n<p>Virtual tours can incorporate material
+  available to the client such as video, sketches, audio, web addresses, etc.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T18:03:28.032Z'
+response_preview: '[{"categories": ["Design", "Operation", "Pre Consumption", "Consumption",
+  "Fully Digital Experience"]}, "tr-2556d522e8ef854307b226239639056f"]'
+state: OK
+trace_id: tr-2556d522e8ef854307b226239639056f
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

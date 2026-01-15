@@ -1,0 +1,16 @@
+execution_duration_ms: 298
+request_preview: '{"solution_name": "Changelt", "solution_description": "<p> Wallet
+  application.</p>\n<p> CHANGEiT is a revolutionary payments ecosystem. A white label
+  wallet technology with multiple functionalities that allows payment, sending money
+  and loyalty programs among other options. Paying in stores, sending or receiving
+  transfers, paying in groups or withdrawing cash from an ATM with your smartphone,
+  are just some of the many possibilities that Changelt offers.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T17:50:39.621Z'
+response_preview: '["STT", "tr-17afd17d2581276f1982a2ee5902bca8"]'
+state: OK
+trace_id: tr-17afd17d2581276f1982a2ee5902bca8
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

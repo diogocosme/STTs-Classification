@@ -1,0 +1,21 @@
+execution_duration_ms: 364
+request_preview: '{"solution_name": "INTEGRATED CAPACITY MANAGEMENT FOR PRIVATE AND
+  PUBLIC PREMISES", "solution_description": "<div>Using overhead cameras and artificial
+  intelligence software,  this solution provides information on the footfall and  occupancy
+  of a building. It includes all the necessary elements  for its roll out:</div><div><br>•  Specialised
+  high-precision people-counting cameras with  automatic elimination of redundant
+  information<br>•  Real-time access by the manager to the data via mobile  device
+  (phone/tablet) or PC<br>•  Automatic sending of footfall reports by email<br>•  Alert
+  on system failures<br>• Electronic network<br>• Installation and start up of equipment<br>•
+  Technical management<br>• For three years: software licenses, remote preventative
+  and  corrective maintenance, telephone and remote support and  access to data via
+  APIs or daily sending of data via email<br>• Training workshop</div><div><br>• The
+  counting devices have a five-year manufacturer''s  guarantee<br>• Co...'
+request_time: '2026-01-15T17:50:01.767Z'
+response_preview: '["STT", "tr-78df3779d69faa89c9cae275666ae561"]'
+state: OK
+trace_id: tr-78df3779d69faa89c9cae275666ae561
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

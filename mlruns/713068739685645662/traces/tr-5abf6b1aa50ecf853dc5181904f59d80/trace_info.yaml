@@ -1,0 +1,12 @@
+execution_duration_ms: 898
+request_preview: '{"solution_name": "TECHNOLOGICAL SOLUTION Comprehensive tourist
+  experiences", "solution_description": "<p>consumption of information in various
+  formats.</p>\n<p> </p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:46.038Z'
+response_preview: '["STT", "tr-5abf6b1aa50ecf853dc5181904f59d80"]'
+state: OK
+trace_id: tr-5abf6b1aa50ecf853dc5181904f59d80
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

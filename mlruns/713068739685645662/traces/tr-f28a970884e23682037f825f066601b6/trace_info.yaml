@@ -1,0 +1,12 @@
+execution_duration_ms: 814
+request_preview: '{"solution_name": "OK my hotel", "solution_description": "<p> Artificial
+  intelligence system for the interrelation between tourist establishments and their
+  clients.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:09:13.130Z'
+response_preview: '["STT", "tr-f28a970884e23682037f825f066601b6"]'
+state: OK
+trace_id: tr-f28a970884e23682037f825f066601b6
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

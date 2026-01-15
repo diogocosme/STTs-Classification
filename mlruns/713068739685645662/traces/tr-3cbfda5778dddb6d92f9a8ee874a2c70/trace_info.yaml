@@ -1,0 +1,15 @@
+execution_duration_ms: 538
+request_preview: '{"solution_name": "Transvia Onsite", "solution_description": "<p>This
+  technological solution consists of a virtual platform for the management of events,
+  congresses, seminars, conferences and corporate meetings.</p>\n<p> With Transvia
+  Onsite, companies will be able to optimize the resources necessary for their events,
+  make inquiries and manage the status of their reservations and services online and
+  immediately.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:48.721Z'
+response_preview: '["STT", "tr-3cbfda5778dddb6d92f9a8ee874a2c70"]'
+state: OK
+trace_id: tr-3cbfda5778dddb6d92f9a8ee874a2c70
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,15 @@
+execution_duration_ms: 6684
+request_preview: '{"solution_name": "Tixalia API", "solution_description": "<p>Powerful
+  API for integration and automation at NO ADDITIONAL COST.</p>\n<p> With a single
+  integration, you will access all the products integrated into Tixalia.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T18:12:14.630Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-348fe449d0c43737401c6458fc5c0a33"]'
+state: OK
+trace_id: tr-348fe449d0c43737401c6458fc5c0a33
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

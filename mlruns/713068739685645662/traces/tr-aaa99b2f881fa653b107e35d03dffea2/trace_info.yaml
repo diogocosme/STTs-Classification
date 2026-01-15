@@ -1,0 +1,18 @@
+execution_duration_ms: 344
+request_preview: '{"solution_name": "GVSIG MOBILITY: MULTIMODAL ROUTE PLANNER", "solution_description":
+  "<p>Solution aimed at promoting sustainable mobility. It includes the web solution
+  (geoportal and management platform) and apps for Android and iOS.</p>\n<p>It features
+  tools to calculate routes with options to select different modes of transport (urban
+  and interurban bus, commuter, long- distance, metro, tram, bike sharing, own bicycle,
+  walking, taxi), including options such as time of trip, maximum transfers, maximum
+  walking time, etc.</p>\n<p>It considers the business logic with travel restrictions
+  between different operators and allows access to the information they provide: stops,
+  schedules, etc.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:32.707Z'
+response_preview: '["STTs", "tr-aaa99b2f881fa653b107e35d03dffea2"]'
+state: OK
+trace_id: tr-aaa99b2f881fa653b107e35d03dffea2
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

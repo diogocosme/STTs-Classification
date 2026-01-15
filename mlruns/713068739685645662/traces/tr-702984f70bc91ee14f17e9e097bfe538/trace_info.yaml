@@ -1,0 +1,20 @@
+execution_duration_ms: 253
+request_preview: '{"solution_name": "Development of Strategic Plans and DTI together
+  with the implementation of Smart Office DTI and Technical Offices European Funds",
+  "solution_description": "<p>Development and implementation of strategic plans and
+  directors of smart tourism, based on diagnoses carried out by SEGITTUR and in the
+  case of the Valencian Community, on the self-diagnosis established by Invat·tur.</p>\n<p>
+  Its approach is governed by the UNE 178501 standard, which establishes a comprehensive
+  DTI (Smart Tourist Destination) management system. In addition, it offers analysis,
+  development and writing services for tourism sustainability plans. These plans are
+  designed to meet the requirements of the ordinary calls of the Secretary of State
+  for Tourism, as well as the extraordinary calls of the Next Generation European
+  funds.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:58.740Z'
+response_preview: '["STI", "tr-702984f70bc91ee14f17e9e097bfe538"]'
+state: OK
+trace_id: tr-702984f70bc91ee14f17e9e097bfe538
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,17 @@
+execution_duration_ms: 681
+request_preview: '{"solution_name": "ForwardKeys Nexus", "solution_description": "<p>Most
+  advanced travel business intelligence (BI) solution.</p>\n<p> The comprehensive
+  platform is suitable for business analysts or marketers to analyze the complete
+  perspective on the impact of travelers on their destination. It offers fl exibility
+  and power with respect to the type of analysis that can be performed and also great
+  granularity and detail; Its level of sophistication requires a degree of knowledge
+  to be able to start using it, the training of which will be provided by the company.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:49.943Z'
+response_preview: '["STT", "tr-4459b2ecd792a2bb63adedefac4c86d5"]'
+state: OK
+trace_id: tr-4459b2ecd792a2bb63adedefac4c86d5
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

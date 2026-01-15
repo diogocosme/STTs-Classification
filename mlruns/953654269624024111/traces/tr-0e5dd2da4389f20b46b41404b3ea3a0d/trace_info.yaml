@@ -1,0 +1,17 @@
+execution_duration_ms: 10449
+request_preview: '{"solution_name": "SMARTBRIDGE - MODBUS TO LORAWAN GATEWAY", "solution_description":
+  "<div>Smartbridge stands out for:</div><div><br>•  Providing easy <b>connectivity
+  to the LoRaWAN network</b> <br>•  <b>Automatically redirecting data to the LoRaWAN
+  network</b> All  that''s required is to configure the Modbus addresses in the  mobile
+  app and upload them to Smartbridge.   </div><div><b>Areas of application: </b><br>Smartbridge
+  enables communication via LoRaWAN with  equipment such as:</div><div><br>•  Sensors<br>•  Complex
+  measurement systems<br>•  Alarm panels, PLC or any device with a serial interface<br>•  Modbus
+  electrical energy meters<br>•  Modbus flow meters</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:12:55.434Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution"]}, "tr-0e5dd2da4389f20b46b41404b3ea3a0d"]'
+state: OK
+trace_id: tr-0e5dd2da4389f20b46b41404b3ea3a0d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

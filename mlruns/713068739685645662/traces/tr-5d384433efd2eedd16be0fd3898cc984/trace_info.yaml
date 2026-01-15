@@ -1,0 +1,22 @@
+execution_duration_ms: 460
+request_preview: '{"solution_name": "AIR QUALITY IN THE CITY", "solution_description":
+  "<p>Equipment for measuring air quality in certified tourist destinations for <b>Indicative
+  Measurementsaccording to European Air Quality Directive 2008/50/EC, </b>and<b> maps
+  of dispersion of air quality.</b></p>\n<p>The equipment measures very precisely
+  the main gases and particles that affect the air quality of cities: <b>NO2, O3,
+  SO2, CO, PM2.5, PM10, temperature, pressure and relative humidity. </b> The information
+  is sent to a <b>management platform</b>, where the levels can be consulted. The
+  data can also be <b>integrated into city platforms or tourism CRM</b> and can be
+  displayed on information panels for tourists.</p>\n<p>With the data from the air
+  quality meters, the topography of the city, the weather data and the behaviour of
+  traffic, a high- resolution, real-time <b>dispersion map of air quality is created</b>,
+  with a precision of 5 metres and 1 hour. With this model it is possible to know
+  <b>how each ...'
+request_time: '2026-01-15T16:08:23.995Z'
+response_preview: '["STT", "tr-5d384433efd2eedd16be0fd3898cc984"]'
+state: OK
+trace_id: tr-5d384433efd2eedd16be0fd3898cc984
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

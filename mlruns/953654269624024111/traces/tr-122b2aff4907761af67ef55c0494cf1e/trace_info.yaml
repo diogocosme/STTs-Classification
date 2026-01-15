@@ -1,0 +1,14 @@
+execution_duration_ms: 43727
+request_preview: '{"solution_name": "LIVING CEUTA", "solution_description": "<p>Cross-functional
+  platform to buy and manage bookings. It unifies leisure and activities in a single
+  location, while different entities and companies can manage their content and bookings,
+  and receive payments.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:04:49.819Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Partial Digital Experience"]}, "tr-122b2aff4907761af67ef55c0494cf1e"]'
+state: OK
+trace_id: tr-122b2aff4907761af67ef55c0494cf1e
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

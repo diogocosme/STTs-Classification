@@ -1,0 +1,22 @@
+execution_duration_ms: 365
+request_preview: '{"solution_name": "DEVELOPMENT OF VIRTUAL ASSISTANTS", "solution_description":
+  "<p>Development of <b>virtual assistants</b> that combine digital support with human
+  support and static information to offer the best service to citizens, providing
+  the best user experience and a 24/7 service.</p>\n<p>Able to attend to more than
+  15,000 consultations daily with a 97% effectiveness in the responses, and all in
+  real time and with a completely human appearance.</p>\n<p>The main <b>advantages</b>
+  are as follows:</p>\n<ol>\n<li>Assistance design is done visually by moving objects
+  in a  fundamentally graphical application that allows reasoning according to the
+  ultimate meaning of the user''s needs.</li>\n<li>Capacity for developed dialogue.
+  If it receives complete information about the topic of interest, it will provide
+  the information designed, and if it receives partial information, it will proactively
+  request it using an appropriate dialogue.</li>\n<li>If the assistant is waiting
+  for a particu...'
+request_time: '2026-01-15T17:50:14.494Z'
+response_preview: '["STT", "tr-ef7dd93fc82e6c14addd8bc2d3a0b559"]'
+state: OK
+trace_id: tr-ef7dd93fc82e6c14addd8bc2d3a0b559
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

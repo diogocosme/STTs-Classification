@@ -1,0 +1,21 @@
+execution_duration_ms: 354
+request_preview: '{"solution_name": "LoRaWAN - BOSCH PARKING SPACE MANAGEMENT DISTRIBUTED
+  BY AONCHIP", "solution_description": "<div>The new Bosch <b>parking sensor</b> makes
+  its possible for cities  to efficiently manage parking spaces. The use of parking  sensors
+  reduces costs, increases income from tariffs and lays  the foundations for innovative
+  services for the public and the  economy.</div><div>The Parking Lot Sensor (PLS)
+  detects and provides information  on parking space occupancy, enabling active parking  management
+  functions, such as searching, browsing and  booking. The easy to adapt retrofit
+  sensor solution for off-street  parking is installed within minutes.</div><div>It
+  uses the discretionary LoRaWAN protocol for wireless  communication and can therefore
+  be integrated easily into  any Smart City project. Bosch not only offers one of
+  the most  innovative parking sensors on the market, but also provides  personal
+  experts to resolve any queries that may arise.</div>", "output_format": "jso...'
+request_time: '2026-01-15T16:07:50.973Z'
+response_preview: '["STT", "tr-0bf78218195b7503c1642b3b0cb42610"]'
+state: OK
+trace_id: tr-0bf78218195b7503c1642b3b0cb42610
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

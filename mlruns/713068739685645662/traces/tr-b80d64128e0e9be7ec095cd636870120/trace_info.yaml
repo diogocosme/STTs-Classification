@@ -1,0 +1,15 @@
+execution_duration_ms: 520
+request_preview: '{"solution_name": "Y Beach", "solution_description": "<p> Y Beach
+  is a service that consists of the creation of a personalized website or App for
+  booking appointments at beaches or swimming pools.</p>\n<p> With Y Beach, destinations
+  have an access control and capacity management system in these spaces, also having
+  access to obtaining data and reports on how users behave.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:08:54.499Z'
+response_preview: '["STT", "tr-b80d64128e0e9be7ec095cd636870120"]'
+state: OK
+trace_id: tr-b80d64128e0e9be7ec095cd636870120
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

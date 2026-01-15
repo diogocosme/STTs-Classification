@@ -1,0 +1,20 @@
+execution_duration_ms: 476
+request_preview: '{"solution_name": "BUS OPERATIVE", "solution_description": "<div>Bus
+  Operative has been developed taking into account  the present and future needs of
+  customers and end-users  when using a tour bus. It is a complete <b>smart travel
+  system</b>  comprised of three modules aimed at covering specific  needs: Bus2Monitor
+  in the company, Bus2App for the  passengers and Bus2OnBoard for the bus drivers.</div><div>Some
+  of the <b>advantages</b> of Bus Operative are:</div><div><br>•  It provides information
+  about timetables, stops, routes, etc.<br>•  Users will be able to see where they
+  are in the city at any  time, as well as the experiences and events going on  around
+  them.<br>•  Users can also find out how far away the nearest bus stop  or bus is.<br>•  Operation
+  planning (routes, schedules, stops, etc.)<br>•  Real-time operation management</div><div>Moreover,
+  Bus Operative is currently active in Spain and  abroad, in locations such as:</div><div><br>•  Dubai<br>•  Seville<br>•  Malaga<br>•...'
+request_time: '2026-01-15T17:49:57.467Z'
+response_preview: '["STT", "tr-07ac3e48aaeb3f3cbd3b5a3b00bed0cd"]'
+state: OK
+trace_id: tr-07ac3e48aaeb3f3cbd3b5a3b00bed0cd
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

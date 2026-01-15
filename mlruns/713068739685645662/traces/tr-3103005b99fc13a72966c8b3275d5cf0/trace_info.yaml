@@ -1,0 +1,21 @@
+execution_duration_ms: 5639
+request_preview: '{"solution_name": "DINYCONT", "solution_description": "<div><b>By
+  means of an automatic people counter</b>, DinyCONT offers  accurate, real-time information
+  on people flow and the  occupancy of a particular area, both indoors and outdoors,  managing
+  capacity levels. The data are registered in a cloud- based server for subsequent
+  consultation and for obtaining  historical reports. For this, and depending on the
+  particular  needs of each customer, different versions of the same  product are
+  offered:</div><div><b>DINYCONT - Inflow of people</b><br>For obtaining information
+  on footfall in a determined area  (people that pass through this area). This information  provides
+  statistical data on average visitor stays, peak times,  inflow/sales ratios, etc.
+  It also enables the linking of data  between different areas, for example, how many
+  people enter  with respect to people passing by the establishment, the  show window,
+  the display. All the data is shown in real time.</div><div><b>DINYCONT...'
+request_time: '2026-01-15T14:19:53.147Z'
+response_preview: '["STT", "tr-3103005b99fc13a72966c8b3275d5cf0"]'
+state: OK
+trace_id: tr-3103005b99fc13a72966c8b3275d5cf0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

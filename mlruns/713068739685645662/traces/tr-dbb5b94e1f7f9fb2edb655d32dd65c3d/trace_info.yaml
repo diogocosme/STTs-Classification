@@ -1,0 +1,21 @@
+execution_duration_ms: 670
+request_preview: '{"solution_name": "DRAFTING AND IMPLEMENTATION OF SMART DESTINATION
+  AND STRATEGIC TOURISM PLANS", "solution_description": "<div><b>Development and implementation
+  of smart tourism  management plans</b> based on SEGITTUR self-assessment  and, in
+  the case of the Region of Valencia, self-assessment  as defined by Invattur. Development
+  of plans in line with the  UNE 178501 standard: Smart Tourism Destination Integrated  Management
+  System.</div><div><b>Phases:</b><br>•  Initial analysis<br>•  Smart Destination
+  self-assessment<br>•  Social participation<br>•  Establishing key programme areas<br>•  Setting
+  up proposals and actions in the following areas:  governance, sustainability, accessibility,
+  innovation,  online marketing, information systems, smart tourism and  connectivity.</div><div>The
+  plans developed must comply with the following <b>governing principles</b>:<br>•
+  Comprehensive perspective in line with the cross-cutting  nature of tourism<br>•
+  Innovative, competitive and profitabl...'
+request_time: '2026-01-15T16:07:52.745Z'
+response_preview: '["STI", "tr-dbb5b94e1f7f9fb2edb655d32dd65c3d"]'
+state: OK
+trace_id: tr-dbb5b94e1f7f9fb2edb655d32dd65c3d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

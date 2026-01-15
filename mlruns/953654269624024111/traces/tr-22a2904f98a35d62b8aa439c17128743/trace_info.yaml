@@ -1,0 +1,16 @@
+execution_duration_ms: 3864
+request_preview: '{"solution_name": "PPC / Social Ads", "solution_description": "<p>Design
+  of immediate visibility strategies to accelerate business objectives.</p>\n<p> Through
+  PPC campaigns you can be visible to the target audience of a business or company,
+  quickly and effectively, achieving a high conversion rate. At AgenciaSEO.eu they
+  optimize these campaigns to achieve a positive and fast return on investment.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T18:19:09.173Z'
+response_preview: '[{"categories": ["Pre Consumption", "Consumption", "Post Consumption",
+  "Partial Digital Experience"]}, "tr-22a2904f98a35d62b8aa439c17128743"]'
+state: OK
+trace_id: tr-22a2904f98a35d62b8aa439c17128743
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

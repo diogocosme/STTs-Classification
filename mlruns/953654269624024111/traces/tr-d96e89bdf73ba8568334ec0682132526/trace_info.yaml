@@ -1,0 +1,14 @@
+execution_duration_ms: 21385
+request_preview: '{"solution_name": "Agenda Cultural", "solution_description": "<p>Personalized
+  website that encompasses the entire leisure offer of a city, both private and public,
+  integrated into a platform for ticket sales, capacity control and space reservation.</p>\n<p></p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T18:11:16.990Z'
+response_preview: '[{"categories": ["Deployment", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Partial Digital Experience"]}, "tr-d96e89bdf73ba8568334ec0682132526"]'
+state: OK
+trace_id: tr-d96e89bdf73ba8568334ec0682132526
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

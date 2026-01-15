@@ -1,0 +1,14 @@
+execution_duration_ms: 12789
+request_preview: '{"solution_name": "Training in Artificial Intelligence", "solution_description":
+  "<p> Sciling offers in-company training sessions with the objective that the management
+  and management staff of an organization understand the potential and technological
+  foundations of artificial intelligence.</p>\n<p> Because a decision without information
+  is random.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:41:24.576Z'
+response_preview: '[{"categories": ["Maintenance/Evolution"]}, "tr-28e936e0c5ccb0029a580349d306eb7e"]'
+state: OK
+trace_id: tr-28e936e0c5ccb0029a580349d306eb7e
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

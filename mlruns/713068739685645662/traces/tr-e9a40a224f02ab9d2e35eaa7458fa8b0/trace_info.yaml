@@ -1,0 +1,15 @@
+execution_duration_ms: 604
+request_preview: '{"solution_name": "AI User Profiling", "solution_description": "<p>Given
+  the foreseeable disappearance of cookies as a tracking method, they have developed
+  a user classification system on tourist portals based on activity and the correlation
+  of actions, dynamically profiling users in order to optimize marketing and sales
+  campaigns. crossover and other services in which segmentation adds value.</p>\n<p></p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:42.470Z'
+response_preview: '["STT", "tr-e9a40a224f02ab9d2e35eaa7458fa8b0"]'
+state: OK
+trace_id: tr-e9a40a224f02ab9d2e35eaa7458fa8b0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

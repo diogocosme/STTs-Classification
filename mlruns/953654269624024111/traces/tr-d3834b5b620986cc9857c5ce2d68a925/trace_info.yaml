@@ -1,0 +1,21 @@
+execution_duration_ms: 2794
+request_preview: '{"solution_name": "360 IT SERVICES", "solution_description": "<div>This
+  solution is based on:</div><div><b>Consultancy:</b><br>•  IT consultancy: shaping
+  an action plan, designing the  deployment of actions and quantifying it economically
+  to  integrate it with guarantees in an annual budget<br>•  Technical office: if
+  an action plan is already available and  support is needed for deployment, this
+  solution helps to  carefully choose the technologies that could be of best  interest
+  to the project and that meet the actions defined in  the time committed<br>•  Drafting
+  tenders: if the technical capacity is not available,  this solution offers the preparation
+  of tenders to bid </div><div><b>Cybersecurity:</b><br>•  Technical auditing: services
+  intended for implementing  security audits of a technical nature to analyse and  establish
+  the actual level of security<br>•  Incident management: information security incident  management
+  services, intended to prevent and detect  security incident ...'
+request_time: '2026-01-15T17:56:29.564Z'
+response_preview: '[{"categories": ["Not applicable"]}, "tr-d3834b5b620986cc9857c5ce2d68a925"]'
+state: OK
+trace_id: tr-d3834b5b620986cc9857c5ce2d68a925
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

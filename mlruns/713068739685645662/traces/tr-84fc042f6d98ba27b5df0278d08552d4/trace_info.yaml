@@ -1,0 +1,21 @@
+execution_duration_ms: 1448
+request_preview: '{"solution_name": "TRAINING AND WORKSHOPS FOR SMART TOURIST DESTINATION
+  MANAGERS", "solution_description": "<div>The <b>Escuela de Inteligencia Turística</b>
+  (School of Tourism  Intelligence) was founded on a philosophy of public-private  collaboration
+  across all activities in the tourism sector. For  this reason, they have formed
+  alliances with MTA CONNECT,  an association that offers design and support services
+  in  institutional, business and academic spheres. </div><div>All the courses have
+  been created with theoretical/ practical examples of real experiences of implementing
+  DTI  transformation processes.</div><div>The training offer is adapted to the real
+  needs of the tourism  sector, offering training in new professional profiles, supporting  the
+  competitiveness of tourist organisations and destinations.</div><div><br>•  Course
+  on Smart Destination Management<br>•  Course on Standardised Tourism Intelligence
+  Systems<br>•  Course on Indicators and Tools for Smart Destinations<br...'
+request_time: '2026-01-15T17:50:09.717Z'
+response_preview: '["STI", "tr-84fc042f6d98ba27b5df0278d08552d4"]'
+state: OK
+trace_id: tr-84fc042f6d98ba27b5df0278d08552d4
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,14 @@
+execution_duration_ms: 349
+request_preview: '{"solution_name": "DTI Smart Tourism Master Plans", "solution_description":
+  "<p> Drafting DTI plans for tourist destinations that facilitate the development
+  of a strategy focused on digitalization and allow strategic decision-making through
+  analysis, diagnosis and management of tourist data.</p>\n<p></p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T17:50:42.668Z'
+response_preview: '["STI", "tr-a634d56ad92bc5457250317cd245751d"]'
+state: OK
+trace_id: tr-a634d56ad92bc5457250317cd245751d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

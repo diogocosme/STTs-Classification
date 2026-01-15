@@ -1,0 +1,20 @@
+execution_duration_ms: 946
+request_preview: '{"solution_name": "REGIONAL MARKETING PLAN", "solution_description":
+  "<p>CA&Asociados helps in the process of reflection on <b>strategy and actions for
+  the positioning of a tourist destination</b>. With participatory formats, they have
+  carried out numerous strategic planning projects, an area where proximity and independence
+  - with total neutrality in the selection of suppliers and technologies - are key
+  to providing a good service.</p>\n<p>They offer assistance at <b>every stage of
+  management</b>: – from strategic planning, selecting priority products and markets,
+  establishing the right positioning, to defining a technology strategy or \"martech\".
+  CA&Asociados are pioneers in the publication of the first Marketing Tech Stack for
+  a Tourism Authority in Spain.</p>\n<p>In addition, they provide technical assistance
+  in administrative contracting processes.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:22.399Z'
+response_preview: '["Consulting Service", "tr-13a1eabb76ab386c008d2edc4f4626d9"]'
+state: OK
+trace_id: tr-13a1eabb76ab386c008d2edc4f4626d9
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

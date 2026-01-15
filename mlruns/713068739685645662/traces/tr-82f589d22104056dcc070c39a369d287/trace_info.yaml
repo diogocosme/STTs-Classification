@@ -1,0 +1,13 @@
+execution_duration_ms: 415
+request_preview: '{"solution_name": "ForwardKeys API", "solution_description": "<p>
+  Solution so that developers can automate the extraction of the most relevant information
+  programmatically and inject it into their own dashboards, reports and applications.</p>\n<p></p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:50.837Z'
+response_preview: '["STT", "tr-82f589d22104056dcc070c39a369d287"]'
+state: OK
+trace_id: tr-82f589d22104056dcc070c39a369d287
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,15 @@
+execution_duration_ms: 5455
+request_preview: '{"solution_name": "Qualified data platform", "solution_description":
+  "<p> The unBlock app is capable of distinguishing who is scanning you and offering
+  you content related to your interests.</p>\n<p> That is, from the same QR, two people
+  will obtain different information, depending on their tastes.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:36:38.078Z'
+response_preview: '[{"categories": ["Pre Consumption", "Consumption", "Partial Digital
+  Experience"]}, "tr-4136c6f21752533d9aa86f34bd7c7913"]'
+state: OK
+trace_id: tr-4136c6f21752533d9aa86f34bd7c7913
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

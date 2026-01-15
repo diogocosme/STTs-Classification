@@ -1,0 +1,21 @@
+execution_duration_ms: 433
+request_preview: '{"solution_name": "Immersive Hotel", "solution_description": "<p>Innovative
+  technological tool that transforms the main website of tourist establishments into
+  a digital twin.</p>\n<p> It offers an immersive tour in high resolution, without
+  stereotypical routes, allowing free navigation for guests. Tool of great value both
+  for the hotel pre-booking channel and for the customer experience. It is affordable
+  and does not require integration with a hotel management system (PMS). It is responsive
+  and multi-platform, which guarantees universal accessibility to every corner of
+  the establishment. A sustainable project that has an investment in its own technology.
+  This immersive and personalized experience builds customer loyalty, increases direct
+  sales of the establishment and enriches the user experience, thus supporting the
+  objectives of the marketing department and the revenue team. It contributes to enhancing
+  the establishment''s brand and gives the possibility of integrating a Digital To...'
+request_time: '2026-01-15T16:09:17.908Z'
+response_preview: '["STT", "tr-580c95a15f4f1290a4879ba406df8c82"]'
+state: OK
+trace_id: tr-580c95a15f4f1290a4879ba406df8c82
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

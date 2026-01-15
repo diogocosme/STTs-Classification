@@ -1,0 +1,22 @@
+execution_duration_ms: 12191
+request_preview: '{"solution_name": "Seeketing - Mobility and user behavior", "solution_description":
+  "<p> The Seeketing solution allows measuring the flows of human traffic between
+  different points of a locality, allowing to validate the effectiveness of the actions
+  implemented by the municipality to redirect traffic to the planned areas.</p>\n<p>
+  Likewise, these metrics will help the planning of public investments (transportation,
+  municipal facilities, etc. The project is based on the installation of SEEKETING
+  NODES hardware at exterior or interior points covering the specified areas, according
+  to the installation points where there is electricity and communications supply.
+  This service also has a system for analyzing the information collected by the NODES,
+  and a platform capable of collecting personal data provided by visitors who wish
+  to do so, and sending messages by proximity to said users. visitors via SMS or E-Mail.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T18:08:58.977Z'
+response_preview: '[{"categories": ["Maintenance/Evolution", "Partial Digital Experience"]},
+  "tr-7d58da5ff7e0cc5242e6bc0544479672"]'
+state: OK
+trace_id: tr-7d58da5ff7e0cc5242e6bc0544479672
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

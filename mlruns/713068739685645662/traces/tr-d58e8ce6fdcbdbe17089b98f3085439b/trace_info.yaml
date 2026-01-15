@@ -1,0 +1,15 @@
+execution_duration_ms: 501
+request_preview: '{"solution_name": "Event Management Program", "solution_description":
+  "<p> Onsite''s Event Management program allows you to manage registrations, accommodations,
+  visits, communications and payments for attendees at a conference or event.</p>\n<p>
+  With this platform it is possible to create exhaustive reports for each event and
+  obtain detailed information in real time regarding registrations, requests and payments.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:49.801Z'
+response_preview: '["STT", "tr-d58e8ce6fdcbdbe17089b98f3085439b"]'
+state: OK
+trace_id: tr-d58e8ce6fdcbdbe17089b98f3085439b
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

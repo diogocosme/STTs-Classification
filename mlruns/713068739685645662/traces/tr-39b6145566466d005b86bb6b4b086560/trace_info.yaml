@@ -1,0 +1,19 @@
+execution_duration_ms: 417
+request_preview: '{"solution_name": "DIGITALISATION OF SPACES AND EXTERIOR VIRTUAL
+  TOURS WITH LASER", "solution_description": "<p>Allard Producciones has the latest
+  laser technology in virtual reality for the renderisation of outdoor and indoor
+  spaces.</p>\n<p>They can offer a virtual tour of beaches, mountain routes and offer
+  them on your website, stand at fairs or social platforms.</p>\n<p>A widely used
+  resource is the digitalisation of the historical centre and showing the streets,
+  shops and services in the area. This tour can be fed with multimedia information,
+  videos, links, photos, and descriptions to generate a complete experience.</p>\n<p>Football
+  fields, castles, museums, exhibitions. Everything within reach of a single click
+  and anywhere in the world.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:29.443Z'
+response_preview: '["STT", "tr-39b6145566466d005b86bb6b4b086560"]'
+state: OK
+trace_id: tr-39b6145566466d005b86bb6b4b086560
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

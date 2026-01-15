@@ -1,0 +1,17 @@
+execution_duration_ms: 4257
+request_preview: '{"solution_name": "IoT CONSULTANCY", "solution_description": "<div><b>Planning,
+  introduction and implementation of IoT projects  centred on LPWAN technologies</b>
+  (Low Power Wide Area  Networks), as well as training and consultancy, the roll  out
+  of public/private networks and vertical or customised  IoT solutions, and the sale
+  and distribution of associated  hardware (online shop and personalised bulk sales).</div>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:20:46.591Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-6f94522c3bd753880e4369ad59d8d3b8"]'
+state: OK
+trace_id: tr-6f94522c3bd753880e4369ad59d8d3b8
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

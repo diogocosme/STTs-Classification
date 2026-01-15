@@ -1,0 +1,21 @@
+execution_duration_ms: 5588
+request_preview: '{"solution_name": "CSV ANALYSIS FOR TOURISM PROJECTS. MATERIALITY
+  AND STAKEHOLDER ANALYSIS", "solution_description": "<div>CSV analysis aims to <b>obtain
+  profiles of local communities and  groups of interest</b> that may be affected,
+  or that have direct  or indirect interests in the activities and projects a company,  organisation
+  or public body may carry out.   The <b>risks, needs, expectations and opportunities</b>
+  of different  local stakeholders are identified and understood, with the aim  of
+  getting to know the relevant aspects on which action can  subsequently be taken.  </div><div>The
+  fundamental objective of the Creating Shared Value (CSV)  philosophy is to obtain
+  proposals for initiatives that meet local  needs, minimise risks and create value
+  for both the company/ organisation/body and the local communities, including them  in
+  the local action plan, known as the CSV plan.</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:59:38.559Z'
+response_preview: '[{"categories": ["Deployment", "Operation", "Maintenance/Evolution"]},
+  "tr-676051bae4f32d8c3b3e79d71a139472"]'
+state: OK
+trace_id: tr-676051bae4f32d8c3b3e79d71a139472
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

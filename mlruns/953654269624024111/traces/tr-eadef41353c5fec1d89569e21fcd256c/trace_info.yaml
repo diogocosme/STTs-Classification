@@ -1,0 +1,21 @@
+execution_duration_ms: 4221
+request_preview: '{"solution_name": "Gulp", "solution_description": "<p> Glop is a
+  management and point of sale software for hospitality, with more than 16.</p>\n<p>000
+  licenses sold, which automates sales management such as taking orders at the table,
+  delivery orders (Globo, Just Eat, etc.), own store, digital menu, self-order kiosks
+  and sends the orders to the kitchen for its management (KDS). It organizes the service
+  and the waiters, the order of the dishes and the management of the tables and allows
+  the customer to pay the bill from their mobile phone through a QR code printed on
+  the bill receipt, reducing waiting times for the customer and improving employee
+  operations. Manage purchasing processes, orders from suppliers, inventories and
+  invoices to know the cost of production, margins and profits. Available for tablets
+  and touch terminals.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:38:53.299Z'
+response_preview: '[{"categories": ["Deployment", "Operation", "Maintenance/Evolution",
+  "Partial Digital Experience"]}, "tr-eadef41353c5fec1d89569e21fcd256c"]'
+state: OK
+trace_id: tr-eadef41353c5fec1d89569e21fcd256c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

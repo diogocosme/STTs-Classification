@@ -1,0 +1,21 @@
+execution_duration_ms: 406
+request_preview: '{"solution_name": "MANAGEMENT OF TOURIST DESTINATION MANAGEMENT
+  ENTITIES", "solution_description": "<p>Comprehensive management of tourist destinations
+  based on governance and sustainability, creating participation structures for tourism
+  agents and implementing high added-value projects. These projects will promote and
+  position the destination in the tourism sphere, and generate wealth and attract
+  quality tourism.</p>\n<ul>\n<li>Design of the destination''s development goal-based
+  roadmap. Technical, administrative and strategic project coordination in order to
+  achieve the expected results within the expected deadlines and according to the
+  budgeted resources.</li>\n<li>Implementation of development projects involving all
+  internal and external agents.</li>\n<li>Technical coordination, approving the actions
+  within the established deadlines and performing follow-up and assessment.</li>\n<li>Administrative-financial
+  coordination, monitoring the recruitment and justification process.</li>\...'
+request_time: '2026-01-15T16:08:18.529Z'
+response_preview: '["STI", "tr-a9c4d9f785f3a5cdf308692569fd145f"]'
+state: OK
+trace_id: tr-a9c4d9f785f3a5cdf308692569fd145f
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,17 @@
+execution_duration_ms: 3131
+request_preview: '{"solution_name": "Development of customized Artificial Intelligence
+  products and projects", "solution_description": "<p> Development of products based
+  on artificial intelligence tailored to the needs of each client with the objective
+  of extracting predictions and carrying out a comprehensive analysis that allows
+  the development of actions to improve the performance of each business and minimize
+  costs through technology</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:33:28.891Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-cfdfd86bc5a6bc3b6b0e072bc55592c9"]'
+state: OK
+trace_id: tr-cfdfd86bc5a6bc3b6b0e072bc55592c9
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

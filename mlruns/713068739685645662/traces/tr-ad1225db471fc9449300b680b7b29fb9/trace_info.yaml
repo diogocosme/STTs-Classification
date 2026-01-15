@@ -1,0 +1,20 @@
+execution_duration_ms: 491
+request_preview: '{"solution_name": "CONVERSION OF TEXTS TO EASY READ FORMAT", "solution_description":
+  "<div>Communication, and specifically the <b>creation of content that  is understandable
+  to a diverse range of people</b>, is a need  that benefits everyone. Not only does
+  it improve accessibility  for people with intellectual disabilities, it also improves
+  it  for older people affected by age-related cognitive decline,  the immigrant population
+  with lower language proficiency,  people with low educational attainment who cannot
+  read or  write and, by extension, the whole population when faced  with specialised
+  texts of technical complexity.</div><div>Puntodis adapt texts to easy-read formats.
+  </div><div>This is essential for a wide range of types of media: tourism  training
+  campaigns, travel guides, information for travellers,  etc.</div>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:08:07.440Z'
+response_preview: '["STT", "tr-ad1225db471fc9449300b680b7b29fb9"]'
+state: OK
+trace_id: tr-ad1225db471fc9449300b680b7b29fb9
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

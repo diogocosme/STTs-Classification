@@ -1,0 +1,13 @@
+execution_duration_ms: 233
+request_preview: '{"solution_name": "EventData", "solution_description": "<p>Different
+  products are available depending on the sector, for Tourism there would be Radar
+  Tourism (destinations) and Radar Hospitality (hotel sector).</p>\n<p></p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:08:50.459Z'
+response_preview: '["STTs", "tr-20f42a1add0233956dff08b12f087ef7"]'
+state: OK
+trace_id: tr-20f42a1add0233956dff08b12f087ef7
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

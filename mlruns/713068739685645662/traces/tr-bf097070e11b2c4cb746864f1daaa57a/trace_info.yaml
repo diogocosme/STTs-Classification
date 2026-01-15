@@ -1,0 +1,21 @@
+execution_duration_ms: 908
+request_preview: '{"solution_name": "PLAYVISIT", "solution_description": "<div>PlayVisit
+  is reinventing the ways in which cities are visited  through technology, gamification
+  and augmented reality. </div><div>Thanks to its platform, tourist guides, destinations,
+  public  authorities and creators can generate passive income  through the creation
+  and marketing of gamified self-guided  visits (City Games).</div><div>The company
+  is a start-up from Barcelona, and aims to help  tourism companies with their digitalisation
+  process.</div><div><b>What value does PlayVisit offer?</b><br>•   PlayVisit STUDIO
+  automates the creation of tours<br>•   Its PlayVisit STORE marketplace monetises
+  tours<br>•   It integrates augmented reality content</div><div>PlayVisit offers
+  a SaaS platform where its clients can easily  create and monetise virtual gamified
+  tours (City Games)  without the need for programming knowledge, integrating  advanced
+  technologies such as geolocation and augmented  reality (using third-party technol...'
+request_time: '2026-01-15T16:08:05.668Z'
+response_preview: '["STT", "tr-bf097070e11b2c4cb746864f1daaa57a"]'
+state: OK
+trace_id: tr-bf097070e11b2c4cb746864f1daaa57a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

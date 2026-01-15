@@ -1,0 +1,14 @@
+execution_duration_ms: 654
+request_preview: '{"solution_name": "Smart QR on any medium and space", "solution_description":
+  "<p> The unBlock app is capable of distinguishing who is scanning you and offering
+  you content related to your interests.</p>\n<p> That is, from the same QR, two people
+  will obtain different information, depending on their tastes.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T17:50:47.165Z'
+response_preview: '["STT", "tr-a4c20d6b3b2bccab56bcd8da477ed848"]'
+state: OK
+trace_id: tr-a4c20d6b3b2bccab56bcd8da477ed848
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

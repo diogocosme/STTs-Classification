@@ -1,0 +1,15 @@
+execution_duration_ms: 901
+request_preview: '{"solution_name": "ACCESSIBILITY STUDY IN THE PROJECT PHASE", "solution_description":
+  "<p>A study is carried out on the <b>accessibility situation in the project phase</b>,
+  in compliance with local, regional, national and international regulations.</p>\n<p>Report
+  on corrective measures at two levels, maintenance and new investments.</p>\n<p>The
+  company acts under national regulations in Spain, the United Kingdom, the United
+  States or most of the LATAM countries.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:27.856Z'
+response_preview: '["STI", "tr-0c0c8f05521deca4437692cf6d79a51f"]'
+state: OK
+trace_id: tr-0c0c8f05521deca4437692cf6d79a51f
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

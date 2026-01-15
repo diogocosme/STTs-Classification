@@ -1,0 +1,21 @@
+execution_duration_ms: 1619
+request_preview: '{"solution_name": "BIOTECHNOLOGY FOR BEACHES", "solution_description":
+  "<div><b>Bioremediation</b> consists of using bacteria and enzymes  to solve contamination
+  or environmental problems. This  technology allows two applications for tourist
+  destinations in  sand and water. </div><div>The application of biotechnology on
+  beaches is centred on  three uses:</div><div><br>1. <b>Elimination of biological
+  remains on dog-friendly  beaches</b>. The bacteria and enzymes act on biological  remains,
+  decomposing the chain compounds into simple  molecules, thus eliminating not only
+  biological remains,  but also odours.</div><div><br>2. <b>Treatment of seaweed</b>.
+  Many town councils pile up the  seaweed that washes up along the coast, generating  unpleasant
+  smells and annoyance to holidaymakers.  Biotechnological treatment makes the seaweed  composting
+  time much quicker, removing larvae,  mosquitoes and, above all, the bad smells from
+  decaying  seaweed.</div><div><br>3. <b>Stains from petroleum ...'
+request_time: '2026-01-15T14:19:59.400Z'
+response_preview: '["STT", "tr-5be7ef5ee44a301b04501e45ec54c3ec"]'
+state: OK
+trace_id: tr-5be7ef5ee44a301b04501e45ec54c3ec
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,22 @@
+execution_duration_ms: 1009
+request_preview: '{"solution_name": "DIGITAL MARKETING FOR TOURIST DESTINATIONS",
+  "solution_description": "<ol>\n<li><b> Website creation and design:</b></li>\n<p>Creation
+  of custom web pages with WordPress.</p>\n<p>They create and design the website for
+  a destination to turn it into an attractive and useful site for its current and
+  potential visitors. They design e-commerce and landing pages for their campaigns.</p>\n<p>The
+  digital transformation goes through basic aspects such as: a corporate digital signature,
+  but in this case they would focus on the web. For example, a website that is not
+  well structured, optimised or designed, with the information in place, and aligned
+  with the destination''s image and values is of no use.</p>\n<li><b>Social media:</b>
+  The functionalities described below are divided into 3 sections that could correspond
+  to the phases of a comprehensive management methodology of social media presence
+  and that go from the <b>initial diagnosis</b>, to <b>establishing indicators and
+  ...'
+request_time: '2026-01-15T16:08:31.306Z'
+response_preview: '["STTs", "tr-c2a3edfe6d62b811d6e2f59919500d65"]'
+state: OK
+trace_id: tr-c2a3edfe6d62b811d6e2f59919500d65
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

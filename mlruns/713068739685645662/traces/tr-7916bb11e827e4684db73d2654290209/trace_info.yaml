@@ -1,0 +1,21 @@
+execution_duration_ms: 962
+request_preview: '{"solution_name": "VIRTUAL COMPETITIVENESS, INNOVATION AND SUSTAINABILITY
+  TRAINING CENTRE", "solution_description": "<div>Inntraining is an online <b>tourism
+  sector training</b> platform that  allows both tourist destinations and private
+  companies to  provide training programmes within an intuitive environment.</div><div>The
+  platform has many different <b>features</b>:</div><div><br>• <b>Personalisation</b>:
+  by using the app, a personalised  environment in line with the destination''s branding
+  can be  set up<br>• <b>Official sponsors</b>: there is a section for official sponsors.  This
+  provides organisations and professional associations  with an extra tool to monetise
+  the available training.<br>• <b>Catalogue of courses and highlighted courses</b>:
+  provides  descriptions of the courses available with the option to  highlight those
+  being considered. This also allows events  and news of interest to the student to
+  be shared.<br>• <b>Teaching staff</b>: descriptions and profiles of the ...'
+request_time: '2026-01-15T17:50:06.714Z'
+response_preview: '["STT", "tr-7916bb11e827e4684db73d2654290209"]'
+state: OK
+trace_id: tr-7916bb11e827e4684db73d2654290209
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,17 @@
+execution_duration_ms: 4728
+request_preview: '{"solution_name": "TECHNICAL OFFICE FOR IMPLEMENTATION AND MONITORING
+  OF TOURIST PLANS", "solution_description": "<p>Design and adoption of mechanisms
+  for the implementation and monitoring of destinations'' tourism strategy and plans
+  and projects; control of action implementation, overseeing the fulfilment of the
+  indicators and assessing their impact.</p>\n<ul>\n<li>Implementation planning.</li>\n<li>Identification
+  and engagement of agents and preparation of participatory scheme.</li>\n<li>Dashboards
+  for the analysis of the degree of execution and impact.</li>\n<li>Contingency plans.</li>\n<li>Social
+  reporting of results.</li>\n</ul>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:19.115Z'
+response_preview: '["STI", "tr-4a1ef69591b60d7b5135cd85eb491532"]'
+state: OK
+trace_id: tr-4a1ef69591b60d7b5135cd85eb491532
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

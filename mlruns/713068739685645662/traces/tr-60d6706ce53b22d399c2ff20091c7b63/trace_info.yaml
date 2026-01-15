@@ -1,0 +1,13 @@
+execution_duration_ms: 308
+request_preview: '{"solution_name": "IOT Sensorization", "solution_description": "<p>SWAT
+  ID has deployed different sensing projects in verticals such as: Parking in city,
+  efficiency and energy consumption monitoring, marine buoys, pollution and environmental
+  quality, irrigation and water consumption.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:35.961Z'
+response_preview: '["STTs", "tr-60d6706ce53b22d399c2ff20091c7b63"]'
+state: OK
+trace_id: tr-60d6706ce53b22d399c2ff20091c7b63
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

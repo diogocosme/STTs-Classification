@@ -1,0 +1,21 @@
+execution_duration_ms: 877
+request_preview: '{"solution_name": "OPTIMIZADATA SOCIAL NETWORK BAROMETER", "solution_description":
+  "<div>Tool for monitoring a group or all the social network profiles  of destinations
+  in a geographical area (region, province,  association of municipalities, etc.)</div><div><b>Objectives:</b></div><div><br>•  To
+  help destinations understand the evolution of the main  indicators of their social
+  media profiles<br>•  To improve destinations'' competitiveness, allowing each of  the
+  indicators to be compared to other destinations<br>•  To monitor the evolution of
+  indicators to see if the  destination is following the same growth trend as other  destinations<br>•  To
+  assist in marketing actions, monitoring the evolution and  increase of each metric<br>•  To
+  easily analyse the evolution of each indicator for  decision making<br>•  To be
+  able to select a custom target group to perform  indicator comparisons<br>•  To
+  know the ranking and growth in followers of the  community, by province and tourism
+  brands<b...'
+request_time: '2026-01-15T16:08:04.659Z'
+response_preview: '["STT", "tr-dbcf43845d6d730fac35c0cdfd3b4dac"]'
+state: OK
+trace_id: tr-dbcf43845d6d730fac35c0cdfd3b4dac
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

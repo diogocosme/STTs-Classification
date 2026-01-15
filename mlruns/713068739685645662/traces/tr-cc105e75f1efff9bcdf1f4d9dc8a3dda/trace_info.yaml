@@ -1,0 +1,22 @@
+execution_duration_ms: 1544
+request_preview: '{"solution_name": "CO-APS", "solution_description": "<p>CO-APS is
+  a mobile application that helps <b>improve confidence in tourism with regard to
+  the spread of COVID-19</b> through density management on public transport and in
+  public spaces.</p>\n<p>The CO-APS platform implements mobile technology to compile
+  anonymous user data, open data on cities and third-party service data to provide
+  relevant information on crowds and density to public transport operators and city
+  authorities.</p>\n<p>CO-APS is the result of a project co-financed by the European
+  Institute of Innovation & Technology (EIT), an organisation of the European Union,
+  within the Horizon 2020 Programme. Its development involved AIR Institute, the Polytechnic
+  University of Catalonia (UPC), UITP (International Association of Public Transport),
+  Sparsity Technologies, Karditsa, the city of Istanbul, Sofia Development Association,
+  EGTC Efxini Poli – Network of European Cities for Sustainable, and TMB (Transports
+  Metropolitans...'
+request_time: '2026-01-15T16:08:14.733Z'
+response_preview: '["STT", "tr-cc105e75f1efff9bcdf1f4d9dc8a3dda"]'
+state: OK
+trace_id: tr-cc105e75f1efff9bcdf1f4d9dc8a3dda
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

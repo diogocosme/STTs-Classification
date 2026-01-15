@@ -1,0 +1,14 @@
+execution_duration_ms: 703
+request_preview: '{"solution_name": "Predictive maintenance of tourist assets", "solution_description":
+  "<p> Platform capable of detecting degradation, alarms or states in tourist infrastructures
+  (hotels, heritage assets, amusement parks, etc.</p>\n<p>) in order to minimize stops
+  or closures and optimize maintenance, both operationally and at a cost level, ensuring
+  compliance with regulations and safety</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:43.216Z'
+response_preview: '["STT", "tr-1e964f099298cf4921efbb582b3a62e5"]'
+state: OK
+trace_id: tr-1e964f099298cf4921efbb582b3a62e5
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

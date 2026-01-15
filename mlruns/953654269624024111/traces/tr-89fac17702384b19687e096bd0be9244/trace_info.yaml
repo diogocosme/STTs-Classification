@@ -1,0 +1,22 @@
+execution_duration_ms: 4744
+request_preview: '{"solution_name": "DF CAMPAIGNS", "solution_description": "<p>This
+  tool allows <b>proximity marketing messages to be sent to users via push notifications,
+  emails, text or WhatsApp messages, based on the behaviour of attendees within a
+  venue or event</b> organised by public bodies, helping to increase event profitability,
+  security and efficiency.</p>\n<p>A true omni-channel solution that enables:</p>\n<ul>\n<li>Connections
+  with the offline and online worlds through proximity marketing mobile campaigns.</li>\n<li>The
+  creation of experiences for attendees that are much more friendly, efficient and
+  human.</li>\n<li>Communication with attendees at the opportune moment.</li>\n</ul>\n<p>It
+  also enables user verification without the need for queues and wait times through
+  the mass sending of links to validate tickets. When users validate their tickets
+  to verify their identity, it becomes easier to obtain permission to use their information
+  for promotional purposes during the event, or whenev...'
+request_time: '2026-01-15T16:31:03.193Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Pre Consumption",
+  "Consumption", "Partial Digital Experience"]}, "tr-89fac17702384b19687e096bd0be9244"]'
+state: OK
+trace_id: tr-89fac17702384b19687e096bd0be9244
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

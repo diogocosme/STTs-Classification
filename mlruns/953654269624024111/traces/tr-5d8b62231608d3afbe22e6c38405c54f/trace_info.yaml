@@ -1,0 +1,20 @@
+execution_duration_ms: 6987
+request_preview: '{"solution_name": "WEB DEVELOPMENT", "solution_description": "<p>Experts
+  in <b>web development, web design, user experience and usability for large and small
+  companies</b>. Their digital expertise is applied to goals and budgets to create
+  a value proposition that helps destinations to achieve their objectives. Whether
+  it''s a website created from scratch, or the commercialisation of an existing website,
+  they have solutions that can be tailored to every need.</p>\n<p>They have experience
+  with both in-house projects and external projects, and have been running a leading
+  tourism web platform since 2011. The company provides 360º solutions, and is able
+  to cover the entire service flow.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:27:53.472Z'
+response_preview: '[{"categories": ["Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-5d8b62231608d3afbe22e6c38405c54f"]'
+state: OK
+trace_id: tr-5d8b62231608d3afbe22e6c38405c54f
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

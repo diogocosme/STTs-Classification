@@ -1,0 +1,23 @@
+execution_duration_ms: 62435
+request_preview: '{"solution_name": "GECOR", "solution_description": "<div>GECOR is
+  a <b>technological service designed to facilitate  citizen participation and the
+  digitalised management of  public space maintenance</b>.</div><div>Local councils
+  and other administrations gain a two-way  communication channel that creates a positive,
+  transparent  relationship between citizens and authorities, with a Smart  City strategy.
+  It is a service that runs through an app and  a website at the same time, linking
+  participation with  digitalised, automated incident management.</div><div>The power
+  of the GECOR solution supports the integration  of the organisation''s internal
+  processes, and more <b>efficient  management</b>.</div><div><br>• Both citizens
+  and technicians are able to trace messages  sent.<br>• The solution''s settings
+  allow these messages to be  assigned automatically, internally reassigned, or sent
+  to  suppliers.<br>• Both documentation and management are simplified,  thus saving
+  time, improving resp...'
+request_time: '2026-01-15T17:57:35.872Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Partial
+  Digital Experience"]}, "tr-b2ac66a4a5c0d5efe4b55ceb277430e4"]'
+state: OK
+trace_id: tr-b2ac66a4a5c0d5efe4b55ceb277430e4
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,21 @@
+execution_duration_ms: 643
+request_preview: '{"solution_name": "STRATEGY AND VALUE PROPOSITION FOR SMART DESTINATIONS",
+  "solution_description": "<p>Braintrust focuses on travellers'' trips from start
+  to finish, improving experiences, satisfaction and recommendations, encouraging
+  tourists to return, and increasing their spending. This boosts local economies,
+  protects tourism capital and brings regions together, with sustainability as the
+  goal.</p>\n<p>Solutions are tailored for each customer, responding to very specific
+  needs and making each project unique:</p>\n<p><b>Strategies and Tourism Development</b></p>\n<ul>\n<li>Offices
+  to design, implement, execute, assess and monitor next- generation plans.</li>\n<li>Strategic
+  sustainable tourism plans.</li>\n<li>Creating and supporting a report to fund SETUR''s
+  programme of sustainable tourism plans for destinations.</li>\n<li>Destination commercialisation
+  and promotion strategies.</li>\n<li>Marketing plans.</li>\n<li>Repositioning the
+  destination''s brand.</li>\n<li>Premiumisation str...'
+request_time: '2026-01-15T17:50:21.587Z'
+response_preview: '["STI", "tr-59b092b63e107c58e64ec0cf5b5ba381"]'
+state: OK
+trace_id: tr-59b092b63e107c58e64ec0cf5b5ba381
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

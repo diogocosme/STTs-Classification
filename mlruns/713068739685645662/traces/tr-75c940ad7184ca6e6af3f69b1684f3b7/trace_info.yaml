@@ -1,0 +1,17 @@
+execution_duration_ms: 552
+request_preview: '{"solution_name": "Digital Tourist Viewpoints", "solution_description":
+  "<p> It is an innovative technological tool and an outstanding digitization product
+  that generates very high resolution Digital Tourist Viewpoints, combining cartographic
+  techniques with photographic software for their creation.</p>\n<p> These are projects
+  for municipalities, regions and inter-municipal associations that allow you to enjoy
+  the best visits to a place or area as if you were contemplating it with binoculars.
+  In addition, it helps to obtain expanded information about the area being observed.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:39.747Z'
+response_preview: '["STT", "tr-75c940ad7184ca6e6af3f69b1684f3b7"]'
+state: OK
+trace_id: tr-75c940ad7184ca6e6af3f69b1684f3b7
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

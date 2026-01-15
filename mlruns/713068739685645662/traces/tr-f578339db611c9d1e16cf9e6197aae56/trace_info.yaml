@@ -1,0 +1,14 @@
+execution_duration_ms: 1025
+request_preview: '{"solution_name": "BI Platforms for Tourism", "solution_description":
+  "<p>Intelligent business analytics solutions for decision making through data analysis
+  and visualization.</p>\n<p> They work on the exploitation of data through Big Data
+  technologies and apply artificial intelligence algorithms that allow for predictive
+  and prescriptive analysis of the data.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:51:01.338Z'
+response_preview: '["STT", "tr-f578339db611c9d1e16cf9e6197aae56"]'
+state: OK
+trace_id: tr-f578339db611c9d1e16cf9e6197aae56
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

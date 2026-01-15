@@ -1,0 +1,21 @@
+execution_duration_ms: 924
+request_preview: '{"solution_name": "ADVICE, TRAINING AND ASSESSMENT FOR SICTED –
+  TOURISM QUALITY IN DESTINATIONS", "solution_description": "<p><b>Adapted to new
+  technologies</b>, Calidad en Red offers its services online, as well as in person,
+  with the aim of providing clients with a useful and operational employment relationship.</p>\n<ul>\n<li>Implement
+  and maintain the SICTED model, Integrated System of Spanish Tourism Quality at Destination
+  and Companies.</li>\n<li>Conduct a study of the destination so that the implementation
+  of SICTED in the destination is the one that best suits its needs.</li>\n<li>Advice,
+  training and assessment relating to SICTED, by videoconference and face-to-face.</li>\n<li>Update
+  the contents of the SICTED platform. Correct and updated management of the work
+  platform.</li>\n<li>Prepare and participate in improvement groups and destination
+  improvement projects.</li>\n<li>Analyse destination satisfaction surveys.</li>\n<li>Help
+  to prepare reports of the submissions for SI...'
+request_time: '2026-01-15T16:08:25.829Z'
+response_preview: '["Consulting Service", "tr-b9d089d644ee340c8cc3a5122e22523a"]'
+state: OK
+trace_id: tr-b9d089d644ee340c8cc3a5122e22523a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

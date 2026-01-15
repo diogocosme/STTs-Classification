@@ -1,0 +1,18 @@
+execution_duration_ms: 48574
+request_preview: '{"solution_name": "AI models for the tourism sector", "solution_description":
+  "<p>These are solutions based on the analysis of data from the entity''s own sources
+  with a large multitude of external sources, resulting in a set of reports in the
+  field of predictive, clustering, segmentation, pattern detection/ profiles and market
+  studies in order to reuse the enormous amount of data that tourism entities accumulate
+  and advance the practical usefulness of its analysis.</p>\n<p></p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:39:29.746Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-e705dabf317b786e08447c295386b6ac"]'
+state: OK
+trace_id: tr-e705dabf317b786e08447c295386b6ac
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

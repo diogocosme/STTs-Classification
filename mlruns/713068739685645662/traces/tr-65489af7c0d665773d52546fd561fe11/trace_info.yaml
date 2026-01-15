@@ -1,0 +1,14 @@
+execution_duration_ms: 1187
+request_preview: '{"solution_name": "DRAFTING AND IMPLEMENTATION OF COVID-19 CONTINGENCY
+  PLANS", "solution_description": "<div><b>Development</b> of documentation to implement
+  Covid-19  protocols.</div><div><b>Drafting</b> of Covid-19 contingency plans.</div><div><b>Assessment
+  and introduction</b> of Covid-19 security measures in  tourist destinations and
+  in hotels.</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:07:53.573Z'
+response_preview: '["STI", "tr-65489af7c0d665773d52546fd561fe11"]'
+state: OK
+trace_id: tr-65489af7c0d665773d52546fd561fe11
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

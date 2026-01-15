@@ -1,0 +1,17 @@
+execution_duration_ms: 29031
+request_preview: '{"solution_name": "SMART WASTE MANAGEMENT", "solution_description":
+  "<div>The company’s <b>intelligent waste management solution</b>  combines smart
+  ultrasonic fill-level sensors that monitor  waste in real time and the help of sophisticated
+  software.</div><div>It provides both cities and businesses with analyses that  can
+  be used for data-based decision making on <b>optimising  waste collection routes,
+  collection frequencies and vehicle  loads</b>.</div><div>There is also the opportunity
+  to identify waste containers with  a RFID card and install a card reader in the
+  collection lorry.</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:20:50.973Z'
+response_preview: '[{"categories": ["Not applicable"]}, "tr-38bade6d13d919b407f3c98220e432db"]'
+state: OK
+trace_id: tr-38bade6d13d919b407f3c98220e432db
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

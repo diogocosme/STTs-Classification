@@ -1,0 +1,21 @@
+execution_duration_ms: 691
+request_preview: '{"solution_name": "Tailored Data Analytics and Artificial Intelligence
+  Services for Destinations and Tourism Companies", "solution_description": "<p>Development
+  of customized projects for destinations and tourism companies based on advanced
+  data analytics and Artificial Intelligence, with the aim of helping to extract value
+  from information to be more efficient and make better decisions and provide them
+  with tools that facilitate management and allow us to offer personalized and quality
+  experiences.</p>\n<p> Main “bullet points” are the analysis of tourist behavior
+  through tourist card data and other data from external sources; the analysis of
+  clandestine tourist housing and development of a predictive dashboard. Development
+  of tourism recommendation systems and application of Generative Artificial Intelligence
+  models for the automation of tourism marketing processes.</p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:09:15.377Z'
+response_preview: '["STT", "tr-656408996de1e25f88ba2fc5798cad3b"]'
+state: OK
+trace_id: tr-656408996de1e25f88ba2fc5798cad3b
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

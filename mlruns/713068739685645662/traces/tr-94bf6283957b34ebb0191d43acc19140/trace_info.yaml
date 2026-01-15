@@ -1,0 +1,21 @@
+execution_duration_ms: 1145
+request_preview: '{"solution_name": "TOURISM TRENDS TRACKING", "solution_description":
+  "<div>The Tourism Trends Tracking service provides destinations  with a quantitative
+  and qualitative analysis of the tourist  trends and/or products which are <b>generating
+  the most  interest and demand in the different source markets</b>. Tourism Trends
+  Tracking is performed by means of a five- phase methodology:</div><div><br>•  <b>Discovering</b>:
+  Identifying the global trends with the most  attraction potential, as well as how
+  tourism products are  developing.<br>•  <b>Matching</b>: Identifying which destinations
+  are most closely  linked with each tourism trend or modality to establish the  positioning
+  of the destination being analysed.<br>•  <b>Offering</b>: Analysing how the offer
+  relating to a specific trend  is being structured.<br>•  <b>Motives</b>: Identifying
+  the motivations that affect the tourist  personas within each trend.<br>•  <b>Profiling</b>:
+  Establishing the tourist profile linked to each  trend...'
+request_time: '2026-01-15T16:08:01.143Z'
+response_preview: '["STI", "tr-94bf6283957b34ebb0191d43acc19140"]'
+state: OK
+trace_id: tr-94bf6283957b34ebb0191d43acc19140
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

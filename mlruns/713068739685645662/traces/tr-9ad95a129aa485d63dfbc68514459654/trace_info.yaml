@@ -1,0 +1,21 @@
+execution_duration_ms: 1068
+request_preview: '{"solution_name": "CICLOPS DTI SMART DESTINATION MANAGEMENT AND
+  MONITORING SOFTWARE", "solution_description": "<div>CICLOPS DTI is the management
+  software destinations need  to digitalise and transform themselves into Smart Destinations.
+  </div><div>It can become a <b>support tool</b> for the Smart Destination''s  management
+  body to monitor the destination''s five key  pillars (governance, innovation, technology,
+  sustainability and  accessibility).</div><div>This technological solution speeds
+  up the work performed by  municipal teams when implementing action plans.</div><div>The
+  main advantage is that it is constantly being updated and  aligned with UNE 178501
+  and UNE 178502 standards and  indicators.</div><div>This solution has been tested
+  in different municipalities, can  be adapted to the size of the team and is easy
+  to implement. It  includes a training module in digital skills for its users.</div><div>CICLOPS
+  DTI features a specialised Smart Tourism Call Centre  service, which pro...'
+request_time: '2026-01-15T16:07:49.169Z'
+response_preview: '["STT", "tr-9ad95a129aa485d63dfbc68514459654"]'
+state: OK
+trace_id: tr-9ad95a129aa485d63dfbc68514459654
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

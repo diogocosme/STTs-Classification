@@ -1,0 +1,21 @@
+execution_duration_ms: 817
+request_preview: '{"solution_name": "TECHNOLOGICAL SOLUTION Comprehensive tourist
+  experiences", "solution_description": "<p>The connected tourist receives information
+  about the destination and generates intelligent data towards the destination.</p>\n<p>
+  Information is transmitted from a multichannel perspective in four phases:</p>\n<ul>\n<li><b>
+  Information:</b> the main resources to publicize are identified, information is
+  created in various formats and a narrative (storytelling) is developed that unites
+  them.</li>\n<li><b> Geolocation:</b> these resources are located in the destination
+  using online maps, organized from thematic information layers.</li>\n<li><b> Integration:</b>
+  the information is developed and integrated in its different formats: texts (development
+  of explanatory texts of the resources and the general narrative), photographs, illustrations
+  and drawings, videos, audio guides (locution of texts), 3D models, virtual reality
+  (360 photos), augmented reality, teaching guides, mobile appl...'
+request_time: '2026-01-15T17:50:55.836Z'
+response_preview: '["STT", "tr-077b111117e8afe97a85046bb6a2350b"]'
+state: OK
+trace_id: tr-077b111117e8afe97a85046bb6a2350b
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

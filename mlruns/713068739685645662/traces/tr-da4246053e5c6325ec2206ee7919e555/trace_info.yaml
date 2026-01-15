@@ -1,0 +1,15 @@
+execution_duration_ms: 794
+request_preview: '{"solution_name": "Optimizadata Analytics", "solution_description":
+  "<p> Comprehensive web analysis and Social Networks solution for the destination
+  or tourism company to monitor the social channels and profiles of the company or
+  destination, measure the performance of influencer or blogtrip campaigns, control
+  online reputation and make a comparison with other destinations or accounts to carry
+  out competitive benchmarking.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:45.080Z'
+response_preview: '["STT", "tr-da4246053e5c6325ec2206ee7919e555"]'
+state: OK
+trace_id: tr-da4246053e5c6325ec2206ee7919e555
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

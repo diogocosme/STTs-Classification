@@ -1,0 +1,21 @@
+execution_duration_ms: 520
+request_preview: '{"solution_name": "SAFE BEACHES: BEACH CAPACITY MANAGEMENT SYSTEM",
+  "solution_description": "<div>Safe Beaches is a solution that has been developed
+  due to  the impact of Covid-19 on some tourism destinations where  the beaches are
+  one of the main tourist attractions. Tourism  is a key sector and the beach areas
+  have high pressure,  concentration and risk. The challenge is to accompany  tourists
+  and keep them informed so they can enjoy the  destination safely. </div><div>The
+  \"Safe Beaches\" solution <b>aims to</b>:<br>•  Provide tools to be a <b>safe destination</b><br>•  <b>Avoid
+  concentrations</b> and risk situations in public spaces<br>•  Come up with a <b>sustainable
+  solution</b> in record time</div><div>Safe Beaches, offers a complete solution without
+  the need  for large investments at municipal level.</div><div>The solution provides
+  useful citizen, tourist and management  tools to know the occupancy level. They
+  receive:<br>•  <b>Citizen/tourist</b> app for Android and iOS pla...'
+request_time: '2026-01-15T16:08:02.468Z'
+response_preview: '["STT", "tr-a27e69a31f448615567fb863336cc274"]'
+state: OK
+trace_id: tr-a27e69a31f448615567fb863336cc274
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

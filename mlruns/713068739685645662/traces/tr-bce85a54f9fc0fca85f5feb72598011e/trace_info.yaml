@@ -1,0 +1,13 @@
+execution_duration_ms: 315
+request_preview: '{"solution_name": "DTI Assistance", "solution_description": "<p>
+  Technical assistance in access to DTI, monitoring and management of the destination
+  in the implementation of solutions established in the Master Plan.</p>\n<p></p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T17:51:14.875Z'
+response_preview: '["STI", "tr-bce85a54f9fc0fca85f5feb72598011e"]'
+state: OK
+trace_id: tr-bce85a54f9fc0fca85f5feb72598011e
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

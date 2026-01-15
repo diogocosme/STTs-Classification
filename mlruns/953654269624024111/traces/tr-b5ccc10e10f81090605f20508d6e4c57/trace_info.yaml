@@ -1,0 +1,22 @@
+execution_duration_ms: 5087
+request_preview: '{"solution_name": "KAIROS365 SCH – BOOKING, APPOINTMENT AND TICKET
+  SALES PLATFORM", "solution_description": "<div>Kairos365 SCH is a comprehensive
+  operations management  platform where appointment scheduling, booking and ticket  sales
+  are a fundamental and strategic part of the project. It is  an online and multi-vertical
+  platform, endorsed by the markets  thanks to successful implementations for more
+  than 10 years in  government, health, insurance, banking and telco projects.</div><div>Kairos365
+  SCH is conceived not only for companies and public  administrations, but also offers
+  unique advantages for citizens.  The application allows customers to locate a professional  or
+  company (administration, tourism, culture, etc.), check  availability in real time
+  and make an appointment on the spot  from web environments and apps.</div><div>Kairos365SCH
+  works at any time and from any connected  device. It has a payment gateway incorporated
+  for selling  admission tickets or charging the user ...'
+request_time: '2026-01-15T16:21:52.995Z'
+response_preview: '[{"categories": ["Deployment", "Operation", "Maintenance/Evolution",
+  "Partial Digital Experience"]}, "tr-b5ccc10e10f81090605f20508d6e4c57"]'
+state: OK
+trace_id: tr-b5ccc10e10f81090605f20508d6e4c57
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

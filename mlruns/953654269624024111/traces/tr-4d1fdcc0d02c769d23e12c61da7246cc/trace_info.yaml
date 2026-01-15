@@ -1,0 +1,23 @@
+execution_duration_ms: 33833
+request_preview: '{"solution_name": "BEAMBASSADOR", "solution_description": "<p>BeAmbassador
+  is the leading platform in Employee Branding with which businesses and companies
+  in the tourism sector can turn their teams, collaborators and associates into brand
+  ambassadors.</p>\n<p>But why are brand ambassadors the solution?</p>\n<p>Numerous
+  studies show that employees are the most influential spokesperson to communicate
+  corporate content, since 92% of people trust the recommendations of their acquaintances
+  more than those made by a brand on social media.</p>\n<p>In addition, the content
+  shared by these people generates up to 10 times more engagement on social media
+  than that of brands, and they generate up to 8 times more leads than those generated
+  through traditional marketing strategies.</p>\n<p>One of the key pieces of BeAmbassador
+  is its content repository. There, the company makes segmented content available
+  to its network of ambassadors for each group of people, which they can read and
+  share on th...'
+request_time: '2026-01-15T18:03:29.643Z'
+response_preview: '[{"categories": ["Pre Consumption", "Post Consumption", "Partial
+  Digital Experience"]}, "tr-4d1fdcc0d02c769d23e12c61da7246cc"]'
+state: OK
+trace_id: tr-4d1fdcc0d02c769d23e12c61da7246cc
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

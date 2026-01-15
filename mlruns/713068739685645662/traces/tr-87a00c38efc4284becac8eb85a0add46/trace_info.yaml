@@ -1,0 +1,15 @@
+execution_duration_ms: 315
+request_preview: '{"solution_name": "The Association has a regional scope, initially
+  establishing its domicile in Benidorm, although it has offices in Valencia and Castellón.",
+  "solution_description": "<p>Through a unique user ID, unBlock provides public and
+  private spaces with access control, capacity and notification management services,
+  in order to provide space managers with greater real-time communication capacity
+  with visitors to a space or city.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:37.118Z'
+response_preview: '["STT", "tr-87a00c38efc4284becac8eb85a0add46"]'
+state: OK
+trace_id: tr-87a00c38efc4284becac8eb85a0add46
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

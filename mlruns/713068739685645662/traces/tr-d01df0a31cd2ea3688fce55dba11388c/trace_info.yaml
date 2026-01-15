@@ -1,0 +1,15 @@
+execution_duration_ms: 940
+request_preview: '{"solution_name": "Web analytics and CRO", "solution_description":
+  "<p> The analytics service allows you to evaluate and understand the actions carried
+  out on the website of a business and/or company, in order to improve the digital
+  marketing strategy, optimize ROI and achieve business objectives.</p >\n<p> This
+  service is essential to understand users, improve conversions and get the most out
+  of any online business.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:51:11.621Z'
+response_preview: '["STT", "tr-d01df0a31cd2ea3688fce55dba11388c"]'
+state: OK
+trace_id: tr-d01df0a31cd2ea3688fce55dba11388c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

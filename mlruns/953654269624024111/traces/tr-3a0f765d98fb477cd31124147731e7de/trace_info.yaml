@@ -1,0 +1,15 @@
+execution_duration_ms: 15654
+request_preview: '{"solution_name": "360º Product Photography", "solution_description":
+  "<p>360º product photographs are generated for catalogs/online stores, in the e-commerce
+  world.</p>\n<p> This is an ideal technique for displaying objects. It consists of
+  taking successive images with a small variation in the position of the object. This
+  allows users to view the object of study from multiple angles with simple navigation.</p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:34:23.957Z'
+response_preview: '[{"categories": ["Not applicable"]}, "tr-3a0f765d98fb477cd31124147731e7de"]'
+state: OK
+trace_id: tr-3a0f765d98fb477cd31124147731e7de
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,23 @@
+execution_duration_ms: 14120
+request_preview: '{"solution_name": "DF BEHAVIOUR", "solution_description": "<p>This
+  allows the <b>profitability of each facility and scenario to be measured, to help
+  public bodies during events.</b></p>\n<p>Analysis of zones and event performance,
+  maps and traffic flow, one-time and recurring attendees over hours, days, weeks
+  and months.</p>\n<p>It compiles and analyses mass data on people''s behaviour, using
+  their mobile phones as physical identifiers to track their movements.</p>\n<p>It
+  uses its own cutting-edge technology to detect phones without the need for Wi-Fi
+  or Bluetooth. Its Black Box devices are able to detect a wide range of devices in
+  addition to mobiles, without them needing to be connected to a network.</p>\n<p>This
+  characteristic makes them unique, and more advanced than communication companies
+  as powerful as CISCO or even Google, for example, which cannot offer this service
+  without prior Wi-Fi or Bluetooth connection. Its detection rate is above 90%, while
+  those of the competition, ...'
+request_time: '2026-01-15T18:05:35.892Z'
+response_preview: '[{"categories": ["Maintenance/Evolution", "Partial Digital Experience"]},
+  "tr-d701b3ea94775af30ea074b28e94d317"]'
+state: OK
+trace_id: tr-d701b3ea94775af30ea074b28e94d317
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

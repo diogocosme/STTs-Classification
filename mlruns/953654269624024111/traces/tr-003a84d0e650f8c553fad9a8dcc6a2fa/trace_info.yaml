@@ -1,0 +1,15 @@
+execution_duration_ms: 3618
+request_preview: '{"solution_name": "Transvia Business Booking", "solution_description":
+  "<p> It is a web platform and App version that allows you to book hotels, flights,
+  trains and rental cars for corporate clients and public organizations in an autonomous
+  and simple way.</p>\n<p> With a wide portfolio of services specialized in travel
+  and corporate events. </p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:08:38.276Z'
+response_preview: '[{"categories": ["Deployment", "Operation", "Maintenance/Evolution",
+  "Partial Digital Experience"]}, "tr-003a84d0e650f8c553fad9a8dcc6a2fa"]'
+state: OK
+trace_id: tr-003a84d0e650f8c553fad9a8dcc6a2fa
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

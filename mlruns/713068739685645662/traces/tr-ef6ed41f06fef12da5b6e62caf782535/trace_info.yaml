@@ -1,0 +1,17 @@
+execution_duration_ms: 763
+request_preview: '{"solution_name": "ACCESSIBILITY CERTIFICATION", "solution_description":
+  "<p><b>Assistance for CERTIFICATION in ACCESSIBILITY</b></p>\n<p>Consultancy and
+  advice for the certification process, internal auditing of facilities, measures
+  necessary for obtaining certification and support throughout the certification process
+  are provided by a company registered in ENAC (AENOR, BUREAUVERITAS, IMQ, etc.) or
+  companies with their own certifications.</p>\n<p>The company acts under national
+  regulations in Spain, the United Kingdom, the United States or most of the LATAM
+  countries.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:26.939Z'
+response_preview: '["Consulting Service", "tr-ef6ed41f06fef12da5b6e62caf782535"]'
+state: OK
+trace_id: tr-ef6ed41f06fef12da5b6e62caf782535
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

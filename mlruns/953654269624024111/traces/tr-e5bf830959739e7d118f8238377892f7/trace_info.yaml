@@ -1,0 +1,11 @@
+execution_duration_ms: 9328
+request_preview: '{"solution_name": "Infotourist API", "solution_description": "<ul>\n<li>Modules
+  on demand.</li>\n</ul>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:32:22.429Z'
+response_preview: '[{"categories": ["Not applicable"]}, "tr-e5bf830959739e7d118f8238377892f7"]'
+state: OK
+trace_id: tr-e5bf830959739e7d118f8238377892f7
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

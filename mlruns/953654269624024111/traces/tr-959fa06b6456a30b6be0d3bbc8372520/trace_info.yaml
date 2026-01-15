@@ -1,0 +1,14 @@
+execution_duration_ms: 6218
+request_preview: '{"solution_name": "TECHNOLOGICAL SOLUTION Gamified mobile guide",
+  "solution_description": "<p>The value proposition of this solution is articulated
+  around four aspects: innovation, a modular technological platform, low development
+  time and reduced prices.</p>\n<p></p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:37:41.641Z'
+response_preview: '[{"categories": ["Operation", "Maintenance/Evolution", "Partial
+  Digital Experience"]}, "tr-959fa06b6456a30b6be0d3bbc8372520"]'
+state: OK
+trace_id: tr-959fa06b6456a30b6be0d3bbc8372520
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

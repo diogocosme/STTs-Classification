@@ -1,0 +1,14 @@
+execution_duration_ms: 2937
+request_preview: '{"solution_name": "API Open Data", "solution_description": "<p>This
+  API follows the Open Data philosophy, offering a tool to distribute the content
+  you want to publish from a single platform.</p>\n<p> An application that allows
+  you to manage, edit and share texts, images and videos in a comfortable and simple
+  way.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:08:23.556Z'
+response_preview: '[{"categories": ["Not applicable"]}, "tr-8d7efe93888b5560f83c7fa1fbdf7c84"]'
+state: OK
+trace_id: tr-8d7efe93888b5560f83c7fa1fbdf7c84
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

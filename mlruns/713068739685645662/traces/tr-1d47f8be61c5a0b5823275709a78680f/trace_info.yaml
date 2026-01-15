@@ -1,0 +1,21 @@
+execution_duration_ms: 423
+request_preview: '{"solution_name": "FS OSINT", "solution_description": "<div>FS OSINT
+  is a series of solutions for <b>obtaining information  from open sources</b>. It
+  consists of four applications: </div><div><br>1.  <b>FS Crawling</b>. Tracking and
+  extracting information. It offers  the ability to obtain information from the Internet
+  with the  use of robots capable of simulating human behaviour and/ or mass downloading
+  of information. Tracks and structures  all information that may be of interest for
+  later download,  in an undetectable and non-intrusive way in the search  sources.</div><div><br>2.  <b>FS
+  Social</b>. It allows real-time monitoring of different open  sources, with a four-phase
+  methodology: discover, listen,  analyse and report. It helps to discover which terminology,  which
+  users and which channels are distributing the  information analysed. It provides
+  real-time listening and  stores everything that is of interest.</div><div><br>3.  <b>FS
+  Entities</b>. It enables the extraction and ...'
+request_time: '2026-01-15T17:50:03.030Z'
+response_preview: '["STTs", "tr-1d47f8be61c5a0b5823275709a78680f"]'
+state: OK
+trace_id: tr-1d47f8be61c5a0b5823275709a78680f
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

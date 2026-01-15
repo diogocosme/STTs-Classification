@@ -1,0 +1,22 @@
+execution_duration_ms: 14449
+request_preview: '{"solution_name": "SOLARMAP", "solution_description": "<div>Just
+  like a <b>solar cadastre</b>, SolarMap can be used to check  roofs'' potential to
+  generate photovoltaic energy, design an  installation and calculate the savings
+  that could be obtained.</div><div>Also, thanks to the development of advanced algorithms  (AI
+  models), it collects useful surface information for the  installation, taking into
+  account shadows, slopes and  irradiation history. It also identifies installations
+  performed for  consumption modelling.</div><div><b>Technologies:</b></div><div><br>•  GIS:
+  Geographical Information System - the power of  where, and spatial intelligence
+  focused on solving a  problem within today''s society <br>•  LiDAR: maximum informational
+  accuracy that allows  for surveys in 3D urban environments with maximum  precision<br>•  Machine
+  learning: algorithms for recognising photovoltaic  installations through satellite
+  image processing.</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T15:57:58.336Z'
+response_preview: '[{"categories": ["Design", "Maintenance/Evolution", "Partial Digital
+  Experience"]}, "tr-a6b6038ac954c0335fc9ed5af7e8a3a8"]'
+state: OK
+trace_id: tr-a6b6038ac954c0335fc9ed5af7e8a3a8
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

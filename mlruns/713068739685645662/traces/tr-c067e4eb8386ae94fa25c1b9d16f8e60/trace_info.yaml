@@ -1,0 +1,21 @@
+execution_duration_ms: 357
+request_preview: '{"solution_name": "STANDARDISED TOURISM INTELLIGENCE SYSTEM", "solution_description":
+  "<div>This system involves:</div><div><br>•  Having a systematised monitoring and
+  intelligence process<br>•  Implementing the UNE 166006 standard<br>•  Capturing
+  information procedurally<br>•  Analysing and understanding events in real time<br>•  Facilitating
+  interactions with visitors and the environment<br>•  Supporting the decisions of
+  destination managers<br>•  Permitting improved tourist experience quality in Smart  Destinations<br>•  Organising
+  the digital data layers at the destination<br>•  Advancement in the structuring
+  of a Smart Destination Office</div><div><br>•  Phase prior to implementation of
+  the technological platform<br>•  Establishing an indicator dashboard<br>•  Knowing
+  trends and alerts that can be applied at the  destination<br>•  Establishing more
+  dynamic, better targeted promotional  strategies<br>•  Having knowledge to develop
+  different tourism products<br>•  Monitoring the ...'
+request_time: '2026-01-15T16:07:50.423Z'
+response_preview: '["STTs", "tr-c067e4eb8386ae94fa25c1b9d16f8e60"]'
+state: OK
+trace_id: tr-c067e4eb8386ae94fa25c1b9d16f8e60
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,21 @@
+execution_duration_ms: 1071
+request_preview: '{"solution_name": "WhatsApp Tourist Assistant 24x7", "solution_description":
+  "<p>It offers a visitor through WhatsApp and in a 100% secure way, the best experience
+  during the time of their visit, providing them with information about what to do,
+  where and when, in a friendly way and in their language.</p >\n<p> Sell your experiences,
+  services and products, through w-commerce 24x7 and align communication with the
+  objectives of your organization, focusing on sales prioritization, visitor satisfaction,
+  tourism sustainability, etc. In addition, this solution also allows you to alert
+  visitors in case of incidents during their visit and activate your segmented campaigns
+  based on their interests, integrating your own LiveChat service team when necessary.
+  A successful case is that of FallasBot, the WhatsApp assistant of the city of Valencia
+  since 2020, which has reported on 5,000 events offered by the 400 fallas throughout
+  the city.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:51:07.242Z'
+response_preview: '["STT", "tr-a3c54c3c9c31b24b673ff660b52c8bb8"]'
+state: OK
+trace_id: tr-a3c54c3c9c31b24b673ff660b52c8bb8
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,21 @@
+execution_duration_ms: 889
+request_preview: '{"solution_name": "TERRITORIAL DEVELOPMENT STRATEGIES, SUSTAINABILITY
+  PLANS FOR TOURIST DESTINATIONS", "solution_description": "<p>AEICE, Clúster de Hábitat
+  Eficiente, has extensive experience in projects related to territorial development,
+  heritage, tourism and language, and has a specialised working group made up of more
+  than 30 companies, universities, foundations and technology centres.</p>\n<p>Regarding
+  natural and cultural heritage as an engine of sustainable development and with the
+  capacity to promote strategies that generate employment and economic activity in
+  specific environments, the cluster considers the possibility of working as a team
+  with local administrations in the preparation, proposal, technical management or
+  promotion of projects around the sustainability plans of tourist destinations.</p>\n<p>Seeing
+  heritage as its field of excellence, it stresses global the dimension of the habitat
+  sector and its entire value chain, which the cluster helps with revitalisation ...'
+request_time: '2026-01-15T16:08:13.678Z'
+response_preview: '["STI", "tr-b3306b17b1774f81b2a5a31aa10eae8a"]'
+state: OK
+trace_id: tr-b3306b17b1774f81b2a5a31aa10eae8a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

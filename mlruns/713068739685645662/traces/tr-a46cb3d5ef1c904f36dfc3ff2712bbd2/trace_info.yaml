@@ -1,0 +1,18 @@
+execution_duration_ms: 1403
+request_preview: '{"solution_name": "Training in Government, Data Analytics and Artificial
+  Intelligence for Tourism Companies and Tourist Destinations", "solution_description":
+  "<p> Training in data analysis and artificial intelligence for teams from tourist
+  destinations and tourism companies with the aim of providing tools for the implementation
+  of their own use cases, designing and directing data analytics projects.</p>\n<p>
+  The focus of the training is on low-code data analysis tools (without programming)
+  in the tourism sector; visualization tools and dashboards; data governance and strategy;
+  data modeling, Machine Learning and AI; process automation and generative AI among
+  others.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:09:16.369Z'
+response_preview: '["STI", "tr-a46cb3d5ef1c904f36dfc3ff2712bbd2"]'
+state: OK
+trace_id: tr-a46cb3d5ef1c904f36dfc3ff2712bbd2
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

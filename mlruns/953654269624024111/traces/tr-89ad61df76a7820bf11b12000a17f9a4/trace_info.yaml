@@ -1,0 +1,19 @@
+execution_duration_ms: 822
+request_preview: '{"solution_name": "GESTDOC360", "solution_description": "<p>GestDoc360:
+  the RPA Software Robot created in Madrid that <b>enables public processes to be
+  robotised and automated</b> in a simpler way and in compliance with all the current
+  legislation in our country.</p>\n<p>GestDoc360 enables the quick robotisation (in
+  compliance with all legal obligations) of all administrative procedures, the processes
+  of electronic headquarters and guarantees regulatory compliance; this is done through
+  a Zero Code programming system, that is, without the need for traditional computer
+  programming, but rather the language of the administrative workers by way of a virtual
+  assistant to develop process robotisation.</p>\n<p>GestDoc360 is present in over
+  100 town and city councils in Spain.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T18:06:02.442Z'
+response_preview: '[{"categories": ["Not applicable"]}, "tr-89ad61df76a7820bf11b12000a17f9a4"]'
+state: OK
+trace_id: tr-89ad61df76a7820bf11b12000a17f9a4
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

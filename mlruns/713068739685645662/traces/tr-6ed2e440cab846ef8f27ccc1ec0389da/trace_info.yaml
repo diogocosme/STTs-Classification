@@ -1,0 +1,19 @@
+execution_duration_ms: 576
+request_preview: '{"solution_name": "ACCESSIBLE PDF ADAPTATION", "solution_description":
+  "<div>Documents in <b>PDF format</b>  need to be viewed using external  programmes
+  other than web browsers. Therefore, it is  necessary to ensure that these types
+  of documents, which  have their own interface, remain usable. For example, it has  to
+  be possible to handle them independently on any type of  device, and<b> they must
+  be compatible with support products  such as screen readers</b>.</div><div>The accessibility
+  aspects discussed in PDF documents are  generally geared towards the visually impaired.
+  However,  some people also have <b>hearing, motor or cognitive  difficulties</b>,
+  which will be reduced if we apply accessibility  and design criteria to everything
+  that is created or adapted.</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:06.714Z'
+response_preview: '["STT", "tr-6ed2e440cab846ef8f27ccc1ec0389da"]'
+state: OK
+trace_id: tr-6ed2e440cab846ef8f27ccc1ec0389da
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

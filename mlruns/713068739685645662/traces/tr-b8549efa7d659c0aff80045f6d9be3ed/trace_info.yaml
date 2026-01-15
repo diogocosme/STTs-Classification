@@ -1,0 +1,15 @@
+execution_duration_ms: 643
+request_preview: '{"solution_name": "BRAND POSITIONING AND DEVELOPMENT", "solution_description":
+  "<p>They make the website as accessible as possible by <b>increasing the relevance
+  </b>of the sector''s main search terms and establishing authority in each market
+  both externally and internally.</p>\n<p><b>Each brand is developed, customised,
+  and adapted </b>to the target audience through brand development and use stories
+  to reach the customer through storytelling techniques.</p>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:50:24.572Z'
+response_preview: '["Consulting Service", "tr-b8549efa7d659c0aff80045f6d9be3ed"]'
+state: OK
+trace_id: tr-b8549efa7d659c0aff80045f6d9be3ed
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

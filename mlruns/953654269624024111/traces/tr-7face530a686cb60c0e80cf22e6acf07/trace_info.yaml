@@ -1,0 +1,14 @@
+execution_duration_ms: 12196
+request_preview: '{"solution_name": "SEO Positioning", "solution_description": "<p>
+  SEO positioning guarantees companies that their website is placed in the top positions
+  of search engines such as Google, providing them with maximum quality visibility
+  based on keywords related to their main project or mission.</p>\n<p></p>", "output_format":
+  "json_array"}'
+request_time: '2026-01-15T16:32:59.324Z'
+response_preview: '[{"categories": ["Pre Consumption"]}, "tr-7face530a686cb60c0e80cf22e6acf07"]'
+state: OK
+trace_id: tr-7face530a686cb60c0e80cf22e6acf07
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

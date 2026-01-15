@@ -1,0 +1,22 @@
+execution_duration_ms: 9495
+request_preview: '{"solution_name": "VIRTUAL REALITY WALKS", "solution_description":
+  "<div>Through the use of 3D reconstructions, the company can  create <b>fully interactive
+  virtual environments</b> which tourists  can walk through and interact with.</div><div>This
+  solution can be used on smartphones and tablets. Its  aim is to virtually reconstruct
+  a hyper-realistic space exactly  as it was during another era. For example, streets
+  or buildings  that used to be located in spots that are now squares or open  spaces
+  can be reconstructed. </div><div>Users who access this technological solution can
+  take a stroll  and see what the area looked like in the past. It allows them  to
+  take a trip back in time using their mobile, experiencing it  for themselves.  As
+  they aren''t cut off from reality through the use of VR  immersive glasses (rather,
+  the VR is on their smartphone or  tablet), users can compare the present and past,
+  heightening  the experience.</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T17:54:36.065Z'
+response_preview: '[{"categories": ["Fully Digital Experience", "Partial Digital Experience"]},
+  "tr-7818782630eb88d901f242b56087221c"]'
+state: OK
+trace_id: tr-7818782630eb88d901f242b56087221c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

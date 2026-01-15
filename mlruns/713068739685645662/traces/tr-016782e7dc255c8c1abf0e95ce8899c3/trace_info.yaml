@@ -1,0 +1,21 @@
+execution_duration_ms: 5432
+request_preview: '{"solution_name": "TOURIST SUSTAINABILITY PLANS IN DESTINATIONS",
+  "solution_description": "<div>This service is linked to the ordinary and extraordinary
+  call for  proposals for the <i>Sustainability Plans in Tourist Destinations</i>  Programme.
+  The fundamental objective of this <b>technical  assistance is to support public
+  bodies in presenting projects</b>  via this call, by identifying actions, participating
+  in analyses and  the drafting of the report.   The Spanish Government is promoting
+  the <i>Plan to Boost the  Tourism Sector: moving towards safe, sustainable tourism  within
+  the framework of a transition towards a more sustainable  and inclusive economic
+  model</i>, making the most of the  sector''s position as a strategic industry, and
+  focusing efforts on  making tourist destinations both safe and sustainable. The
+  third  section of the plan includes the <i>Programme</i> for Improving the  Competitiveness
+  of Tourist Destinations, which fundamentally  aims to establish mechanisms ...'
+request_time: '2026-01-15T16:07:43.146Z'
+response_preview: '["STI", "tr-016782e7dc255c8c1abf0e95ce8899c3"]'
+state: OK
+trace_id: tr-016782e7dc255c8c1abf0e95ce8899c3
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

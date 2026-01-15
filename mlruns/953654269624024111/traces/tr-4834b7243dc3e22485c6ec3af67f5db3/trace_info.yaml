@@ -1,0 +1,15 @@
+execution_duration_ms: 11219
+request_preview: '{"solution_name": "APP&TOWN COMPAGNON", "solution_description":
+  "<div><b>End-to-end assisted transport system</b> for people with  disabilities,
+  the elderly, minors and other groups, allowing  them to travel on public transport
+  through a mobile app and  with continuous monitoring of users from anywhere and
+  on  any device.</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:20:35.204Z'
+response_preview: '[{"categories": ["Deployment, Operation, Maintenance/Evolution,
+  Partial Digital Experience"]}, "tr-4834b7243dc3e22485c6ec3af67f5db3"]'
+state: OK
+trace_id: tr-4834b7243dc3e22485c6ec3af67f5db3
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,21 @@
+execution_duration_ms: 460
+request_preview: '{"solution_name": "INFO POINT", "solution_description": "<div>A
+  wooden structure with a customisable design. It features  a touch screen that users
+  can interact with via information  provided by the public body using the product.</div><div>This
+  information is made available to residents and visitors  through a new communication
+  channel and reference point  for people in the area. Concepts such as the municipality''s  history
+  and coat of arms, what life is like there now, its  traditions, what there is to
+  visit, where to eat and what  actions are being carried out in relation to the Sustainable  Development
+  Goals (SDGs) are some examples of the many  options this new method offers for interacting
+  with citizens.</div><div>It is a perfect digital, interactive signage solution,
+  through  which municipalities can share any relevant information  dynamically and
+  visually, thus attracting residents'' attention  and supporting future decisions.</div><div><br>•  <b>Digital
+  touch screen</b><br>Th...'
+request_time: '2026-01-15T14:46:05.651Z'
+response_preview: '["STT", "tr-4674446682f25038654c89e32445ae5e"]'
+state: OK
+trace_id: tr-4674446682f25038654c89e32445ae5e
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT

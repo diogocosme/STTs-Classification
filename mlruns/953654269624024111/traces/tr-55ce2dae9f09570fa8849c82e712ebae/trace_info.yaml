@@ -1,0 +1,21 @@
+execution_duration_ms: 4952
+request_preview: '{"solution_name": "ITSVIZIT", "solution_description": "<div>ItsVizit
+  is a <b>cultural content management platform</b> that offers  a more personal and
+  satisfactory experience for users of a  museum, particular location, park, itinerary,
+  etc.through the  following<b> functionalities</b>:</div><div><br>•  Usage analytics:
+  decision support, knowledge of use of  guides<br>•   Real-time management of guides,
+  text and audio<br>•   Multilingual: all the guides are offered in any available  language<br>•   Multichannel:
+  through web-based apps, QR codes, instant  messaging and voice calls, enabling use
+  via mobile  devices, new or old, large or small<br>•   Chatbots<br>•   Geolocation<br>•   Beacons<br>•   Website
+  positioning with specific semantics applied to the  world of tourism (UNE 178503
+  standard)<br>•   Virtual tours<br>•   Tickets</div>", "output_format": "json_array"}'
+request_time: '2026-01-15T16:13:08.081Z'
+response_preview: '[{"categories": ["Deployment", "Design", "Operation", "Maintenance/Evolution",
+  "Pre Consumption", "Consumption", "Post Consumption", "Partial Digital Experience"]},
+  "tr-55ce2dae9f09570fa8849c82e712ebae"]'
+state: OK
+trace_id: tr-55ce2dae9f09570fa8849c82e712ebae
+trace_location:
+  mlflow_experiment:
+    experiment_id: '953654269624024111'
+  type: MLFLOW_EXPERIMENT

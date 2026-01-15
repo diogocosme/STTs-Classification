@@ -1,0 +1,12 @@
+execution_duration_ms: 839
+request_preview: '{"solution_name": "TECHNOLOGICAL SOLUTION Digital tourist gymkhana",
+  "solution_description": "<p> to each municipality and/or destination resources.</p>\n<p></p>",
+  "output_format": "json_array"}'
+request_time: '2026-01-15T16:08:53.503Z'
+response_preview: '["STT", "tr-177911dcd9a2d6901d795b73b82ea5ef"]'
+state: OK
+trace_id: tr-177911dcd9a2d6901d795b73b82ea5ef
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT
