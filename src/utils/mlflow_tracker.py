@@ -508,6 +508,9 @@ class MLflowTracker:
                 elif '.csv' in artifact_name:
                     prefix = artifact_name.replace('.csv', '') + "_"
                     suffix = '.csv'
+                elif '.yaml' in artifact_name:
+                    prefix = artifact_name.replace('.yaml', '') + "_"
+                    suffix = '.yaml'
                 else:
                     prefix = artifact_name
                     suffix = '.txt'
@@ -516,6 +519,11 @@ class MLflowTracker:
                 suffix = '.md'
                 
             # Handle CSV files differently
+            if type(content) == dict and artifact_path and artifact_name:
+                # logger.info(f"Artifact to be logged is a dict'")
+                mlflow.log_dict(content, f"{artifact_path}/{artifact_name}")
+                logger.info(f"Logged dict artifact to '{artifact_path}'")
+                return
             if suffix == '.csv':
                 with tempfile.NamedTemporaryFile(mode='w', suffix=suffix, prefix=prefix, delete=False, encoding='utf-8', newline='') as tmp_file:
                     if isinstance(content, pd.DataFrame):
@@ -542,7 +550,7 @@ class MLflowTracker:
                     tmp_file.write(content)
                     tmp_file_path = tmp_file.name
             
-            # Log the temporary file as an artifact
+            logger.info(f"Logging artifact with suffix {suffix} to path '{artifact_path}'")
             mlflow.log_artifact(tmp_file_path, artifact_path=artifact_path)
             
             # Clean up temporary file
@@ -573,3 +581,11 @@ class MLflowTracker:
     def set_trace_tag(self, trace_id, key, value):
         """Set the tag to the specific trace"""
         mlflow.set_trace_tag(trace_id=trace_id, key=key, value=value)
+        
+    def list_artifacts(self, run_id: str, path: str = "") -> list[mlflow.entities.FileInfo]:
+        """List artifacts in the current MLflow run at the specified path"""
+        return mlflow.list_artifacts(run_id=run_id, artifact_path=path)
+    
+    def download_artifacts(self, run_id: str, artifact_path: str, dst_path: str) -> str:
+        """Download artifacts from the current MLflow run to the specified local path"""
+        return mlflow.download_artifacts(run_id=run_id, artifact_path=artifact_path, dst_path=dst_path)
