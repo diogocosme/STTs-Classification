@@ -26,9 +26,9 @@ steps:
   step_3:
     experiment: "STT_Classification_Step3_Deployment"
     prompt_path: "src/prompts/classification_template.md" 
-    prompt_version: "1.0.0" 
+    prompt_version: "1.2.0" 
     system_prompt_path: "src/prompts/system_prompt.md" 
-    system_prompt_version: "1.0.0" 
+    system_prompt_version: "1.1.0" 
     output_format: "json_array"
     model_config:
       name: "meta-llama/llama-3.1-8b-instruct"
