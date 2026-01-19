@@ -31,22 +31,18 @@ def render_solution_data(document: dict, data_source: str) -> None:
     
     st.subheader("📄 Solution Document")
     
+    #!TODO: Divide this by steps
+    
     # Display document metadata
-    col1, col2, col3 = st.columns([2, 1, 1])
+    table_data = {
+        "Name": [document.get("name", "N/A")],
+        "Data Source": [data_source],
+        "Automatic Status": ["✅ Classified" if document.get("taxonomy") and document['taxonomy'].get("automatic") else "❌ Not Classified"],
+        "Manual Status": ["✅ Classified" if document.get("taxonomy") and document['taxonomy'].get("manual") else "❌ Not Classified"]
+    }
+    st.table(table_data, border="horizontal")
     
-    with col1:
-        st.metric("Name", document.get("name", "N/A")[:30] + "..." 
-                  if len(document.get("name", "")) > 30 
-                  else document.get("name", "N/A"))
     
-    with col2:
-        st.metric("Data Source", data_source)
-    
-    with col3:
-        classification_status = "✅ Classified" if document.get("classification") else "❌ Not Classified"
-        st.metric("Status", classification_status)
-
-
 def render_json_viewer(document: dict) -> None:
     """
     Renders a MongoDB document as formatted JSON.

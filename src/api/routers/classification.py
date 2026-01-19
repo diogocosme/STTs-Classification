@@ -57,7 +57,7 @@ async def classify_step_1(
         
         success = False if output.startswith("error:") else True
             
-        prompt_loader.get_tracker('step_1').set_trace_tag(trace_id, "success", str(success))
+        prompt_loader.set_trace_tags('step_1', trace_id, success)
         
         return Step1Response(
             predicted_label=output,
@@ -98,7 +98,7 @@ async def classify_step_2(
         
         success = False if output[0]['name'] == "error" else True
             
-        prompt_loader.get_tracker('step_2').set_trace_tag(trace_id, "success", str(success))
+        prompt_loader.set_trace_tags('step_2', trace_id, success)
         
         return Step2Response(
             possible_stts=output,
@@ -141,7 +141,7 @@ async def classify_step_3(
         
         success = False if 'error' in output else True
             
-        prompt_loader.get_tracker('step_3').set_trace_tag(trace_id, "success", str(success))
+        prompt_loader.set_trace_tags('step_3', trace_id, success)
         
         return Step3Response(
             predicted_classes=output,

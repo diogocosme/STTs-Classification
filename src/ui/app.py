@@ -17,7 +17,7 @@ from components import (
 # Import database functions
 from database import (
     search_solutions,
-    update_solution_classification,
+    update_manual_classification,
     get_classification_statistics,
     check_connection
 )
@@ -85,10 +85,9 @@ def save_manual_classification(document: dict, classification_data: dict) -> Non
     """
     solution_id = str(document.get("_id"))
     
-    success = update_solution_classification(
+    success, msg = update_manual_classification(
         solution_id=solution_id,
-        classification_data=classification_data,
-        classified_by="manual"
+        classification_data=classification_data
     )
     
     if success:
@@ -97,7 +96,7 @@ def save_manual_classification(document: dict, classification_data: dict) -> Non
         document["classification"] = classification_data
         st.session_state["selected_solution"] = document
     else:
-        st.error("❌ Failed to save classification. Please try again.")
+        st.error("❌ Failed to save classification. Please try again. Error: " + msg)
 
 
 

@@ -2,7 +2,7 @@ from .connection import get_database, get_collection, close_connection, check_co
 from .queries import (
     search_solutions,
     get_solution_by_id,
-    update_solution_classification,
+    update_manual_classification,
     get_all_data_sources,
     get_classification_statistics
 )
@@ -14,7 +14,7 @@ __all__ = [
     "check_connection",
     "search_solutions",
     "get_solution_by_id",
-    "update_solution_classification",
+    "update_manual_classification",
     "get_all_data_sources",
     "get_classification_statistics"
 ]

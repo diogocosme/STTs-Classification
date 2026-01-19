@@ -1,5 +1,5 @@
 import streamlit as st
-from typing import Optional, Callable
+from typing import Callable
 from enum import Enum
 
 
@@ -12,7 +12,7 @@ class ClassificationAction(Enum):
 
 # Classification categories - adjust based on your actual schema
 CLASSIFICATION_CATEGORIES = {
-    "Design, Management & Operations of Tourism Products": [
+    "Design_Management_Operations": [
         "Design", "Deployment", "Operation", "Maintenance/Evolution"
     ],
     "Marketing": [
@@ -20,15 +20,15 @@ CLASSIFICATION_CATEGORIES = {
         "Consumption", 
         "Post-Consumption"
     ],
-    "Tourism Fruition": [
+    "Tourism_Fruition": [
         "Fully Digital Experience",
         "Partial Digital Experience",
     ]
 }
 
-TYPES_OF_SOLUTIONS = ["STI", "STT", "STTs", "Consulting Service", "Unknown", "error"]
+TYPES_OF_SOLUTIONS = ["STI", "STT", "STTs", "Consulting Service", "Unknown"]
 
-def _get_last_step_1_classification(document: dict) -> Optional[str]:
+def _get_last_step_1_classification(document: dict) -> str | None:
     """
     Gets the last step_1_classification type from the document.
     
@@ -72,6 +72,41 @@ def _get_manual_possible_stt_ids(document: dict) -> list:
         last_classification = step_1_history[-1]
         return last_classification.get("possible_stts", [])
     return []
+
+
+def _render_previous_step_1_manual_classification(document: dict) -> dict:
+    st.info("Step 1: Select the type of solution.")
+    previous_type = ""
+    was_manual_classified = False
+    
+    if document.get("step_1_classification", False):
+        was_manual_classified = "manual" in document["step_1_classification"]
+        previous_type = document["step_1_classification"]["manual"].get("type", "") if was_manual_classified else ""
+                
+    solution_type = st.selectbox(
+        "Select Solution Type",
+        options=["Not Selected"] + TYPES_OF_SOLUTIONS,
+        index=_get_current_index(previous_type, TYPES_OF_SOLUTIONS)
+    )
+            
+    previous_notes = document["step_1_classification"]["manual"].get("notes", "") if was_manual_classified else ""
+            
+    notes = st.text_area(
+        "Additional Notes",
+        value=previous_notes,
+    )
+        
+    revised_by = st.text_input(
+        "Revised By",
+        value=document["step_1_classification"]["manual"].get("revised_by", "") if was_manual_classified else ""
+    )
+        
+    return {
+        "type": solution_type,
+        "notes": notes,
+        "revised_by": revised_by
+    }
+    
 
 
 def _render_step_2_stt_management():
@@ -123,7 +158,7 @@ def _render_step_2_form_inputs():
             st.divider()
             
 
-def _render_step_3_manual_form(current_classification: dict) -> dict:
+def _render_step_3_manual_form(manual_classification: dict) -> dict:
     classification_data = {}
         
     categories = list(CLASSIFICATION_CATEGORIES.keys())
@@ -132,7 +167,7 @@ def _render_step_3_manual_form(current_classification: dict) -> dict:
     classification_data[first_context] = st.multiselect(
         first_context,
         options=CLASSIFICATION_CATEGORIES[first_context],
-        default=current_classification.get(first_context, [])
+        default=manual_classification.get(first_context, [])
     )
         
     # Second Context
@@ -140,7 +175,7 @@ def _render_step_3_manual_form(current_classification: dict) -> dict:
     classification_data[second_context] = st.multiselect(
         second_context,
         options=CLASSIFICATION_CATEGORIES[second_context],
-        default=current_classification.get(second_context, [])
+        default=manual_classification.get(second_context, [])
     )
         
     # Third Context
@@ -148,17 +183,26 @@ def _render_step_3_manual_form(current_classification: dict) -> dict:
     classification_data[third_context] = st.multiselect(
         third_context,
         options=CLASSIFICATION_CATEGORIES[third_context],
-        default=current_classification.get(third_context, [])
+        default=manual_classification.get(third_context, [])
     )
         
     # Additional notes
-    classification_data["notes"] = st.text_area(
+    notes = st.text_area(
         "Classification Notes",
-        value=current_classification.get("notes", ""),
+        value=manual_classification.get("notes", ""),
         placeholder="Add any additional notes about this classification..."
     )
     
-    return classification_data
+    revised_by = st.text_input(
+        "Revised By",
+        value=manual_classification.get("revised_by", "")    
+    )
+
+    return {
+        **classification_data,
+        "notes": notes,
+        "revised_by": revised_by
+    }
 
 
 def _get_available_steps(document: dict) -> list:
@@ -173,21 +217,23 @@ def _get_available_steps(document: dict) -> list:
     """
     steps = ["Step 1: Type of Solution"]
     
-    # Step 2 is only available if last step_1_classification is "STTs"
-    last_step_1_type = document["manual_revision"]["step_1_type"] if "manual_revision" in document and "step_1_type" in document["manual_revision"] else ""
+    if "step_1_classification" in document and 'manual' in document["step_1_classification"]:
+        step_1_type = document['step_1_classification']['manual']['type']
+    else:
+        step_1_type = ""
     
-    if last_step_1_type == "STTs":
+    if step_1_type == "STTs":
         steps.append("Step 2: Multiple Possible STTs")
     
-    # Step 3 (Taxonomy) is always available
-    steps.append("Step 3: Taxonomy")
+    if step_1_type in ["Consulting Service", "STT"]:
+        steps.append("Step 3: Taxonomy")
     
     return steps
 
 
 def _initialize_stt_entries(
     document: dict,
-    fetch_stts_callback: Optional[Callable[[List], List[dict]]] = None
+    fetch_stts_callback: Callable[[list], list[dict]] | None = None
 ):
     """
     Initializes STT entries in session state by fetching from MongoDB if needed.
@@ -224,10 +270,9 @@ def _initialize_stt_entries(
 
 def _render_manual_classification_form(
     document: dict,
-    current_classification: dict,
-    on_manual_classify: Optional[Callable] = None,
-    fetch_stts_callback: Optional[Callable[[List], List[dict]]] = None
-) -> Optional[dict]:
+    on_manual_classify: Callable | None = None, # the `| None` is only to make it explicit is a function but it can be None. Without that we are saying that is a function that is None by default, which does not makes sense
+    fetch_stts_callback: Callable[[list], list[dict]] | None = None
+) -> dict | None:
     """
     Renders the manual classification input form.
     
@@ -245,56 +290,50 @@ def _render_manual_classification_form(
     # Get available steps based on document state
     available_steps = _get_available_steps(document)
     
+    #!TODO: Missing Step 2
     # Initialize STT entries in session state (only if Step 2 is available)
-    if "Step 2: Multiple Possible STTs" in available_steps:
-        _initialize_stt_entries(document, fetch_stts_callback)
-
+    # if "Step 2: Multiple Possible STTs" in available_steps:
+    #     _initialize_stt_entries(document, fetch_stts_callback)
             
     # Track which step is active
     if "manual_form_step" not in st.session_state:
         st.session_state["manual_form_step"] = 1
     
     # Step selector
-    step_options = ["Step 1: Type of Solution", "Step 2: Multiple Possible STTs", "Step 3: Taxonomy"]
     selected_step = st.radio(
         "Select Step",
-        options=step_options,
+        options=available_steps,
         index=st.session_state["manual_form_step"] - 1,
         horizontal=True,
         key="step_selector"
     )
-    st.session_state["manual_form_step"] = step_options.index(selected_step) + 1
+    st.session_state["manual_form_step"] = available_steps.index(selected_step) + 1
     
     st.divider()
     
-    # Render STT management buttons OUTSIDE the form (only for step 2)
-    if st.session_state["manual_form_step"] == 2:
-        _render_step_2_stt_management()
+    # # Render STT management buttons OUTSIDE the form (only for step 2)
+    # if st.session_state["manual_form_step"] == 2:
+    #     _render_step_2_stt_management()
     
     with st.form(key="manual_classification_form"):
         classification_data = {}
         
         if st.session_state["manual_form_step"] == 1:
-            st.info("Step 1: Select the type of solution.")
-            solution_type = st.selectbox(
-                "Select Solution Type",
-                options=["Not Selected"] + TYPES_OF_SOLUTIONS,
-                index=_get_current_index(current_classification.get("step_1_classification"), TYPES_OF_SOLUTIONS)
-            )
-            classification_data["step_1_manual"] = solution_type 
+            classification_data["step_1_classification"] = _render_previous_step_1_manual_classification(document)
             
-        elif st.session_state["manual_form_step"] == 2:
-            _render_step_2_form_inputs()
-            classification_data["stts"] = st.session_state["stt_entries"]
+        # elif st.session_state["manual_form_step"] == 2:
+        #     #!TODO: Missing Step 2
+        #     _render_step_2_form_inputs()
+        #     classification_data["stts"] = st.session_state["stt_entries"]
             
         else:
-            step3_data = _render_step_3_manual_form(current_classification)
-            classification_data.update(step3_data)
+            manual_classification = document.get("taxonomy", {}).get("manual", {}) if document.get("taxonomy", False) else {}
+            classification_data['taxonomy'] = _render_step_3_manual_form(manual_classification)
         
         # Form buttons outside tabs but inside form
         st.divider()
+        
         col1, col2 = st.columns(2)
-            
         with col1:
             submitted = st.form_submit_button(
                 "💾 Save Classification", 
@@ -315,14 +354,12 @@ def _render_manual_classification_form(
             if "manual_form_step" in st.session_state:
                 del st.session_state["manual_form_step"]
             st.rerun()
-            
-        if submitted:
-            # Gather all data from session state for complete submission
-            full_classification_data = {
-                "solution_type": current_classification.get("solution_type", "Not Selected"),
-                "stts": st.session_state.get("stt_entries", []),
-            }
-            full_classification_data.update(classification_data)
+        
+        if submitted and any([value.get("revised_by", "") == "" for _, value in classification_data.items()]):
+            st.error("Please provide your name in the 'Revised By' field.")
+            return None
+        elif submitted:
+
             # Clean up "Not Selected" values
             cleaned_data = {
                 k: v for k, v in classification_data.items() 
@@ -333,20 +370,20 @@ def _render_manual_classification_form(
                 st.error("Please select at least one classification category.")
                 return None
                 
-            st.success("Classification saved successfully!")
-            st.session_state["show_manual_form"] = False
-            if "stt_entries" in st.session_state:
-                del st.session_state["stt_entries"]
+            # if "stt_entries" in st.session_state:
+            #     del st.session_state["stt_entries"]
                 
             if on_manual_classify:
                 on_manual_classify(document, cleaned_data)
                 
+            st.session_state["show_manual_form"] = False
+            
             return cleaned_data
     
     return None
 
 
-def _get_current_index(current_value: Optional[str], options: list) -> int:
+def _get_current_index(current_value: str | None, options: list) -> int:
     """
     Gets the index for a selectbox based on current value.
     
@@ -362,13 +399,36 @@ def _get_current_index(current_value: Optional[str], options: list) -> int:
     return 0
 
 
+def _render_automatic_classification(document: dict):
+    st.write("### Automatic Classification")
+    current_classification = document['taxonomy']['automatic']
+    index = st.selectbox("Choose Iteration", options=[idx for idx in range(len(current_classification))], index=0)
+            
+    with st.expander("View Current Classification", expanded=True):
+        for key, value in current_classification[index].items():
+            st.write(f"**{key.replace('_', ' ').title()}:** {value}")
+                
+                
+def _render_manual_classification(document: dict):
+    if "current_classification" not in st.session_state:
+        st.session_state["current_classification"] = {}
+        
+    st.write("### Manual Classification")
+    current_classification = document['taxonomy']['manual']
+    st.session_state["current_classification"] = current_classification
+            
+    with st.expander("View Current Classification", expanded=True):
+        for key, value in current_classification.items():
+            st.write(f"**{key.replace('_', ' ').title()}:** {value}")
+
+
 def render_classification_form(
-    document: Optional[dict],
-    on_automatic_classify: Optional[Callable] = None,
-    on_manual_classify: Optional[Callable] = None,
-    on_reclassify: Optional[Callable] = None,
-    fetch_stts_callback: Optional[Callable[[List], List[dict]]] = None
-) -> Optional[dict]:
+    document: dict | None,
+    on_automatic_classify: Callable | None = None,
+    on_manual_classify: Callable | None = None,
+    on_reclassify: Callable | None = None,
+    fetch_stts_callback: Callable[[list], list[dict]] | None = None
+) -> dict | None:
     """
     Renders the classification form for a solution.
     
@@ -390,20 +450,26 @@ def render_classification_form(
     
     st.subheader("🏷️ Classification")
     
+    is_automatic_classified = False
+    
     # Get current classification if exists
-    current_classification = document.get("classification", {})
-    is_classified = bool(current_classification)
+    if 'taxonomy' in document and 'manual' in document['taxonomy'] and 'automatic' in document['taxonomy']:
+        col1, col2 = st.columns([1, 1])
+        with col1:
+            _render_automatic_classification(document)
+            is_automatic_classified = True
+        with col2:
+            _render_manual_classification(document)
+    elif 'taxonomy' in document and 'automatic' in document['taxonomy']:
+        _render_automatic_classification(document)
+        is_automatic_classified = True
+    elif 'taxonomy' in document and 'manual' in document['taxonomy']:
+        _render_manual_classification(document)
+            
     
     # Display current classification status
-    if is_classified:
-        col1, col2 = st.columns([1, 3])
-        with col1:
-            st.success("This solution is already classified.")
-        with col2.expander("View Current Classification"):
-            for key, value in current_classification.items():
-                st.write(f"**{key.replace('_', ' ').title()}:** {value}")
-    else:
-        st.warning("This solution has not been classified yet.")
+    if not is_automatic_classified:
+        st.warning("This solution has not been classified by a language model yet.")
     
     st.divider()
     
@@ -413,7 +479,7 @@ def render_classification_form(
     col1, col2 = st.columns(2)
     
     with col1:
-        if is_classified:
+        if is_automatic_classified:
             if st.button("🔄 Re-classify (API)", use_container_width=True, type="secondary"):
                 st.session_state["classification_action"] = ClassificationAction.RECLASSIFY
                 st.info("Re-classification will be triggered via API endpoint.")
@@ -434,10 +500,9 @@ def render_classification_form(
     if st.session_state.get("show_manual_form", False):
         st.divider()
         return _render_manual_classification_form(
-            document, 
-            current_classification,
-            on_manual_classify,
-            fetch_stts_callback
+            document=document, 
+            on_manual_classify=on_manual_classify,
+            fetch_stts_callback=fetch_stts_callback
         )
     
     return None

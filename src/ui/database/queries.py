@@ -1,4 +1,4 @@
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Tuple
 from bson import ObjectId
 from datetime import datetime
 from .connection import get_collection
@@ -87,53 +87,56 @@ def get_solution_by_id(solution_id: str) -> Optional[Dict[str, Any]]:
         return None
 
 
-def update_solution_classification(
+def update_manual_classification(
     solution_id: str,
-    classification_data: Dict[str, Any],
-    revised_by: str,
-    classified_by: str = "manual",
-) -> bool:
+    classification_data: Dict[str, Any]
+) -> Tuple[bool, Optional[str]]:
     """
     Updates the classification for a solution.
     
     Args:
         solution_id: The string representation of the ObjectId
         classification_data: The classification data to save
-        classified_by: Source of classification ("manual", "automatic", "api")
         
     Returns:
         True if update was successful, False otherwise
     """
     collection = get_collection()
     if collection is None:
-        return False
+        return False, "Collection not found"
     
     try:
         object_id = ObjectId(solution_id)
         
-        if classified_by == "manual":
-            manual_revision = {
-                "revised_by": revised_by,
-                "timestamp": datetime.utcnow()
-                
-            }
+        updates = {}
         
-        update_data = {
-            "$set": {
-                "classification": classification_data,
-                "classification_metadata": {
-                    "classified_by": classified_by,
-                    "classified_at": datetime.utcnow(),
-                    "last_updated": datetime.utcnow()
-                }
-            }
+        metadata = {
+            "timestamp": datetime.utcnow()
         }
         
-        result = collection.update_one({"_id": object_id}, update_data)
-        return result.modified_count > 0
+        if "step_1_classification" in classification_data:
+            field_name = "step_1_classification.manual"
+            updates[field_name] = classification_data["step_1_classification"]
+            updates[field_name].update(metadata)
+            
+        elif "step_2_classification" in classification_data:
+            #!TODO: Implement Step 2 classification update
+            print("Step 2 classification update not yet implemented.")
+            
+        elif "taxonomy" in classification_data:
+            field_name = "taxonomy.manual"
+            updates[field_name] = classification_data["taxonomy"]
+            updates[field_name].update(metadata)
+        
+        else:
+            raise ValueError("No valid classification data provided.")
+            
+        
+        result = collection.update_one({"_id": object_id}, {"$set": updates})
+        return result.modified_count > 0, "Success"
     except Exception as e:
         print(f"Error updating classification: {e}")
-        return False
+        return False, str(e)
 
 
 def clear_solution_classification(solution_id: str) -> bool:

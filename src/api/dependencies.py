@@ -3,6 +3,13 @@ from pathlib import Path
 import os
 from typing import Optional, Dict, Any, Tuple
 import yaml
+from datetime import datetime
+import re
+import tempfile
+import logging
+
+
+logger = logging.getLogger(__name__)
 
 # Add project root to path
 import sys
@@ -34,14 +41,17 @@ class Settings:
         with open(self.config_path, 'r', encoding='utf-8') as f:
             return yaml.safe_load(f)
         
-    def get_step_config(self, step_num: str) -> Dict[str, Any]:
+    def get_step_config(self, step_num: str) -> dict[str, Any]:
         """Get configuration for a specific step"""
         steps = self.config.get('steps', {})
         if step_num not in steps:
             raise ValueError(f"Step '{step_num}' not found in API configuration")
+        
+        if '2' in step_num:
+            steps[step_num].update(self.config.get('metrics', {}))
         return steps[step_num]
     
-    def get_model_step_config(self, step_num: str) -> Dict[str, Any]:
+    def get_model_step_config(self, step_num: str) -> dict[str, Any]:
         """Get configuration for a specific step"""
         step = self.get_step_config(step_num)
         return step['model_config']
@@ -67,6 +77,136 @@ class MLflowPromptLoader:
         self._mlflow_trackers: Dict[str, MLflowTracker] = {}
         self._loaded_prompts: Dict[str, Dict[str, Any]] = {}
         self._loaded_models: Dict[str, Model] = {}
+        self._current_config_artifact: Dict[str, str] = {}
+    
+    def _compare_configs(
+        self, 
+        local: Dict[str, Any], 
+        remote: Dict[str, Any], 
+        path: str = ""
+    ) -> Dict[str, Any]:
+        """
+        Recursively compare two config dictionaries.
+        
+        Returns:
+            Dict with differences in format:
+            {'path.to.key': {'local': value1, 'remote': value2}}
+        """
+        differences = {}
+        
+        all_keys = set(local.keys()) | set(remote.keys())
+        
+        print("Local: ", json.dumps(local, indent=2))
+        print("Remote: ", json.dumps(remote, indent=2))
+        
+        for key in all_keys:
+            current_path = f"{path}.{key}" if path else key
+            
+            if key not in local:
+                differences[current_path] = {'local': None, 'remote': remote[key]}
+            elif key not in remote:
+                differences[current_path] = {'local': local[key], 'remote': None}
+            elif isinstance(local[key], dict) and isinstance(remote[key], dict):
+                nested_diff = self._compare_configs(local[key], remote[key], current_path)
+                differences.update(nested_diff)
+            elif local[key] != remote[key]:
+                differences[current_path] = {'local': local[key], 'remote': remote[key]}
+        
+        return differences
+        
+    def check_config_artifact_sync(self, step_num: str, step_config: dict) -> Dict[str, Any]:
+        """
+        Check artifacts in the active MLflow run, find the most recent one by timestamp,
+        and compare its content with the local config.
+        
+        Args:
+            step_num: The step number to check artifacts for
+            
+        Returns:
+            Dict with keys:
+                - 'in_sync': bool indicating if configs match
+                - 'most_recent_artifact': name of the most recent artifact
+                - 'artifact_timestamp': datetime of the most recent artifact
+                - 'differences': dict of differences if not in sync (empty if in sync)
+        """
+        def _error_dict(message: str) -> Dict[str, Any]:
+            return {
+                'in_sync': False,
+                'most_recent_artifact': None,
+                'artifact_timestamp': None,
+                'differences': {'error': message}
+            }
+        
+        import mlflow
+        
+        tracker = self.get_tracker(step_num)
+        
+        # Get the active run
+        active_run = mlflow.active_run()
+        if active_run is None:
+            return _error_dict('No active MLflow run')
+        
+        run_id = active_run.info.run_id
+        artifact_uri = active_run.info.artifact_uri
+        
+        try:
+            artifacts = tracker.list_artifacts(run_id, path="configs")
+        except Exception as e:
+            return _error_dict(f'Failed to list artifacts: {str(e)}')
+        
+        if not artifacts:
+            return _error_dict('No artifacts found in configs/ folder')
+        
+        # Parse timestamps from artifact names (format: name_timestamp.ext)
+        timestamp_pattern = re.compile(r'(.+)_(\d{8}_\d{6})(\.\w+)?$')
+        
+        artifacts_with_timestamps = []
+        for artifact in artifacts:
+            filename = Path(artifact.path).stem  # Get filename without extension
+            ext = Path(artifact.path).suffix
+            
+            match = timestamp_pattern.match(filename + ext)
+            if match:
+                name = match.group(1)
+                timestamp_str = match.group(2)
+                try:
+                    timestamp = datetime.strptime(timestamp_str, '%Y%m%d_%H%M%S')
+                    artifacts_with_timestamps.append({
+                        'path': artifact.path,
+                        'name': name,
+                        'timestamp': timestamp,
+                        'is_dir': artifact.is_dir
+                    })
+                except ValueError:
+                    continue
+        
+        if not artifacts_with_timestamps:
+            return _error_dict('No artifacts with valid timestamps found in configs/ folder')
+        
+        # Find the most recent artifact
+        most_recent = max(artifacts_with_timestamps, key=lambda x: x['timestamp'])
+        
+        # Download and load the most recent artifact
+        with tempfile.TemporaryDirectory() as tmpdir:
+            
+            artifact_path = tracker.download_artifacts(
+                run_id, 
+                most_recent['path'], 
+                tmpdir
+            )
+            
+            with open(artifact_path, 'r', encoding='utf-8') as f:
+                artifact_content = yaml.safe_load(f)
+        
+        # Compare with local config
+        differences = self._compare_configs(step_config, artifact_content)
+        
+        return {
+            'in_sync': len(differences) == 0,
+            'most_recent_artifact': most_recent['path'],
+            'artifact_timestamp': most_recent['timestamp'],
+            'differences': differences
+        }
         
     def get_tracker(self, step_num: str) -> MLflowTracker:
         """Get or create MLflow tracker for a step"""
@@ -93,6 +233,16 @@ class MLflowPromptLoader:
                 temperature=float(model_config.get('parameters', {}).get('temperature', 0.0))
             )
         return model_config['name'], self._loaded_models[step_num] 
+    
+    def set_trace_tags(self, step_num: str, trace_id: str, success: bool) -> None:
+        """Set tags on a trace including the config artifact name"""
+        tracker = self.get_tracker(step_num)
+        tracker.set_trace_tag(trace_id, "success", str(success))
+        
+        config_artifact = self._current_config_artifact.get(step_num)
+        if config_artifact:
+            tracker.set_trace_tag(trace_id, "config_artifact", config_artifact)
+    
 
     def load_prompts_for_step(self, step_num: str) -> Dict[str, Any]:
         """
@@ -128,6 +278,18 @@ class MLflowPromptLoader:
         tracker.set_experiment()
         
         tracker.start_run(step_config, tags={}, include_timestamp=False)
+        
+        comparison = self.check_config_artifact_sync(step_num, step_config)
+        
+        if not comparison['in_sync']:
+            print(f"Local config for step '{step_num}' is NOT in sync with the most recent artifact.")
+            timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+            artifact_name = f"api_config_{timestamp}.yaml"
+            tracker.log_artifact(step_config, artifact_path = "configs/", artifact_name=artifact_name)
+            self._current_config_artifact[step_num] = artifact_name
+        else:
+            print(f"Local config for step '{step_num}' is in sync with the most recent artifact.")
+            self._current_config_artifact[step_num] = Path(comparison['most_recent_artifact']).name
         
         return result
 
