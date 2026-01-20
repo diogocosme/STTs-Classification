@@ -85,6 +85,46 @@ def get_solution_by_id(solution_id: str) -> Optional[Dict[str, Any]]:
     except Exception as e:
         print(f"Error retrieving solution: {e}")
         return None
+    
+
+def update_automatic_classification(
+    solution_id: str,
+    classification_data: Dict[str, Any]
+) -> Tuple[bool, Optional[str]]:
+
+    collection = get_collection()
+    if collection is None:
+        return False, "Collection not found"
+    
+    try:
+        object_id = ObjectId(solution_id)
+        
+        push_updates = {}
+        set_updates = {}
+        
+        if "step_1_classification" in classification_data:
+            field_name = "step_1_classification.automatic"
+            push_updates[field_name] = classification_data["step_1_classification"]
+            set_updates["step_1_classification.valid_index"] = -1
+            
+        elif "step_2_classification" in classification_data:
+            #!TODO: Implement Step 2 classification update
+            print("Step 2 classification update not yet implemented.")
+            
+        elif "taxonomy" in classification_data:
+            field_name = "taxonomy.automatic"
+            push_updates[field_name] = classification_data["taxonomy"]
+            set_updates["taxonomy.valid_index"] = -1
+        
+        else:
+            raise ValueError("No valid classification data provided.")
+            
+        
+        result = collection.update_one({"_id": object_id}, {"$set": set_updates, "$push": push_updates})
+        return result.modified_count > 0, "Success"
+    except Exception as e:
+        print(f"Error updating classification: {e}")
+        return False, str(e)
 
 
 def update_manual_classification(
@@ -111,7 +151,7 @@ def update_manual_classification(
         updates = {}
         
         metadata = {
-            "timestamp": datetime.utcnow()
+            "timestamp": datetime.now(datetime.timezone.utc)
         }
         
         if "step_1_classification" in classification_data:

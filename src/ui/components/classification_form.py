@@ -426,7 +426,6 @@ def render_classification_form(
     document: dict | None,
     on_automatic_classify: Callable | None = None,
     on_manual_classify: Callable | None = None,
-    on_reclassify: Callable | None = None,
     fetch_stts_callback: Callable[[list], list[dict]] | None = None
 ) -> dict | None:
     """
@@ -436,7 +435,6 @@ def render_classification_form(
         document: The current solution document
         on_automatic_classify: Callback for automatic classification (API call)
         on_manual_classify: Callback for manual classification (internal function)
-        on_reclassify: Callback for re-classification (API call)
         fetch_stts_callback: Callback to fetch STT documents by ObjectIds from MongoDB.
                             Should accept List[ObjectId] and return List[dict] with 
                             'name' and 'description' fields.
@@ -476,6 +474,33 @@ def render_classification_form(
     # Action buttons
     st.write("### Classification Actions")
     
+    # Initialize step selection in session state
+    if "selected_classification_step" not in st.session_state:
+        st.session_state["selected_classification_step"] = "step_1"
+        
+    # Step selector for automatic classification
+    col_step, _ = st.columns([2, 1])
+    with col_step:
+        st.write("**Select Classification Step:**")
+        selected_step = st.radio(
+            "Choose which step to execute",
+            options=["Step 1: Type Classification", "Step 2: Possible STTs", "Step 3: Taxonomy"],
+            index=["step_1", "step_2", "step_3"].index(st.session_state["selected_classification_step"]),
+            horizontal=True,
+            key="step_radio",
+            label_visibility="collapsed"
+        )
+        
+        # Map selection to step key
+        step_map = {
+            "Step 1: Type Classification": "step_1",
+            "Step 2: Possible STTs": "step_2",
+            "Step 3: Taxonomy": "step_3"
+        }
+        st.session_state["selected_classification_step"] = step_map[selected_step]
+    
+    st.divider()
+    
     col1, col2 = st.columns(2)
     
     with col1:
@@ -483,14 +508,14 @@ def render_classification_form(
             if st.button("🔄 Re-classify (API)", use_container_width=True, type="secondary"):
                 st.session_state["classification_action"] = ClassificationAction.RECLASSIFY
                 st.info("Re-classification will be triggered via API endpoint.")
-                if on_reclassify:
-                    on_reclassify(document)
+                if on_automatic_classify:
+                    on_automatic_classify(document, st.session_state["selected_classification_step"])
         else:
             if st.button("🤖 Automatic Classification (API)", use_container_width=True, type="primary"):
                 st.session_state["classification_action"] = ClassificationAction.AUTOMATIC
                 st.info("Automatic classification will be triggered via API endpoint.")
                 if on_automatic_classify:
-                    on_automatic_classify(document)
+                    on_automatic_classify(document, st.session_state["selected_classification_step"])
     
     with col2:
         if st.button("✏️ Manual Classification", use_container_width=True, type="secondary"):

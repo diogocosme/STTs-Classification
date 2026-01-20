@@ -3,6 +3,7 @@ from .queries import (
     search_solutions,
     get_solution_by_id,
     update_manual_classification,
+    update_automatic_classification,
     get_all_data_sources,
     get_classification_statistics
 )
@@ -15,6 +16,7 @@ __all__ = [
     "search_solutions",
     "get_solution_by_id",
     "update_manual_classification",
+    "update_automatic_classification",
     "get_all_data_sources",
     "get_classification_statistics"
 ]
