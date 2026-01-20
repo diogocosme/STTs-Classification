@@ -1,6 +1,8 @@
 import streamlit as st
 from typing import Optional
 from dotenv import load_dotenv
+import os
+import requests
 
 # Load environment variables
 load_dotenv()
@@ -18,6 +20,7 @@ from components import (
 from database import (
     search_solutions,
     update_manual_classification,
+    update_automatic_classification,
     get_classification_statistics,
     check_connection
 )
@@ -29,6 +32,9 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+# API endpoint configuration
+API_ENDPOINT = os.getenv("API_ENDPOINT", "http://localhost:8000")
 
 
 def init_session_state():
@@ -44,35 +50,84 @@ def init_session_state():
     if 'data_source' not in st.session_state:
         st.session_state["data_source"] = None
 
-
-def trigger_automatic_classification(document: dict) -> None:
+def trigger_step_classification(document: dict, step: str) -> None:
     """
-    Trigger automatic classification via API endpoint.
-    
-    TODO: Replace with actual API call
+    Trigger classification for a specific step via API endpoint.
     
     Args:
         document: The solution document to classify
+        step: The step to run ('step_1', 'step_2', or 'step_3')
     """
-    st.info(f"🤖 Triggering automatic classification for: {document.get('name')}")
-    st.warning("API endpoint not yet implemented")
-    # TODO: Implement API call
-    # response = requests.post(f"{API_ENDPOINT}/classify", json={"id": document["_id"]})
-
-
-def trigger_reclassification(document: dict) -> None:
-    """
-    Trigger re-classification via API endpoint.
+    # def _save_to_document_result(result: dict, step: str):
+    #     if document.get(step, False) and "automatic" in document[step]:
+    #         document[step]["automatic"].append(result)
+    #         document[step]["valid_index"] = len(document[step]["automatic"]) - 1
+    #     else:
+    #         document[step]["automatic"] = [result]
+    #         document[step]["valid_index"] = 0
     
-    TODO: Replace with actual API call
-    
-    Args:
-        document: The solution document to re-classify
-    """
-    st.info(f"🔄 Triggering re-classification for: {document.get('name')}")
-    st.warning("API endpoint not yet implemented")
-    # TODO: Implement API call
-    # response = requests.post(f"{API_ENDPOINT}/reclassify", json={"id": document["_id"]})
+    try:
+        st.info(f"🤖 Running {step} classification for: {document.get('name')}")
+        
+        # Prepare request payload
+        payload = {
+            "solution_name": document.get("name", ""),
+            "solution_description": document.get("description", "")
+        }
+        
+        # Call the appropriate endpoint
+        response = requests.post(
+            f"{API_ENDPOINT}/classify/{step}",
+            json=payload,
+            timeout=60
+        )
+        
+        if response.status_code == 200:
+            result = response.json()
+            st.success(f"✅ {step} classification completed!")
+            
+            # Display results based on step
+            if step == "step_1":
+                response_dict = {
+                    "type": result.get("predicted_label"),
+                    "trace_id": result.get("trace_id"),
+                    "model_used": result.get("model_used")
+                }
+                st.json(response_dict)
+                # _save_to_document_result(response_dict, step)
+                    
+                
+            # elif step == "step_2":
+            #!TODO: Implement Step 2 result 
+            #     st.json({
+            #         "possible_stts": result.get("possible_stts"),
+            #         "trace_id": result.get("trace_id"),
+            #         "model_used": result.get("model_used")
+            #     })
+            else:
+                response_dict = result.get("predicted_classes")
+                response_dict['trace_id'] = result.get("trace_id")
+                response_dict['model_used'] = result.get("model_used")
+                
+                st.json(response_dict)
+                # _save_to_document_result(response_dict, step)
+            
+            update_automatic_classification(
+                solution_id=str(document.get("_id")), 
+                classification_data=response_dict
+            )
+            # st.session_state["selected_solution"] = document
+            
+        else:
+            st.error(f"❌ Classification failed with status code: {response.status_code}")
+            st.error(f"Error: {response.text}")
+            
+    except requests.exceptions.Timeout:
+        st.error("❌ Request timed out. Please try again.")
+    except requests.exceptions.ConnectionError:
+        st.error(f"❌ Could not connect to API at {API_ENDPOINT}")
+    except Exception as e:
+        st.error(f"❌ An error occurred: {str(e)}")
 
 
 def save_manual_classification(document: dict, classification_data: dict) -> None:
@@ -191,9 +246,8 @@ def main():
         
         render_classification_form(
             document=st.session_state["selected_solution"],
-            on_automatic_classify=trigger_automatic_classification,
-            on_manual_classify=save_manual_classification,
-            on_reclassify=trigger_reclassification
+            on_automatic_classify=lambda doc, step: trigger_step_classification(doc, step),
+            on_manual_classify=lambda doc, classification_data: save_manual_classification(doc, classification_data)
         )
 
 

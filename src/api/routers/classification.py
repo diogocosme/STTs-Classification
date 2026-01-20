@@ -143,8 +143,43 @@ async def classify_step_3(
             
         prompt_loader.set_trace_tags('step_3', trace_id, success)
         
+        if 'error' not in output:
+            # print(f"Predicted Label: {response_dict['predicted_label']}")
+            categories = output['categories']
+            
+            DESIGN_MANAGEMENT_OPERATIONS = "Design_Management_Operations"
+            MARKETING = "Marketing"
+            TOURISM_FRUITION = "Tourism_Fruition"
+            contexts = [DESIGN_MANAGEMENT_OPERATIONS, MARKETING, TOURISM_FRUITION]
+            taxonomy = {context: [] for context in contexts}
+            
+            for cat in categories:
+                cat_lower = cat.lower()
+                if "fully" in cat_lower:
+                    taxonomy[TOURISM_FRUITION].append("Fully Digital Experience")
+                elif "partial" in cat_lower:
+                    taxonomy[TOURISM_FRUITION].append("Partial Digital Experience")
+                elif "pre" in cat_lower and "consumption" in cat_lower:
+                    taxonomy[MARKETING].append("Pre-Consumption")
+                elif "post" in cat_lower and "consumption" in cat_lower:
+                    taxonomy[MARKETING].append("Post-Consumption")
+                elif "consumption" in cat_lower:
+                    taxonomy[MARKETING].append("Consumption")
+                elif "design" in cat_lower:
+                    taxonomy[DESIGN_MANAGEMENT_OPERATIONS].append("Design")
+                elif "deployment" in cat_lower:
+                    taxonomy[DESIGN_MANAGEMENT_OPERATIONS].append("Deployment")
+                elif "operation" in cat_lower:
+                    taxonomy[DESIGN_MANAGEMENT_OPERATIONS].append("Operation")
+                elif "maintenance" in cat_lower:
+                    taxonomy[DESIGN_MANAGEMENT_OPERATIONS].append("Maintenance/Evolution")
+                else:
+                    print(f"Unrecognized category: {cat}")
+        else:
+            taxonomy = {}
+            
         return Step3Response(
-            predicted_classes=output,
+            predicted_classes=taxonomy,
             raw_response=str(output),
             trace_id=trace_id,
             model_used=model_name

@@ -92,6 +92,7 @@ class MLflowPromptLoader:
             Dict with differences in format:
             {'path.to.key': {'local': value1, 'remote': value2}}
         """
+        import json
         differences = {}
         
         all_keys = set(local.keys()) | set(remote.keys())
