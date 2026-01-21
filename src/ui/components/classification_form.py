@@ -116,13 +116,13 @@ def _render_step_2_stt_management():
     col1, col2 = st.columns([1, 1])
     
     with col1:
-        if st.button("➕ Add Another STT", use_container_width=True):
+        if st.button("➕ Add Another STT", width="stretch"):
             st.session_state["stt_entries"].append({"name": "", "description": ""})
             st.rerun()
     
     with col2:
         if len(st.session_state["stt_entries"]) > 1:
-            if st.button("🗑️ Remove Last STT", use_container_width=True):
+            if st.button("🗑️ Remove Last STT", width="stretch"):
                 st.session_state["stt_entries"].pop()
                 st.rerun()
     
@@ -337,14 +337,14 @@ def _render_manual_classification_form(
         with col1:
             submitted = st.form_submit_button(
                 "💾 Save Classification", 
-                use_container_width=True, 
+                width="stretch", 
                 type="primary"
             )
             
         with col2:
             cancelled = st.form_submit_button(
                 "❌ Cancel", 
-                use_container_width=True
+                width="stretch"
             )
             
         if cancelled:
@@ -505,20 +505,18 @@ def render_classification_form(
     
     with col1:
         if is_automatic_classified:
-            if st.button("🔄 Re-classify (API)", use_container_width=True, type="secondary"):
+            if st.button("🔄 Re-classify (API)", width="stretch", type="secondary"):
                 st.session_state["classification_action"] = ClassificationAction.RECLASSIFY
-                st.info("Re-classification will be triggered via API endpoint.")
                 if on_automatic_classify:
                     on_automatic_classify(document, st.session_state["selected_classification_step"])
         else:
-            if st.button("🤖 Automatic Classification (API)", use_container_width=True, type="primary"):
+            if st.button("🤖 Automatic Classification (API)", width="stretch", type="primary"):
                 st.session_state["classification_action"] = ClassificationAction.AUTOMATIC
-                st.info("Automatic classification will be triggered via API endpoint.")
                 if on_automatic_classify:
                     on_automatic_classify(document, st.session_state["selected_classification_step"])
     
     with col2:
-        if st.button("✏️ Manual Classification", use_container_width=True, type="secondary"):
+        if st.button("✏️ Manual Classification", width="stretch", type="secondary"):
             st.session_state["show_manual_form"] = True
     
     # Manual classification form

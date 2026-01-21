@@ -133,7 +133,7 @@ def render_solution_data(document: dict, data_source: str) -> None:
     
     # Create and display DataFrame
     df = pd.DataFrame([data_row], columns=pd.MultiIndex.from_tuples(columns))
-    st.dataframe(df, use_container_width=True, hide_index=True)
+    st.dataframe(df, width="stretch", hide_index=True)
     
     
 def render_json_viewer(document: dict) -> None:

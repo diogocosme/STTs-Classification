@@ -47,7 +47,7 @@ def render_search_form() -> Tuple[Optional[str], Optional[str], Optional[int]]:
                 help="Optional: Filter by specific page number"
             )
         
-        submitted = st.form_submit_button("🔎 Search", use_container_width=True)
+        submitted = st.form_submit_button("🔎 Search", width="stretch")
     
     if submitted:
         # Process form values
