@@ -21,8 +21,9 @@ from database import (
     search_solutions,
     update_manual_classification,
     update_automatic_classification,
-    get_classification_statistics,
-    check_connection
+    # get_classification_statistics,
+    check_connection,
+    check_api_connection
 )
 
 # Page configuration
@@ -58,14 +59,6 @@ def trigger_step_classification(document: dict, step: str) -> None:
         document: The solution document to classify
         step: The step to run ('step_1', 'step_2', or 'step_3')
     """
-    # def _save_to_document_result(result: dict, step: str):
-    #     if document.get(step, False) and "automatic" in document[step]:
-    #         document[step]["automatic"].append(result)
-    #         document[step]["valid_index"] = len(document[step]["automatic"]) - 1
-    #     else:
-    #         document[step]["automatic"] = [result]
-    #         document[step]["valid_index"] = 0
-    
     try:
         st.info(f"🤖 Running {step} classification for: {document.get('name')}")
         
@@ -94,7 +87,6 @@ def trigger_step_classification(document: dict, step: str) -> None:
                     "model_used": result.get("model_used")
                 }
                 st.json(response_dict)
-                # _save_to_document_result(response_dict, step)
                     
                 
             # elif step == "step_2":
@@ -110,14 +102,15 @@ def trigger_step_classification(document: dict, step: str) -> None:
                 response_dict['model_used'] = result.get("model_used")
                 
                 st.json(response_dict)
-                # _save_to_document_result(response_dict, step)
             
-            update_automatic_classification(
+            success, msg = update_automatic_classification(
                 solution_id=str(document.get("_id")), 
-                classification_data=response_dict
+                classification_data=response_dict,
+                step=step
             )
             # st.session_state["selected_solution"] = document
-            
+            if not success:
+                st.error("❌ Failed to update classification in database: " + msg)
         else:
             st.error(f"❌ Classification failed with status code: {response.status_code}")
             st.error(f"Error: {response.text}")
@@ -166,6 +159,11 @@ def render_sidebar():
             st.success("🟢 Connected to MongoDB")
         else:
             st.error("🔴 Disconnected from MongoDB")
+            
+        if check_api_connection():
+            st.success("🟢 FAST API")
+        else:
+            st.error("🔴 FAST API")
         
         
         st.markdown("""
@@ -194,7 +192,7 @@ def render_sidebar():
         st.markdown("---")
         
         # Clear selection button
-        if st.button("🗑️ Clear Selection", use_container_width=True):
+        if st.button("🗑️ Clear Selection", width="stretch"):
             st.session_state["selected_solution"] = None
             st.session_state["search_results"] = []
             st.session_state["show_manual_form"] = False

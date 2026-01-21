@@ -5,10 +5,12 @@ from pymongo.collection import Collection
 from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 from typing import Optional
 import os
+import requests
 
 
 # MongoDB connection settings
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
+API_ENDPOINT= os.getenv("API_ENDPOINT", "http://localhost:8000")
 DATABASE_NAME = "Extracted_Solutions"
 COLLECTION_NAME = "Solutions"
 
@@ -107,4 +109,18 @@ def check_connection() -> bool:
         client.admin.command('ping')
         return True
     except Exception:
+        return False
+    
+
+def check_api_connection() -> bool:
+    """
+    Check if the FastAPI backend is accessible.
+    
+    Returns:
+        bool: True if API is reachable, False otherwise
+    """
+    try:
+        response = requests.get(f"{API_ENDPOINT}/health", timeout=5)
+        return response.status_code == 200
+    except:
         return False
