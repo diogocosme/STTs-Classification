@@ -584,8 +584,8 @@ class MLflowTracker:
         
     def list_artifacts(self, run_id: str, path: str = "") -> list[mlflow.entities.FileInfo]:
         """List artifacts in the current MLflow run at the specified path"""
-        return mlflow.list_artifacts(run_id=run_id, artifact_path=path)
+        return mlflow.artifacts.list_artifacts(run_id=run_id, artifact_path=path)
     
     def download_artifacts(self, run_id: str, artifact_path: str, dst_path: str) -> str:
         """Download artifacts from the current MLflow run to the specified local path"""
-        return mlflow.download_artifacts(run_id=run_id, artifact_path=artifact_path, dst_path=dst_path)
+        return mlflow.artifacts.download_artifacts(run_id=run_id, artifact_path=artifact_path, dst_path=dst_path)

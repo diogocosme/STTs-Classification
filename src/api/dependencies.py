@@ -78,6 +78,47 @@ class MLflowPromptLoader:
         self._loaded_prompts: Dict[str, Dict[str, Any]] = {}
         self._loaded_models: Dict[str, Model] = {}
         self._current_config_artifact: Dict[str, str] = {}
+        
+    def _values_equal(self, val1: Any, val2: Any) -> bool:
+        """
+        Compare two values with type coercion for common YAML issues.
+        """
+        # Handle None/null
+        if val1 is None and val2 is None:
+            return True
+        if val1 is None or val2 is None:
+            return False
+        
+        # Handle numeric comparisons (int vs float, string numbers)
+        if isinstance(val1, (int, float)) and isinstance(val2, (int, float)):
+            return float(val1) == float(val2)
+        
+        # Handle string-to-number comparisons
+        if isinstance(val1, str) and isinstance(val2, (int, float)):
+            try:
+                return float(val1) == float(val2)
+            except ValueError:
+                return False
+        if isinstance(val2, str) and isinstance(val1, (int, float)):
+            try:
+                return float(val1) == float(val2)
+            except ValueError:
+                return False
+        
+        # Handle boolean vs string comparisons
+        if isinstance(val1, bool) and isinstance(val2, str):
+            return str(val1).lower() == val2.lower()
+        if isinstance(val2, bool) and isinstance(val1, str):
+            return str(val2).lower() == val1.lower()
+        
+        # Handle list comparisons
+        if isinstance(val1, list) and isinstance(val2, list):
+            if len(val1) != len(val2):
+                return False
+            return all(self._values_equal(v1, v2) for v1, v2 in zip(val1, val2))
+        
+        # Default comparison
+        return val1 == val2
     
     def _compare_configs(
         self, 
@@ -92,26 +133,25 @@ class MLflowPromptLoader:
             Dict with differences in format:
             {'path.to.key': {'local': value1, 'remote': value2}}
         """
-        import json
         differences = {}
         
         all_keys = set(local.keys()) | set(remote.keys())
         
-        print("Local: ", json.dumps(local, indent=2))
-        print("Remote: ", json.dumps(remote, indent=2))
-        
         for key in all_keys:
             current_path = f"{path}.{key}" if path else key
             
+            local_value = local.get(key)
+            remote_value = remote.get(key)
+            
             if key not in local:
-                differences[current_path] = {'local': None, 'remote': remote[key]}
+                differences[current_path] = {'local': None, 'remote': remote_value}
             elif key not in remote:
-                differences[current_path] = {'local': local[key], 'remote': None}
-            elif isinstance(local[key], dict) and isinstance(remote[key], dict):
-                nested_diff = self._compare_configs(local[key], remote[key], current_path)
+                differences[current_path] = {'local': local_value, 'remote': None}
+            elif isinstance(local_value, dict) and isinstance(remote_value, dict):
+                nested_diff = self._compare_configs(local_value, remote_value, current_path)
                 differences.update(nested_diff)
-            elif local[key] != remote[key]:
-                differences[current_path] = {'local': local[key], 'remote': remote[key]}
+            elif not self._values_equal(local_value, remote_value):
+                differences[current_path] = {'local': local_value, 'remote': remote_value}
         
         return differences
         
@@ -148,7 +188,7 @@ class MLflowPromptLoader:
             return _error_dict('No active MLflow run')
         
         run_id = active_run.info.run_id
-        artifact_uri = active_run.info.artifact_uri
+        # artifact_uri = active_run.info.artifact_uri
         
         try:
             artifacts = tracker.list_artifacts(run_id, path="configs")
@@ -284,6 +324,7 @@ class MLflowPromptLoader:
         
         if not comparison['in_sync']:
             print(f"Local config for step '{step_num}' is NOT in sync with the most recent artifact.")
+            print("Differences found:", comparison['differences'])
             timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
             artifact_name = f"api_config_{timestamp}.yaml"
             tracker.log_artifact(step_config, artifact_path = "configs/", artifact_name=artifact_name)
