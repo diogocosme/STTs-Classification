@@ -89,7 +89,8 @@ def get_solution_by_id(solution_id: str) -> Optional[Dict[str, Any]]:
 
 def update_automatic_classification(
     solution_id: str,
-    classification_data: Dict[str, Any]
+    classification_data: Dict[str, Any],
+    step: str
 ) -> Tuple[bool, Optional[str]]:
 
     collection = get_collection()
@@ -102,23 +103,22 @@ def update_automatic_classification(
         push_updates = {}
         set_updates = {}
         
-        if "step_1_classification" in classification_data:
-            field_name = "step_1_classification.automatic"
-            push_updates[field_name] = classification_data["step_1_classification"]
-            set_updates["step_1_classification.valid_index"] = -1
-            
-        elif "step_2_classification" in classification_data:
+        field_name = ""
+        if "step_1" == step:
+            field_name = "step_1_classification"
+        
+        elif "step_2" == step:
             #!TODO: Implement Step 2 classification update
             print("Step 2 classification update not yet implemented.")
             
-        elif "taxonomy" in classification_data:
-            field_name = "taxonomy.automatic"
-            push_updates[field_name] = classification_data["taxonomy"]
-            set_updates["taxonomy.valid_index"] = -1
+        elif "step_3" == step:
+            field_name = "taxonomy"
         
         else:
             raise ValueError("No valid classification data provided.")
             
+        push_updates[f'{field_name}.automatic'] = classification_data
+        set_updates[f"{field_name}.valid_index"] = -1
         
         result = collection.update_one({"_id": object_id}, {"$set": set_updates, "$push": push_updates})
         return result.modified_count > 0, "Success"
