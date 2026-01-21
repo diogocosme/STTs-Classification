@@ -1,0 +1,10 @@
+experiment: STT_Classification_Step1_Deployment
+model_config:
+  name: meta-llama/llama-3.1-8b-instruct
+  parameters:
+    model_size: tiny
+    temperature: 1.0e-06
+  provider: openrouter
+output_format: json_array
+prompt_path: src/prompts/step_1_prompt.md
+prompt_version: 3.0.0
