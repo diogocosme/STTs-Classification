@@ -1,7 +1,7 @@
 from typing import Optional, List, Dict, Any, Tuple
 from bson import ObjectId
-from datetime import datetime
-from .connection import get_collection
+from datetime import datetime, timezone
+from .connection import get_collection, STTS_COLLECTION_NAME
 
 def _get_data_source_id(data_source: str) -> Optional[ObjectId]:
     """
@@ -23,12 +23,116 @@ def _get_data_source_id(data_source: str) -> Optional[ObjectId]:
             
     return None
 
+def _add_new_possible_stts(parent_id: ObjectId, source_catalog_id: ObjectId, producer_id: ObjectId, new_possible_stts: list[dict[str, Any]], revised_by: str) -> list[ObjectId]:
+    """
+    Adds new possible STTs to the database and returns their ObjectIds.
+    
+    Args:
+        parent_id: The ObjectId of the parent solution as a string
+        source_catalog_id: The ObjectId of the source catalog
+        producer_id: The ObjectId of the producer
+        revised_by: Username of the person revising
+        new_stts: List of new possible STTs to add
+    Returns:
+        List of ObjectIds for the newly added possible STTs
+    """
+    collection = get_collection(STTS_COLLECTION_NAME)
+    
+    if collection is None:
+        return []
+    
+    entries = []
+    for possible_stt in new_possible_stts:
+        entry = {
+            'name': possible_stt['name'],
+            'description': possible_stt['description'],
+            'producer_id': producer_id,
+            'source_catalog_id': source_catalog_id,
+            'step_2_classification': {
+                'manual': {
+                    'parent_id': parent_id,
+                    'revised_by': revised_by,
+                    'timestamp': datetime.now(timezone.utc)
+                }
+            }
+        }
+        entries.append(entry)
+    
+    try:
+        result = collection.insert_many(entries)
+        return result.inserted_ids
+    except Exception as e:
+        print(f"Error adding new possible STTs: {e}")
+        return []
+    
+def _update_possible_stt(update_data: dict[str, Any]) -> bool:
+    """
+    Updates an existing possible STT document.
+    
+    Args:
+        possible_stt_id: The ObjectId of the possible STT to update
+        update_data: Dictionary of fields to update
+        
+    Returns:
+        True if update was successful, False otherwise
+    """
+    collection = get_collection(STTS_COLLECTION_NAME)
+    
+    if collection is None:
+        return False
+    
+    try:
+        set_updates = {
+            'name': update_data.get('name'),
+            'description': update_data.get('description'),
+            "step_2_classification.manual.revised_by": update_data.get('revised_by'),
+            "step_2_classification.manual.timestamp": datetime.now(timezone.utc)
+        }
+        
+        result = collection.update_one(
+            {"_id": update_data['_id']},
+            {"$set": set_updates}
+        )
+        return result.modified_count > 0
+    except Exception as e:
+        print(f"Error updating possible STT: {e}")
+        return False
+    
+def _update_step_2_manual_classification(document: dict, step_2: dict) -> dict[str, Any]:
+    possible_stts_update, possible_stts_new = [], []
+                
+    for possible_stt in step_2['entries']:
+        possible_stts_update.append(possible_stt) if "_id" in possible_stt else possible_stts_new.append(possible_stt)
+                
+    possible_stts_ids = [ps['_id'] for ps in possible_stts_update]
+            
+    if possible_stts_new:
+        new_ids = _add_new_possible_stts(
+            parent_id=document.get("_id"),
+            source_catalog_id=document.get("source_catalog_id"),
+            producer_id=document.get("producer_id"),
+            new_possible_stts=possible_stts_new,
+            revised_by=step_2.get("revised_by", "")
+        )
+        possible_stts_ids.extend(new_ids)
+                
+    if possible_stts_update:
+        [_update_possible_stt(ps) for ps in possible_stts_update]
+                    
+    return {
+        'entries': possible_stts_ids,
+        'notes': step_2.get("notes", ""),
+        'revised_by': step_2.get("revised_by", ""),
+        'timestamp': datetime.now(timezone.utc)
+    }
+
+
 def search_solutions(
     name: str,
     data_source: str,
     page_number: Optional[int] = None,
     limit: int = 5
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """
     Search for solutions in MongoDB with optional filters.
     
@@ -65,23 +169,23 @@ def search_solutions(
         return []
     
 
-def get_solution_by_id(solution_id: str) -> Optional[Dict[str, Any]]:
+def get_possible_stts_by_ids(ids: list[str]) -> Optional[list[Dict[str, Any]]]:
     """
-    Retrieves a single solution by its MongoDB ObjectId.
+    Retrieves multiple solutions by their MongoDB ObjectIds.
     
     Args:
-        solution_id: The string representation of the ObjectId
+        ids: A list of string representations of the ObjectIds
         
     Returns:
-        Solution document or None if not found
+        List of solution documents or None if not found
     """
-    collection = get_collection()
+    collection = get_collection("Possible_STTs")
     if collection is None:
         return None
     
     try:
-        object_id = ObjectId(solution_id)
-        return collection.find_one({"_id": object_id})
+        object_ids = [ObjectId(id_str) for id_str in ids]
+        return collection.find({"_id": {"$in": object_ids}}).to_list()
     except Exception as e:
         print(f"Error retrieving solution: {e}")
         return None
@@ -128,8 +232,8 @@ def update_automatic_classification(
 
 
 def update_manual_classification(
-    solution_id: str,
-    classification_data: Dict[str, Any]
+    document: dict[str, Any],
+    classification_data: dict[str, Any]
 ) -> Tuple[bool, Optional[str]]:
     """
     Updates the classification for a solution.
@@ -146,33 +250,31 @@ def update_manual_classification(
         return False, "Collection not found"
     
     try:
-        object_id = ObjectId(solution_id)
-        
-        updates = {}
+        set_updates = {}
         
         metadata = {
-            "timestamp": datetime.now(datetime.timezone.utc)
+            "timestamp": datetime.now(timezone.utc)
         }
         
-        if "step_1_classification" in classification_data:
+        if step_1:= classification_data.get("step_1_classification", False):
             field_name = "step_1_classification.manual"
-            updates[field_name] = classification_data["step_1_classification"]
-            updates[field_name].update(metadata)
+            set_updates[field_name] = step_1
+            set_updates[field_name].update(metadata)
             
-        elif "step_2_classification" in classification_data:
-            #!TODO: Implement Step 2 classification update
-            print("Step 2 classification update not yet implemented.")
-            
-        elif "taxonomy" in classification_data:
+        elif step_2:= classification_data.get("step_2_classification", False):
+            set_updates['step_1_classification.manual.possible_stts'] = _update_step_2_manual_classification(document, step_2)
+                
+        elif taxonomy:= classification_data.get("taxonomy", False):
             field_name = "taxonomy.manual"
-            updates[field_name] = classification_data["taxonomy"]
-            updates[field_name].update(metadata)
+            set_updates[field_name] = taxonomy
+            set_updates[field_name].update(metadata)
         
         else:
             raise ValueError("No valid classification data provided.")
             
-        
-        result = collection.update_one({"_id": object_id}, {"$set": updates})
+        updates = {"$set": set_updates}                    
+        result = collection.update_one({"_id": document.get("_id")}, updates)
+            
         return result.modified_count > 0, "Success"
     except Exception as e:
         print(f"Error updating classification: {e}")

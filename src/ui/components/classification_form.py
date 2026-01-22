@@ -67,10 +67,9 @@ def _get_manual_possible_stt_ids(document: dict) -> list:
     Returns:
         List of ObjectIds, or empty list if not available
     """
-    step_1_history = document.get("manual_revision", [])
-    if step_1_history and len(step_1_history) > 0:
-        last_classification = step_1_history[-1]
-        return last_classification.get("possible_stts", [])
+    step_1_manual = document.get("step_1_classification").get("manual", False)
+    if step_1_manual:
+        return step_1_manual.get("possible_stts", [])
     return []
 
 
@@ -106,57 +105,83 @@ def _render_previous_step_1_manual_classification(document: dict) -> dict:
         "notes": notes,
         "revised_by": revised_by
     }
-    
 
 
 def _render_step_2_stt_management():
     """Renders the STT add/remove buttons outside the form."""
-    st.info("Step 2: Indicate the name and description of each possible STT.")
+    cols = st.columns([1, 1, 1, 3])
     
-    col1, col2 = st.columns([1, 1])
-    
-    with col1:
-        if st.button("➕ Add Another STT", width="stretch"):
-            st.session_state["stt_entries"].append({"name": "", "description": ""})
+    with cols[0]:
+        if st.button("➕ Add STT", key="add_stt_btn"):
+            st.session_state["step_2_entries"]["entries"].append({"name": "", "description": ""})
             st.rerun()
     
-    with col2:
-        if len(st.session_state["stt_entries"]) > 1:
-            if st.button("🗑️ Remove Last STT", width="stretch"):
-                st.session_state["stt_entries"].pop()
-                st.rerun()
+    with cols[1]:
+        num_entries = len(st.session_state["step_2_entries"]["entries"])
+        # Only show delete option if there's more than one entry
+        if num_entries > 1:
+            delete_idx = st.number_input(
+                "STT # to delete",
+                min_value=1,
+                max_value=num_entries,
+                value=1,
+                step=1,
+                key="delete_stt_idx"
+            )
+        else:
+            delete_idx = None
+            st.write("")  # Empty space for alignment
     
-    st.write(f"**Current STT count:** {len(st.session_state['stt_entries'])}")
-    st.divider()
+    with cols[2]:
+        if num_entries > 1:
+            if st.button("🗑️ Delete", key="delete_stt_btn"):
+                # Convert 1-based index to 0-based
+                idx_to_delete = int(delete_idx) - 1
+                del st.session_state["step_2_entries"]["entries"][idx_to_delete]
+                st.rerun()
     
 
 def _render_step_2_form_inputs():
     """Renders the STT input fields inside the form."""
-    for idx, entry in enumerate(st.session_state["stt_entries"]):
+    for idx, entry in enumerate(st.session_state["step_2_entries"]["entries"]):
         st.write(f"**STT #{idx + 1}**")
         
         # Use session state keys that persist the values
         name_key = f"stt_name_{idx}"
         desc_key = f"stt_desc_{idx}"
-        
+            
         entry["name"] = st.text_input(
             "STT Name",
             value=entry.get("name", ""),
             key=name_key,
             placeholder="Enter STT name..."
         )
-        
+            
         entry["description"] = st.text_area(
             "STT Description",
             value=entry.get("description", ""),
             key=desc_key,
             placeholder="Enter STT description...",
             height=100
-        )
+        )            
         
-        if idx < len(st.session_state["stt_entries"]) - 1:
+        if idx < len(st.session_state["step_2_entries"]["entries"]) - 1:
             st.divider()
-            
+
+    st.write(f"**Current STT count:** {len(st.session_state['step_2_entries']['entries'])}")
+    
+    notes = st.text_area(
+        "Additional Notes",
+        value=st.session_state["step_2_entries"]["notes"]
+    )
+        
+    revised_by = st.text_input(
+        "Revised By",
+        value=st.session_state["step_2_entries"]["revised_by"]
+    )
+    
+    st.session_state["step_2_entries"]["revised_by"] = revised_by
+    st.session_state["step_2_entries"]["notes"] = notes
 
 def _render_step_3_manual_form(manual_classification: dict) -> dict:
     classification_data = {}
@@ -231,9 +256,9 @@ def _get_available_steps(document: dict) -> list:
     return steps
 
 
-def _initialize_stt_entries(
+def _initialize_step_2_entries(
     document: dict,
-    fetch_stts_callback: Callable[[list], list[dict]] | None = None
+    fetch_stts_callback:  Callable[[list], list[dict]] | None = None
 ):
     """
     Initializes STT entries in session state by fetching from MongoDB if needed.
@@ -243,29 +268,37 @@ def _initialize_stt_entries(
         fetch_stts_callback: Callback function that takes a list of ObjectIds 
                             and returns a list of STT documents with 'name' and 'description'
     """
-    if "stt_entries" not in st.session_state:
-        stt_ids = _get_manual_possible_stt_ids(document)
+    def _error_response():
+        st.session_state["step_2_entries"] = {"entries": [{"name": "", "description": ""}], "notes": "", "revised_by": ""}
+    
+    if "step_2_entries" not in st.session_state:
+        possible_stts = _get_manual_possible_stt_ids(document)
         
-        if stt_ids and fetch_stts_callback:
+        if possible_stts and fetch_stts_callback:
             # Fetch STT documents from MongoDB using the callback
             try:
-                fetched_stts = fetch_stts_callback(stt_ids)
+                fetched_stts = fetch_stts_callback(possible_stts.get("entries", []))
                 if fetched_stts:
-                    st.session_state["stt_entries"] = [
-                        {
-                            "id": str(stt.get("_id", "")),
-                            "name": stt.get("name", ""), 
-                            "description": stt.get("description", "")
-                        } 
-                        for stt in fetched_stts
-                    ]
+                    st.session_state["step_2_entries"] = {
+                        'entries': [
+                            {
+                                "_id": stt.get("_id", ""),
+                                "name": stt.get("name", ""), 
+                                "description": stt.get("description", "")
+                            } 
+                            for stt in fetched_stts
+                        ],
+                        'notes': possible_stts.get("notes", ""),
+                        'revised_by': possible_stts.get("revised_by", "") 
+                    }
+                    
                 else:
-                    st.session_state["stt_entries"] = [{"name": "", "description": ""}]
+                    _error_response()
             except Exception as e:
                 st.warning(f"Could not fetch existing STTs: {e}")
-                st.session_state["stt_entries"] = [{"name": "", "description": ""}]
+                _error_response()
         else:
-            st.session_state["stt_entries"] = [{"name": "", "description": ""}]
+            _error_response()
 
 
 def _render_manual_classification_form(
@@ -278,22 +311,18 @@ def _render_manual_classification_form(
     
     Args:
         document: The solution document
-        current_classification: Existing classification data
         on_manual_classify: Callback for saving manual classification
         fetch_stts_callback: Callback to fetch STT documents by ObjectIds from MongoDB
         
     Returns:
         Classification data if submitted, None otherwise
     """
-    st.write("### Manual Classification Form")
-    
     # Get available steps based on document state
     available_steps = _get_available_steps(document)
     
-    #!TODO: Missing Step 2
-    # Initialize STT entries in session state (only if Step 2 is available)
-    # if "Step 2: Multiple Possible STTs" in available_steps:
-    #     _initialize_stt_entries(document, fetch_stts_callback)
+    if "Step 2: Multiple Possible STTs" in available_steps:
+        # Retrieve STT entries if any
+        _initialize_step_2_entries(document, fetch_stts_callback)
             
     # Track which step is active
     if "manual_form_step" not in st.session_state:
@@ -311,9 +340,11 @@ def _render_manual_classification_form(
     
     st.divider()
     
-    # # Render STT management buttons OUTSIDE the form (only for step 2)
-    # if st.session_state["manual_form_step"] == 2:
-    #     _render_step_2_stt_management()
+    # Render STT management buttons OUTSIDE the form for Step 2
+    if st.session_state["manual_form_step"] == 2:
+        st.write("### Manage STT Entries")
+        _render_step_2_stt_management() 
+        st.divider()
     
     with st.form(key="manual_classification_form"):
         classification_data = {}
@@ -321,10 +352,9 @@ def _render_manual_classification_form(
         if st.session_state["manual_form_step"] == 1:
             classification_data["step_1_classification"] = _render_previous_step_1_manual_classification(document)
             
-        # elif st.session_state["manual_form_step"] == 2:
-        #     #!TODO: Missing Step 2
-        #     _render_step_2_form_inputs()
-        #     classification_data["stts"] = st.session_state["stt_entries"]
+        elif st.session_state["manual_form_step"] == 2:
+            _render_step_2_form_inputs()
+            classification_data["step_2_classification"] = st.session_state["step_2_entries"]
             
         else:
             manual_classification = document.get("taxonomy", {}).get("manual", {}) if document.get("taxonomy", False) else {}
@@ -349,8 +379,8 @@ def _render_manual_classification_form(
             
         if cancelled:
             st.session_state["show_manual_form"] = False
-            if "stt_entries" in st.session_state:
-                del st.session_state["stt_entries"]
+            if "step_2_entries" in st.session_state:
+                del st.session_state["step_2_entries"]
             if "manual_form_step" in st.session_state:
                 del st.session_state["manual_form_step"]
             st.rerun()
@@ -370,8 +400,8 @@ def _render_manual_classification_form(
                 st.error("Please select at least one classification category.")
                 return None
                 
-            # if "stt_entries" in st.session_state:
-            #     del st.session_state["stt_entries"]
+            if "step_2_entries" in st.session_state:
+                del st.session_state["step_2_entries"]
                 
             if on_manual_classify:
                 on_manual_classify(document, cleaned_data)
@@ -499,25 +529,23 @@ def render_classification_form(
         }
         st.session_state["selected_classification_step"] = step_map[selected_step]
     
+
+    if is_automatic_classified:
+        if st.button("🔄 Re-classify (API)", width="stretch", type="secondary"):
+            st.session_state["classification_action"] = ClassificationAction.RECLASSIFY
+            if on_automatic_classify:
+                on_automatic_classify(document, st.session_state["selected_classification_step"])
+    else:
+        if st.button("🤖 Automatic Classification (API)", width="stretch", type="primary"):
+            st.session_state["classification_action"] = ClassificationAction.AUTOMATIC
+            if on_automatic_classify:
+                on_automatic_classify(document, st.session_state["selected_classification_step"])
     st.divider()
     
-    col1, col2 = st.columns(2)
+    st.write("### Manual Classification Form")
     
-    with col1:
-        if is_automatic_classified:
-            if st.button("🔄 Re-classify (API)", width="stretch", type="secondary"):
-                st.session_state["classification_action"] = ClassificationAction.RECLASSIFY
-                if on_automatic_classify:
-                    on_automatic_classify(document, st.session_state["selected_classification_step"])
-        else:
-            if st.button("🤖 Automatic Classification (API)", width="stretch", type="primary"):
-                st.session_state["classification_action"] = ClassificationAction.AUTOMATIC
-                if on_automatic_classify:
-                    on_automatic_classify(document, st.session_state["selected_classification_step"])
-    
-    with col2:
-        if st.button("✏️ Manual Classification", width="stretch", type="secondary"):
-            st.session_state["show_manual_form"] = True
+    if st.button("✏️ Manual Classification", width="stretch", type="secondary"):
+        st.session_state["show_manual_form"] = True
     
     # Manual classification form
     if st.session_state.get("show_manual_form", False):

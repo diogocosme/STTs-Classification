@@ -13,6 +13,7 @@ MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 API_ENDPOINT= os.getenv("API_ENDPOINT", "http://localhost:8000")
 DATABASE_NAME = "Extracted_Solutions"
 COLLECTION_NAME = "Solutions"
+STTS_COLLECTION_NAME = "Possible_STTs"
 
 
 @st.cache_resource

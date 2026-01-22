@@ -1,7 +1,7 @@
-from .connection import get_database, get_collection, close_connection, check_connection, check_api_connection
+from .connection import get_database, get_collection, close_connection, check_connection, check_api_connection, STTS_COLLECTION_NAME
 from .queries import (
     search_solutions,
-    get_solution_by_id,
+    get_possible_stts_by_ids,
     update_manual_classification,
     update_automatic_classification,
     get_all_data_sources,
@@ -15,9 +15,10 @@ __all__ = [
     "check_connection",
     "check_api_connection",
     "search_solutions",
-    "get_solution_by_id",
+    "get_possible_stts_by_ids",
     "update_manual_classification",
     "update_automatic_classification",
     "get_all_data_sources",
-    "get_classification_statistics"
+    "get_classification_statistics",
+    "STTS_COLLECTION_NAME"
 ]

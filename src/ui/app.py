@@ -21,7 +21,7 @@ from database import (
     search_solutions,
     update_manual_classification,
     update_automatic_classification,
-    # get_classification_statistics,
+    get_possible_stts_by_ids,
     check_connection,
     check_api_connection
 )
@@ -131,10 +131,8 @@ def save_manual_classification(document: dict, classification_data: dict) -> Non
         document: The solution document
         classification_data: The classification data to save
     """
-    solution_id = str(document.get("_id"))
-    
     success, msg = update_manual_classification(
-        solution_id=solution_id,
+        document=document,
         classification_data=classification_data
     )
     
@@ -244,7 +242,8 @@ def main():
         render_classification_form(
             document=st.session_state["selected_solution"],
             on_automatic_classify=lambda doc, step: trigger_step_classification(doc, step),
-            on_manual_classify=lambda doc, classification_data: save_manual_classification(doc, classification_data)
+            on_manual_classify=lambda doc, classification_data: save_manual_classification(doc, classification_data),
+            fetch_stts_callback=lambda ids: get_possible_stts_by_ids(ids)
         )
 
 
