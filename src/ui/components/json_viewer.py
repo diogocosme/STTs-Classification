@@ -118,7 +118,10 @@ def render_solution_data(document: dict, data_source: str) -> None:
     # Determine if Step 1 classification is STTs
     is_manual_stts = step_1.get("manual", {}).get("type", "") == "STTs"
     is_automatic_stts = _is_automatic_stts(step_1)
-        
+    
+    with st.expander("View Solution Description", expanded=False):
+        st.html(document.get("description", "No description available."))
+    
     # Build table structure
     columns = _build_columns(is_automatic_stts, is_manual_stts)
     data_row = _build_data_row(

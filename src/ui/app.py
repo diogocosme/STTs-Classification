@@ -228,7 +228,6 @@ def main():
     if st.session_state["search_results"]:
         st.markdown("---")
         
-        from components.search import render_search_results
         selected = render_search_results(st.session_state["search_results"], st.session_state["data_source"])
         
         if selected:
