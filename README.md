@@ -1,6 +1,10 @@
+![alt text](docs/images/Eurostit_Horizontal_03.png)
+
 # Smart Tourism Tools (STT) Classification
 
 This repository contains a Python-based project for classifying Smart Tourism Tools (STTs) using Language Models (LMs). The system takes a dataset of tourism solutions, uses a LM to classify them according to a predefined taxonomy, and evaluates the performance of the classification against a manually labeled ground truth dataset.
+
+
 
 ## Project Environments
 
