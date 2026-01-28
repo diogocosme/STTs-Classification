@@ -476,7 +476,7 @@ def render_classification_form(
         st.info("Please search and select a solution first.")
         return None
     
-    st.subheader("🏷️ Classification")
+    st.subheader("🏷️ Step 3 Classification")
     
     is_automatic_classified = False
     
