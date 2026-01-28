@@ -6,6 +6,10 @@ This repository contains a Python-based project for classifying Smart Tourism To
 
 The system takes a dataset of tourism solutions, uses a LM to classify them according to a predefined taxonomy, and evaluates the performance of the classification against a manually labeled ground truth dataset.
 
+> **Disclaimer:** The ground truth dataset used for evaluation is mocked data that and therefore the results registered in the MLflow *Runs* do not reflect real-world performance. It was only to verify the end-to-end functionality of the classification pipeline.
+> 
+> A scientific publication with real-world results is forthcoming.
+
 ## 🛠️ Technologies Used
 
 [![mlflow](https://img.shields.io/badge/mlflow-%23d9ead3.svg?style=for-the-badge&logo=mlflow&logoColor=blue)](https://mlflow.org/)
@@ -200,6 +204,8 @@ For detailed information, see the [`mlflow_tracker.py` documentation](docs/mlflo
 <a href="https://dvc.org/" target="_blank"><img src="https://dvc.org/wp-content/uploads/2025/10/logo.svg" alt="DVC Logo" width="200" height="100"></a>
 
 Data Version Control (DVC) is used in the **Training environment** to manage and version datasets.
+
+> **Disclaimer:** Although DVC remote storage should be located outside the repository — even locally, but in a different directory — for demonstration purposes, we are using a local folder within the repository (`tmp/dvc-storage`). Our datasets are small enough that cloud storage solutions are unnecessary.
 
 ## How DVC is Used
 
