@@ -8,6 +8,10 @@ This repository contains a Python-based project for classifying Smart Tourism To
 > 
 > A scientific publication with real-world results is forthcoming.
 
+## Who is this for?
+This project is designed for AI Engineers focused on the operational side of research. It bridges the gap between experimentation and production by covering the full lifecycle: from prompt and data versioning to the deployment of customized API endpoints. To ensure full reproducibility and observability, all LLM interactions are integrated and tracked via MLflow.
+
+> **⚠️ Note:** This is a "first-build" project using this specific stack. While functional and documented, it is as much a learning exercise as it is a technical showcase.
 
 ## Project Environments
 
@@ -32,7 +36,50 @@ This project operates in two distinct environments:
 [![Streamlit](https://img.shields.io/badge/Streamlit-%23FE4B4B.svg?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 
----
+
+## Quickstart
+
+1. This project uses the `uv` Python package manager, which is much faster than `pip`. Check its [installation guide](https://docs.astral.sh/uv/getting-started/installation/) to install it. 
+2. Create a virtual environment with `uv`:
+    ```bash
+    uv venv
+    ```
+3. Set up your `.env` file: copy or rename `.env.example` to `.env` and fill in the missing values.
+4. Install the required Python packages:
+
+    ```bash 
+    uv pip sync requirements.txt
+    ```
+
+    > If you don't want to remove libraries already installed in your current virtual environment, run:
+    >```bash
+    > uv pip install -r requirements.txt
+    >```   
+5. For training:
+   1. Version your dataset with DVC.
+   2. Register the prompts to be used in the MLflow Prompt Registry ([see notebook](notebooks/utils/register_prompts.ipynb)).
+   3. Create the required configuration files for dataset, model, and run settings in `configs/` (excluding `configs/api/`).
+   4. Start the training pipeline with:
+
+      ```bash
+      python run.py --config configs/experiments/<THE_EXPERIMENT>.yaml
+      ```
+6. For deployment:
+   1. Configure your environment in `configs/api/api_config.yaml`.
+   2. Start all production services with:
+    ```bash
+    python run_production.py
+    ```
+ 
+# Project Structure
+
+- `src/` (API, UI, classification logic)
+- `configs/` (datasets, experiments, models, runs, api)
+- `docs/` (developer‑oriented explanations)
+- `notebooks/` (analysis and utilities like prompt registration)
+- `mlruns/` and `mlartifacts/` (local MLflow storage, optional to keep in repo or not)
+- `tmp/dvc-storage/` (local DVC remote storage for demonstration purposes)
+
 
 # 🧪 Training Environment
 
@@ -74,8 +121,6 @@ configs/
 ├── runs/           # Run configurations
 └── models/         # Model configurations
 ```
-
----
 
 # 🚀 Deployment Environment
 
@@ -136,18 +181,6 @@ configs/
 - **[Step 1 Evaluator](docs/evaluators/step_1.md)**: Multi-class evaluation (STI vs STT vs STTs vs Consulting Service vs Unknown).
 - **[Step 2 Evaluator](docs/evaluators/step_2.md)**: STT candidate identification using similarity-based matching (BERTscore).
 - **[Step 3 Evaluator](docs/evaluators/step_3.md)**: Multi-label evaluation for taxonomy-based classification.
-
----
-
-# Environment Setup
-
-## OpenRouter API Key
-
-1. Rename `.env.example` to `.env` (ignored by `.gitignore`).
-2. Insert your OpenRouter API key.
-3. Set `OPENROUTER_BASE_URL` to the appropriate base URL.
-4. Define the remaining environment variables (`TRACKING_URI`, `MONGO_URI`, `API_ENDPOINT`).
-
 
 ---
 
