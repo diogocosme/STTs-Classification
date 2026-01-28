@@ -31,8 +31,7 @@ async def classify_step_1(
     prompt_loader: MLflowPromptLoader = Depends(get_prompt_loader)
 ):
     """
-    Step 1: Multi-label classification
-    Identifies which STT categories apply to the solution.
+    Step 1: Multi-class classification
     """
     try:
         # print("Loading config file")
@@ -117,7 +116,7 @@ async def classify_step_3(
     prompt_loader: MLflowPromptLoader = Depends(get_prompt_loader)
 ):
     """
-    Step 3: Multi-class classification
+    Step 3: Multi-label classification
     Determines the final STT classification.
     """
     try:
