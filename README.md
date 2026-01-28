@@ -2,9 +2,17 @@
 
 # Smart Tourism Tools (STT) Classification
 
-This repository contains a Python-based project for classifying Smart Tourism Tools (STTs) using Language Models (LMs). The system takes a dataset of tourism solutions, uses a LM to classify them according to a predefined taxonomy, and evaluates the performance of the classification against a manually labeled ground truth dataset.
+This repository contains a Python-based project for classifying Smart Tourism Tools (STTs) using Language Models (LMs). This work was conducted in the scope of the [EUROSTIT](https://sites.google.com/iscte-iul.pt/eurostit/home?authuser=0) research project.
 
+The system takes a dataset of tourism solutions, uses a LM to classify them according to a predefined taxonomy, and evaluates the performance of the classification against a manually labeled ground truth dataset.
 
+## 🛠️ Technologies Used
+
+[![mlflow](https://img.shields.io/badge/mlflow-%23d9ead3.svg?style=for-the-badge&logo=mlflow&logoColor=blue)](https://mlflow.org/)
+[![DVC](https://img.shields.io/badge/dvc-13ADC7?style=for-the-badge&logo=dvc&logoColor=fff)](https://dvc.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-%23FE4B4B.svg?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 
 ## Project Environments
 
