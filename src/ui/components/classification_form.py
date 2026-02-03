@@ -532,12 +532,12 @@ def render_classification_form(
 
     if is_automatic_classified:
         if st.button("🔄 Re-classify (API)", width="stretch", type="secondary"):
-            st.session_state["classification_action"] = ClassificationAction.RECLASSIFY
+            # st.session_state["classification_action"] = ClassificationAction.RECLASSIFY
             if on_automatic_classify:
                 on_automatic_classify(document, st.session_state["selected_classification_step"])
     else:
         if st.button("🤖 Automatic Classification (API)", width="stretch", type="primary"):
-            st.session_state["classification_action"] = ClassificationAction.AUTOMATIC
+            # st.session_state["classification_action"] = ClassificationAction.AUTOMATIC
             if on_automatic_classify:
                 on_automatic_classify(document, st.session_state["selected_classification_step"])
     st.divider()

@@ -29,7 +29,7 @@ def _is_automatic_stts(step_1: dict) -> bool:
     
     return step_1['automatic'][valid_index].get("type", "") == "STTs"
 
-def _build_columns(is_automatic_stts: bool, is_manual_stts: bool) -> list:
+def _build_columns(is_manual_stts: bool) -> list:
     """Build MultiIndex column structure based on classification type."""
     columns = [
         ("Basic Info", "Name"),
@@ -37,9 +37,7 @@ def _build_columns(is_automatic_stts: bool, is_manual_stts: bool) -> list:
         ("Automatic Status", "Step 1"),
     ]
     
-    # Add Step 2 for automatic if STTs
-    if is_automatic_stts:
-        columns.append(("Automatic Status", "Step 2"))
+    columns.append(("Automatic Status", "Step 2"))
     
     # Always add Step 3 for automatic
     columns.append(("Automatic Status", "Step 3"))
@@ -64,9 +62,7 @@ def _build_data_row(
     document: dict,
     data_source: str,
     step_1: dict,
-    step_2: dict,
     taxonomy: dict,
-    is_automatic_stts: bool,
     is_manual_stts: bool
 ) -> list:
     """Build data row with classification status indicators."""
@@ -77,8 +73,8 @@ def _build_data_row(
     ]
     
     # Add automatic Step 2 if STTs
-    if is_automatic_stts:
-        data_row.append(_get_status_indicator(step_2.get("automatic", False)))
+    exist_possible_stts = len(step_1.get("automatic", [])[-1].get("possible_stts", [])) > 0
+    data_row.append(_get_status_indicator(exist_possible_stts))
     
     # Add automatic Step 3
     data_row.append(_get_status_indicator(taxonomy.get("automatic", False)))
@@ -88,7 +84,8 @@ def _build_data_row(
     
     # Add manual Step 2 if STTs
     if is_manual_stts:
-        data_row.append(_get_status_indicator(step_2.get("manual", False)))
+        exist_possible_stts = step_1.get("manual", {}).get("possible_stts", False)
+        data_row.append(_get_status_indicator(exist_possible_stts))
     
     # Add manual Step 3
     data_row.append(_get_status_indicator(taxonomy.get("manual", False)))
@@ -112,25 +109,21 @@ def render_solution_data(document: dict, data_source: str) -> None:
     
     # Extract classification steps
     step_1 = document.get("step_1_classification", {})
-    step_2 = document.get("step_2_classification", {})
     taxonomy = document.get("taxonomy", {})
     
     # Determine if Step 1 classification is STTs
     is_manual_stts = step_1.get("manual", {}).get("type", "") == "STTs"
-    is_automatic_stts = _is_automatic_stts(step_1)
     
     with st.expander("View Solution Description", expanded=False):
         st.html(document.get("description", "No description available."))
     
     # Build table structure
-    columns = _build_columns(is_automatic_stts, is_manual_stts)
+    columns = _build_columns(is_manual_stts)
     data_row = _build_data_row(
         document, 
         data_source, 
         step_1, 
-        step_2, 
-        taxonomy, 
-        is_automatic_stts, 
+        taxonomy,
         is_manual_stts
     ) 
     

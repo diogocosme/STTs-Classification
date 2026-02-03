@@ -46,8 +46,8 @@ def init_session_state():
         st.session_state["search_results"] = []
     if "show_manual_form" not in st.session_state:
         st.session_state["show_manual_form"] = False
-    if "classification_action" not in st.session_state:
-        st.session_state["classification_action"] = None
+    # if "classification_action" not in st.session_state:
+    #     st.session_state["classification_action"] = None
     if 'data_source' not in st.session_state:
         st.session_state["data_source"] = None
 
@@ -86,25 +86,22 @@ def trigger_step_classification(document: dict, step: str) -> None:
                     "trace_id": result.get("trace_id"),
                     "model_used": result.get("model_used")
                 }
-                st.json(response_dict)
                     
-                
-            # elif step == "step_2":
-            #!TODO: Implement Step 2 result 
-            #     st.json({
-            #         "possible_stts": result.get("possible_stts"),
-            #         "trace_id": result.get("trace_id"),
-            #         "model_used": result.get("model_used")
-            #     })
+            elif step == "step_2":
+                response_dict = {
+                    "possible_stts": result.get("possible_stts"),
+                    "trace_id": result.get("trace_id"),
+                    "model_used": result.get("model_used")
+                }
             else:
                 response_dict = result.get("predicted_classes")
                 response_dict['trace_id'] = result.get("trace_id")
                 response_dict['model_used'] = result.get("model_used")
                 
-                st.json(response_dict)
+            st.json(response_dict)
             
             success, msg = update_automatic_classification(
-                solution_id=str(document.get("_id")), 
+                solution=document, 
                 classification_data=response_dict,
                 step=step
             )
