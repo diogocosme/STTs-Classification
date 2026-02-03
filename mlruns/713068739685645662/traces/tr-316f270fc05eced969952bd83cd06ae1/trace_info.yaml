@@ -1,0 +1,21 @@
+execution_duration_ms: 5215
+request_preview: '{"solution_name": "DESTINATION MANAGEMENT TOOLS", "solution_description":
+  "<p>GVAM is an expert partner in the implementation of bespoke technological solutions
+  for tourist destinations and a leading company in the production of destination
+  applications, with more than 100 apps/PWA produced, thousands of heritage resources
+  digitalised and more than two million unique users a year.</p>\n<p>GVAM solutions
+  provide destinations with reliable tools for addressing the reinvention of the tourist
+  model and the challenges that this presents, making the most of the opportunities
+  available:</p>\n<ul>\n<li>Prioritise the protection of cultural heritage and natural
+  resources.</li>\n<li>Make energy efficiency and green transportation more widespread.</li>\n<li>Standardise
+  the digital transition by providing data, customisation, digital marketing and AI
+  tools.</li>\n<li>Make the destination more competitive, digital and accessible,
+  and boost short consumption cycles.</li>\n</ul>\n<p>The destinatio...'
+request_time: '2026-02-03T09:58:35.742Z'
+response_preview: '["STTs", "tr-316f270fc05eced969952bd83cd06ae1"]'
+state: OK
+trace_id: tr-316f270fc05eced969952bd83cd06ae1
+trace_location:
+  mlflow_experiment:
+    experiment_id: '713068739685645662'
+  type: MLFLOW_EXPERIMENT
