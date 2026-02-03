@@ -1,5 +1,5 @@
 artifact_uri: mlflow-artifacts:/713068739685645662/cbe5ca5e04be41ab94dff1410f6845f1/artifacts
-end_time: 1768998587847
+end_time: 1770112983429
 entry_point_name: ''
 experiment_id: '713068739685645662'
 lifecycle_stage: active
@@ -9,6 +9,6 @@ source_name: ''
 source_type: 4
 source_version: ''
 start_time: 1768330037955
-status: 1
+status: 3
 tags: []
 user_id: Diogo Cosme

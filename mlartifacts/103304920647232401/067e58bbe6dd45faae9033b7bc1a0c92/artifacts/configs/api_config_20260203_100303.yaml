@@ -1,0 +1,13 @@
+description_weight: 0.6
+experiment: STT_Classification_Step2_Deployment
+model_config:
+  name: meta-llama/llama-3.1-8b-instruct
+  parameters:
+    model_size: small
+    temperature: 1.0e-06
+  provider: openrouter
+name_weight: 0.4
+output_format: json_array
+prompt_path: src/prompts/step_2_prompt.md
+prompt_version: 1.0.0
+similarity_threshold: 0.6

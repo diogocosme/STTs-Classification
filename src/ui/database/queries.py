@@ -125,6 +125,73 @@ def _update_step_2_manual_classification(document: dict, step_2: dict) -> dict[s
         'revised_by': step_2.get("revised_by", ""),
         'timestamp': datetime.now(timezone.utc)
     }
+    
+    
+def _update_parent_id_possible_stts(solution: dict[str, Any], inserted_ids: list[ObjectId]) -> dict:
+    """
+    Updates the step_1_classification.automatic.possible_stts array field for newly created possible STTs.
+    
+    Args:
+        solution: The parent solution document
+        inserted_ids: List of ObjectIds for the newly created possible STTs
+    """
+    collection = get_collection()
+    if collection is None:
+        return
+    
+    try:
+        step_1_valid_index = len(solution.get("step_1_classification", {}).get("automatic", [])) - 1
+        result = collection.find_one_and_update(
+            {"_id": solution.get("_id")},
+            {
+                "$set": {
+                    f"step_1_classification.automatic.{step_1_valid_index}.valid_index_step_2": -1
+                },
+                "$push": {
+                    f"step_1_classification.automatic.{step_1_valid_index}.possible_stts": inserted_ids
+                } 
+            }   
+        )
+        return result
+    except Exception as e:
+        print(f"Error updating parent_id for possible STTs: {e}")
+        return {}
+    
+    
+def _generate_new_entries(solution: dict[str, Any], classification_data: dict[str, Any]) -> bool:
+    """
+    Generates new entries for possible STTs
+    
+    Args:
+        solution: The parent solution document
+        classification_data: The classification data containing possible STTs
+    """
+    collection = get_collection(STTS_COLLECTION_NAME)
+    if collection is None:
+        return
+    
+    parent_id = solution.get("_id")
+    
+    new_possible_stts = []
+    for possible_stt in classification_data.get('possible_stts', []):
+        new_possible_stts.append({
+            'name': possible_stt['name'],
+            'description': possible_stt['description'],
+            'source_catalog_id': solution.get("source_catalog_id"),
+            'producer_id': solution.get("producer_id"),
+            'step_2_classification': {
+                'automatic': {
+                    'parent_id': parent_id,
+                    'trace_id': classification_data.get("trace_id", ""),
+                    'model_used': classification_data.get("model_used", ""),
+                }
+            }
+        })
+    
+    inserted_ids = collection.insert_many(new_possible_stts).inserted_ids
+    result = _update_parent_id_possible_stts(solution, inserted_ids)
+    
+    return result != {}
 
 
 def search_solutions(
@@ -192,7 +259,7 @@ def get_possible_stts_by_ids(ids: list[str]) -> Optional[list[Dict[str, Any]]]:
     
 
 def update_automatic_classification(
-    solution_id: str,
+    solution: dict,
     classification_data: Dict[str, Any],
     step: str
 ) -> Tuple[bool, Optional[str]]:
@@ -202,26 +269,25 @@ def update_automatic_classification(
         return False, "Collection not found"
     
     try:
-        object_id = ObjectId(solution_id)
+        if "step_2" == step:
+            was_modified = _generate_new_entries(solution, classification_data)
+            return was_modified, "Success"
         
+        object_id = solution["_id"]
+
         push_updates = {}
         set_updates = {}
-        
+
         field_name = ""
+
         if "step_1" == step:
             field_name = "step_1_classification"
-        
-        elif "step_2" == step:
-            #!TODO: Implement Step 2 classification update
-            print("Step 2 classification update not yet implemented.")
-            
         elif "step_3" == step:
             field_name = "taxonomy"
-        
         else:
             raise ValueError("No valid classification data provided.")
             
-        push_updates[f'{field_name}.automatic'] = classification_data
+        push_updates[f"{field_name}.automatic"] = classification_data
         set_updates[f"{field_name}.valid_index"] = -1
         
         result = collection.update_one({"_id": object_id}, {"$set": set_updates, "$push": push_updates})
